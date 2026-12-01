@@ -15,8 +15,9 @@ const ICONS: Record<string, React.JSX.Element> = {
 };
 // 하단 메뉴는 3개(편지·친구·펜팔), 랭킹은 편지 화면 왼쪽 위 버튼(2026-11-12). 펜팔은 중요한 기능이라 따로 탭으로(2026-10-19). 내 정보·설정은 오른쪽 위 톱니바퀴(GearLink).
 const TABS = [
-  { href: "/", label: "편지", icon: "send" },
+  // 2026-12-01 대표님: 카톡처럼 친구가 맨 왼쪽, 편지가 그다음
   { href: "/friends", label: "친구", icon: "friends" },
+  { href: "/", label: "편지", icon: "send" },
   { href: "/pen", label: "펜팔", icon: "pen" },
 ];
 
