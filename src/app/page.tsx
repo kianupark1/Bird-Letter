@@ -53,6 +53,20 @@ function Inbox() {
   // 가입 없이 써 둔 편지가 있으면(어떤 방법으로 가입했든) 편지 쓰기 화면으로 가서 그대로 이어 써요
   // 새로 가입한 계정이면 "만든 사람의 편지"(약 1시간 비행) 한 통 → 도착 알림으로 다시 들어와요
   useEffect(() => { void requestHello(); }, []);
+  // 2026-12-01 대표님 "카톡과 똑같이": 앱을 새로 열면 친구 화면부터(카톡 첫 탭처럼).
+  // 이 폰에서 편지 목록을 본 적 있는 사람만, 앱을 연 첫 화면일 때만(편지 탭을 눌러 오거나 링크·알림·써 둔 편지로 온 건 그대로)
+  useEffect(() => {
+    try {
+      const seen = localStorage.getItem("saepyeonji.seenInbox.v1");
+      const first = !sessionStorage.getItem("saepyeonji.opened.v1");
+      sessionStorage.setItem("saepyeonji.opened.v1", "1");
+      localStorage.setItem("saepyeonji.seenInbox.v1", "1");
+      // 이 문서를 처음 연 주소가 홈(/)일 때만(다른 화면에서 편지 탭을 눌러 온 건 아님)
+      const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+      const openedAtHome = !nav || (new URL(nav.name).pathname === "/" && !new URL(nav.name).search);
+      if (seen && first && openedAtHome && !location.search && !readTrialDraft()) window.location.replace("/friends");
+    } catch {}
+  }, []);
   useEffect(() => { const d = readTrialDraft(); if (d) window.location.replace(d.replyId ? `/letter/${encodeURIComponent(d.replyId)}` : "/send?draft=1"); }, []);
   const { profile, ready: profileReady, update } = useProfile();
   const [welcome, setWelcome] = useState("");
