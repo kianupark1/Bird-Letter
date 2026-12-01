@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import BirdIcon from "@/components/BirdIcon";
-import { pickableBirds, usableBird } from "@/lib/birds";
+import { getBird, isNight, pickableBirds, usableBird } from "@/lib/birds";
 import { formatMinutes } from "@/lib/geo";
 import { MAX_LETTER_CHARS } from "@/lib/limits";
 import { readTrialDraft, saveTrialDraft } from "@/lib/trialDraft";
@@ -15,7 +15,10 @@ export default function TrialLetter({ onReady, onBack, presetTo, replyId }: { on
   const [to, setTo] = useState(presetTo ?? "");
   const [message, setMessage] = useState("");
   const [birdId, setBirdId] = useState("pigeon");
-  const birds = pickableBirds();
+  // 2026-12-01 대표님: 새는 한 줄에 다 보이게, 매·밤 부엉이는 "가입 혜택"으로 보여 주기(가입은 보낼 때 어차피 1초)
+  const night = isNight(Date.now());
+  const birds = night ? pickableBirds() : [...pickableBirds(), getBird("owl")];
+  const PERK = new Set(["hawk", "owl"]);
   useEffect(() => {
     const d = readTrialDraft();
     if (d && (d.replyId ?? "") === (replyId ?? "")) { if (!presetTo) setTo(d.to); setMessage(d.message); setBirdId(usableBird(d.birdId)); }
@@ -57,14 +60,16 @@ export default function TrialLetter({ onReady, onBack, presetTo, replyId }: { on
       <div className="trial-lbl">편지를 물고 갈 새 <span className="trial-note">(서울→부산이면)</span></div>
       <div className="trial-birds" role="radiogroup" aria-label="새 고르기">
         {birds.map((b) => (
-          <button key={b.id} type="button" role="radio" aria-checked={b.id === birdId} className={`trial-bird${b.id === birdId ? " on" : ""}`} onClick={() => setBirdId(b.id)}>
-            <BirdIcon id={b.id} size={44} />
+          <button key={b.id} type="button" role="radio" aria-checked={b.id === birdId} disabled={b.id === "owl" && !night} className={`trial-bird${b.id === birdId ? " on" : ""}`} onClick={() => setBirdId(b.id)}>
+            {PERK.has(b.id) && <i className="perk">🎁 가입 혜택</i>}
+            <BirdIcon id={b.id} size={40} />
             <b>{b.name}</b>
-            <span>{formatMinutes(b.minutesSeoulBusan)}</span>
+            <span>{b.id === "owl" && !night ? "밤 7시~" : formatMinutes(b.minutesSeoulBusan)}</span>
           </button>
         ))}
       </div>
       <p className="trial-wait"><b>{bird.name}</b> · {birdFun(bird.id)}<br />🌧 비가 오면 늦고, 🌲 가끔 나무에 걸려도… 편지는 반드시 도착해요</p>
+      {PERK.has(bird.id) && <p className="trial-perk">🎁 <b>{bird.name}</b>는 가입하면 쓸 수 있는 새예요. 보낼 때 1초 가입이면 바로 출동해요!</p>}
       {ok && <p className="trial-mission">📁 미션: <b>{(presetTo || to.trim() || "그 사람")}</b>에게 편지를 전하라 · {bird.name} 요원 출동 준비 완료</p>}
 
       <button type="button" className="sbtn trial-go" disabled={!ok}

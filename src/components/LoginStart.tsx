@@ -126,6 +126,7 @@ export default function LoginStart({ onDone, inviter, next }: { onDone: () => vo
           <div className="trial-ready" role="status">
             <b>✉️ 편지가 준비됐어요!</b>
             <span>1초 가입하면 바로 날아가요 · 쓴 편지는 그대로 남아요</span>
+            <span className="trial-gifts">🎁 가입 혜택: 가장 빠른 <b>매</b> · 밤에만 나는 <b>부엉이</b><br />💬 보낸 뒤 <b>카카오톡·문자로 링크</b>만 보내면, 받는 사람은 앱 없이 바로 열어 봐요</span>
             <button type="button" className="linkbtn" onClick={() => setStage("write")}>편지 고치기</button>
           </div>
         )}
