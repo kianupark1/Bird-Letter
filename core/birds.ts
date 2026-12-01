@@ -38,16 +38,16 @@ const make = (b: Omit<Bird, "minutesSeoulBusan">): Bird => ({ ...b, minutesSeoul
 
 /** 예전 편지까지 모두(그림·시간 계산용). 새 고르기에는 BIRDS(지금 고를 수 있는 3종)를 써요 */
 export const ALL_BIRDS: Bird[] = [
-  make({ id: "hawk", name: "매", emoji: "🦅", badge: "프리미엄", kmh: 90, rest: 1.5, minMin: 10, realMin: 30, mishapOneIn: 100, note: "가장 빠른 특급 배달", speedNote: "눈이 밝아 길을 잘 찾아요" }),
-  make({ id: "swallow", name: "제비", emoji: "🐦", badge: "추천", kmh: 40, rest: 3, minMin: 180, realMin: 180, retired: true, mishapOneIn: 60, note: "가볍고 경쾌한 봄 소식", speedNote: "작고 가벼워 바람을 타요" }),
-  make({ id: "pigeon", name: "비둘기", emoji: "🕊️", badge: "기본", kmh: 65, rest: 3, minMin: 60, realMin: 60, mishapOneIn: 80, note: "믿음직한 기본 배달", speedNote: "집 찾는 본능이 뛰어나요" }),
-  make({ id: "magpie", name: "까치", emoji: "🐦‍⬛", badge: "특별", kmh: 35, rest: 6, minMin: 1440, realMin: 120, mishapOneIn: 50, note: "도착 연출이 특별해요", speedNote: "나무를 좋아해서 자주 들러요" }),
-  make({ id: "bungbungi", name: "붕붕이", emoji: "🚁", badge: "재미", kmh: 60, rest: 2, minMin: 30, realMin: 30, retired: true, mishapOneIn: 50, note: "드론 새 마스코트", speedNote: "소형 드론 속도예요" }),
+  make({ id: "hawk", name: "매", emoji: "🦅", badge: "프리미엄", kmh: 90, rest: 1.5, minMin: 10, realMin: 30, mishapOneIn: 10, note: "가장 빠른 특급 배달", speedNote: "눈이 밝아 길을 잘 찾아요" }),
+  make({ id: "swallow", name: "제비", emoji: "🐦", badge: "추천", kmh: 40, rest: 3, minMin: 180, realMin: 180, retired: true, mishapOneIn: 10, note: "가볍고 경쾌한 봄 소식", speedNote: "작고 가벼워 바람을 타요" }),
+  make({ id: "pigeon", name: "비둘기", emoji: "🕊️", badge: "기본", kmh: 65, rest: 3, minMin: 60, realMin: 60, mishapOneIn: 10, note: "믿음직한 기본 배달", speedNote: "집 찾는 본능이 뛰어나요" }),
+  make({ id: "magpie", name: "까치", emoji: "🐦‍⬛", badge: "특별", kmh: 35, rest: 6, minMin: 1440, realMin: 120, mishapOneIn: 10, note: "도착 연출이 특별해요", speedNote: "나무를 좋아해서 자주 들러요" }),
+  make({ id: "bungbungi", name: "붕붕이", emoji: "🚁", badge: "재미", kmh: 60, rest: 2, minMin: 30, realMin: 30, retired: true, mishapOneIn: 10, note: "드론 새 마스코트", speedNote: "소형 드론 속도예요" }),
   // 2026-11-12 대표님: "제일 느린 새 하나 추가, 참새라던지" — 참새 순항 약 시속 30km 안팎(대략값), 가까워도 3시간
-  make({ id: "sparrow", name: "참새", emoji: "🐤", badge: "제일 느림", kmh: 28, rest: 6, minMin: 1440, realMin: 180, mishapOneIn: 60, note: "가장 천천히, 가장 설레게", speedNote: "작은 날개로 쉬엄쉬엄 날아요" }),
+  make({ id: "sparrow", name: "참새", emoji: "🐤", badge: "제일 느림", kmh: 28, rest: 6, minMin: 1440, realMin: 180, mishapOneIn: 10, note: "가장 천천히, 가장 설레게", speedNote: "작은 날개로 쉬엄쉬엄 날아요" }),
   // 2026-11-23 대표님: "부엉이 추가하자, 밤에 날릴 때 부엉이가 있어야 함" — 밤에만 고를 수 있어요. 수리부엉이 순항 약 시속 45km(대략값 「미확인」), 가까워도 1시간 반
-  make({ id: "owl", name: "부엉이", emoji: "🦉", badge: "밤 전용", kmh: 45, rest: 3, minMin: 90, realMin: 90, nightOnly: true, mishapOneIn: 70, note: "밤에만 날아요", speedNote: "밤눈이 밝아 어둠 속에서도 길을 찾아요" }),
-  make({ id: "crane", name: "두루미", emoji: "🦢", badge: "귀한 소식", kmh: 55, rest: 5, minMin: 360, realMin: 360, retired: true, mishapOneIn: 100, note: "가장 귀한 소식용", speedNote: "느긋하지만 길을 잃지 않아요" }),
+  make({ id: "owl", name: "부엉이", emoji: "🦉", badge: "밤 전용", kmh: 45, rest: 3, minMin: 90, realMin: 90, nightOnly: true, mishapOneIn: 10, note: "밤에만 날아요", speedNote: "밤눈이 밝아 어둠 속에서도 길을 찾아요" }),
+  make({ id: "crane", name: "두루미", emoji: "🦢", badge: "귀한 소식", kmh: 55, rest: 5, minMin: 360, realMin: 360, retired: true, mishapOneIn: 10, note: "가장 귀한 소식용", speedNote: "느긋하지만 길을 잃지 않아요" }),
 ];
 
 /** 지금 고를 수 있는 새: 참새(제일 느림)·까치(느림)·비둘기(중간)·매(빠름) */

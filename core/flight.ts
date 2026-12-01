@@ -11,6 +11,10 @@ import { weatherFactor, type Weather } from "./weather";
 
 /** 이 시각 이후에 보낸 편지부터 사고 규칙을 적용해요(그전에 보낸 시험 편지는 옛 계산 그대로) */
 export const MISHAP_SINCE = Date.parse("2026-10-08T00:00:00+09:00");
+/** 이 시각 뒤에 보낸 편지부터 모든 새가 약 10통에 1번 사고(2026-12-01 대표님: "비·나무 걸림 확률 약 10%로") */
+export const MISHAP10_SINCE = Date.parse("2026-12-01T12:00:00+09:00");
+/** 그전 편지는 새마다 예전 확률 그대로(이미 도착 시각에 반영돼 있어서 바꾸면 화면이 어긋나요) */
+const LEGACY_ONE_IN: Record<string, number> = { hawk: 100, swallow: 60, pigeon: 80, magpie: 50, bungbungi: 50, sparrow: 60, owl: 70, crane: 100 };
 
 /** 이 시각 이후에 보낸 편지부터 새의 그날 컨디션(바람·기운)에 따라 속도가 조금 달라져요 */
 export const SPEED_VARY_SINCE = Date.parse("2026-10-15T00:00:00+09:00");
@@ -50,7 +54,8 @@ function rng(seed: number) {
 export function rollMishap(letterId: string, birdId: string, sentAt: number): Mishap | null {
   if (sentAt < MISHAP_SINCE) return null;
   const r = rng(hash32(`${letterId}|${birdId}|mishap`));
-  if (r() * getBird(birdId).mishapOneIn >= 1) return null;
+  const oneIn = sentAt >= MISHAP10_SINCE ? getBird(birdId).mishapOneIn : LEGACY_ONE_IN[birdId] ?? getBird(birdId).mishapOneIn;
+  if (r() * oneIn >= 1) return null;
   return {
     kind: r() < 0.5 ? "lost" : "tree",
     at: AT_RANGE[0] + r() * (AT_RANGE[1] - AT_RANGE[0]),
