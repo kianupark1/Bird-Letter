@@ -29,7 +29,7 @@ type NotifyKey = keyof Profile["notify"];
 
 const NOTIFY_ROWS: { key: NotifyKey; title: string; desc: string }[] = [
   { key: "arrival", title: "도착 알림", desc: "내 편지가 도착하면 알려줘요" },
-  { key: "passing", title: "중간 지점 알림", desc: "새가 경유지를 지날 때 알려줘요" },
+  { key: "passing", title: "출발·중간·특이사항 알림", desc: "편지가 떴을 때, 절반쯤 왔을 때, 비·눈으로 늦어지거나 나무에 걸렸을 때 알려줘요" },
   { key: "reply", title: "답장 알림", desc: "받은 편지가 도착하면 알려줘요" },
 ];
 

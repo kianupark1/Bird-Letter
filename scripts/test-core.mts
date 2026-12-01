@@ -192,13 +192,15 @@ eq("60분 표시", formatMinutes(60), "1시간");
 
 // 길 잃음·나무 걸림 사고(core/flight.ts)
 import { MISHAP_SINCE, SPEED_VARY_SINCE, speedFactor, elapsedAtFraction, planFor, progressAt, rollMishap, totalMinutes } from "../core/flight.ts";
+const { MISHAP10_SINCE } = await import("../core/flight.ts");
 const after = MISHAP_SINCE + 3600_000;
+const after10 = MISHAP10_SINCE + 3600_000; // 2026-12-01부터 모든 새 약 10통에 1번
 eq("같은 ID는 항상 같은 결과", JSON.stringify(rollMishap("abc123", "magpie", after)), JSON.stringify(rollMishap("abc123", "magpie", after)));
 eq("기준일 전에 보낸 편지는 사고 없음", (() => { for (let i = 0; i < 3000; i++) if (rollMishap(`x${i}`, "magpie", MISHAP_SINCE - 1)) return false; return true; })(), true);
 for (const b of BIRDS) {
   const N = 40000;
   let hit = 0;
-  for (let i = 0; i < N; i++) if (rollMishap(`id${i}`, b.id, after)) hit++;
+  for (let i = 0; i < N; i++) if (rollMishap(`id${i}`, b.id, after10)) hit++;
   near(`${b.name} 사고율(1/${b.mishapOneIn})`, hit / N, 1 / b.mishapOneIn, 0.35 / b.mishapOneIn);
 }
 // 사고가 난 편지 하나를 찾아 시간표가 앞뒤 맞는지 확인

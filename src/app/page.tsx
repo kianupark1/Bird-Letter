@@ -85,7 +85,7 @@ function Inbox() {
       if (off) return;
       if (acc.profile) {
         const p = acc.profile;
-        update((prev) => ({ ...p, fontScale: prev.fontScale, notify: { ...prev.notify, ...(p.notify ?? {}) }, avatarBird: p.avatarBird || prev.avatarBird || randomBird() }));
+        update((prev) => ({ ...p, fontScale: prev.fontScale, notify: { ...prev.notify, ...(p.notify ?? {}), ...((p.notifyV ?? 0) < 2 ? { passing: true } : {}) }, notifyV: 2, avatarBird: p.avatarBird || prev.avatarBird || randomBird() }));
         return finish();
       }
       if (acc.serverName) { update({ nickname: acc.serverName, avatarBird: profile.avatarBird || acc.serverBird || randomBird() }); return finish(); }

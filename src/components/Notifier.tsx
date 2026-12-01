@@ -127,8 +127,8 @@ export default function Notifier() {
     let off = false;
     (async () => {
       const items = [
-        ...letters.map((l) => ({ id: l.id, kind: "sent" as const, who: l.to, routeId: l.routeId, birdId: l.birdId, sentAt: l.sentAt, arriveAt: l.arriveAt, toUid: l.toUid })),
-        ...received.map((m) => ({ id: m.id, kind: "received" as const, who: m.fromName || "누군가", routeId: m.routeId, birdId: m.birdId, sentAt: m.sentAt, arriveAt: m.arriveAt, toUid: undefined as string | undefined })),
+        ...letters.map((l) => ({ id: l.id, kind: "sent" as const, who: l.to, routeId: l.routeId, birdId: l.birdId, sentAt: l.sentAt, arriveAt: l.arriveAt, toUid: l.toUid, weather: l.weather })),
+        ...received.map((m) => ({ id: m.id, kind: "received" as const, who: m.fromName || "누군가", routeId: m.routeId, birdId: m.birdId, sentAt: m.sentAt, arriveAt: m.arriveAt, toUid: undefined as string | undefined, weather: m.weather })),
       ];
       for (const it of items) {
         if (off) return;
@@ -145,28 +145,33 @@ export default function Notifier() {
             ? { title: `짹짹! ${it.who}에게 편지가 도착했어요`, body: "열어 보라고 카톡으로 한 번 알려 줄까요? 💌", url: `/room?n=${encodeURIComponent(it.who)}&tell=1`, tag: `l-${it.id}-a` }
             : { title: t.title, body: t.body, url, tag: `l-${it.id}-${it.kind === "sent" ? "a" : "r"}` }, arriveMs);
         }
+        // 2026-12-01 대표님: 출발·중간(한 번)·비/눈/사고 같은 특이사항·도착을 보내는 사람·받는 사람 모두에게.
+        // 받는 사람 쪽 출발·중간·곧 도착은 서버(/api/push/letter)가 보내고, 같은 표시(tag)는 한 번만 가요
         if (profile.notify.passing) {
           const plan = pr.plan;
           const mine = it.kind === "sent";
+          const bird = getBird(it.birdId);
+          const head = mine ? `${it.who}에게 가는 편지` : `${withIGa(it.who)} 보낸 편지`;
+          if (mine) {
+            // 출발: 보낸 지 얼마 안 된 편지만
+            if (Date.now() - it.sentAt < 10 * 60000) await schedulePush(`${it.id}:d`, { title: `🕊 편지가 떴어요!`, body: `${withIGa(bird.name)} ${it.who}에게 ${route.title}을 날아가요`, url, tag: `l-${it.id}-sd` }, Math.max(Date.now() + 5000, it.sentAt + 5000));
+            // 중간: 1시간 넘게 걸리면 절반쯤에서 한 번
+            if (pr.total > 60) {
+              const half = it.sentAt + elapsedAtFraction(plan, 0.5);
+              if (half > Date.now()) await schedulePush(`${it.id}:h`, { title: `🕊 ${head}가 절반쯤 왔어요`, body: `${bird.name}가 열심히 날아가는 중 · 도착까지 약 ${Math.max(1, Math.round((arriveMs - half) / 60000))}분`, url, tag: `l-${it.id}-sh` }, half);
+            }
+          }
+          // 비·눈: 출발할 때 날씨 때문에 천천히 가는 편지(보낸 사람에게, 받는 사람은 서버가)
+          if (mine && it.weather && Date.now() - it.sentAt < 10 * 60000) {
+            const w = it.weather === "snow" ? "❄️ 눈이 와서" : "🌧 비가 와서";
+            await schedulePush(`${it.id}:w`, { title: `${head}: ${w} 천천히 날아가요`, body: `${bird.name}가 조심조심 날아가요. 편지는 꼭 도착해요`, url, tag: `l-${it.id}-w` }, Math.max(Date.now() + 20000, it.sentAt + 20000));
+          }
+          // 길 잃음·나무 걸림: 그 순간에
           if (plan.mishap && plan.stall) {
             const mt = it.sentAt + plan.stall.from;
             if (mt > Date.now()) {
-              const t = mishapMessage(plan.mishap.kind, getBird(it.birdId).name);
-              await schedulePush(`${it.id}:m`, { title: mine ? `${it.who}에게 가는 편지: ${t.title}` : `${withIGa(it.who)} 보낸 편지: ${t.title}`, body: t.body, url, tag: `l-${it.id}-m` }, mt);
-            }
-          }
-          for (let i = 1; i < route.points.length - 1; i++) {
-            const at = it.sentAt + elapsedAtFraction(plan, route.fractions[i]);
-            if (at <= Date.now()) continue;
-            const t = mine ? passingText(it.who, route, it.birdId, i) : incomingPassingText(it.who, route, it.birdId, i, Math.ceil((arriveMs - at) / 60000));
-            await schedulePush(`${it.id}:p${i}`, { title: t.title, body: t.body, url, tag: `l-${it.id}-p${i}` }, at);
-          }
-          // 받는 편지는 도착 30분 전에 "곧 도착"(비행이 1시간 넘을 때만) — 기다림의 마지막 설렘
-          if (!mine && pr.total > 60) {
-            const at = arriveMs - 30 * 60000;
-            if (at > Date.now()) {
-              const t = soonText(it.who, it.birdId, 30);
-              await schedulePush(`${it.id}:s`, { title: t.title, body: t.body, url, tag: `l-${it.id}-s` }, at);
+              const t = mishapMessage(plan.mishap.kind, bird.name);
+              await schedulePush(`${it.id}:m`, { title: `${head}: ${t.title}`, body: t.body, url, tag: `l-${it.id}-m` }, mt);
             }
           }
         }
