@@ -131,17 +131,18 @@ const NOMSG: Sc[] = [
 ];
 // 9탄 장면(2026-12-02 대표님 "현대사회는 기다림이 없다 → 공감 → 실제 새의 비행 속도·기다릴수록 반갑다", 자막만)
 const SLOW: Sc[] = [
-  { a: 0, b: 2.6, kind: "text", dark: true, cap: "주문하면<br><span class='y'>새벽</span>에 오고" , hook: true },
-  { a: 2.6, b: 5.2, kind: "text", dark: true, cap: "답장이 늦으면<br><span class='y'>불안</span>해지고" },
-  { a: 5.2, b: 7.8, kind: "text", dark: true, cap: "15초 영상도<br><span class='y'>길어서</span> 넘기는 시대" },
-  { a: 7.8, b: 11.4, img: "s1", fx: [0.4, 0.5], z: [1.15, 1.0], cap: "우리는 언제부터<br><span class='y'>기다리지 못하게</span> 됐을까" },
-  { a: 11.4, b: 14.4, kind: "text", cap: "그래서 일부러,<br><span class='r'>느린 편지</span>를 만들었어요" },
-  { a: 14.4, b: 18.0, img: "s2", fx: [0.55, 0.45], z: [1.0, 1.12], cap: "실제 새의 비행 속도를 바탕으로<br><span class='y'>날아가는 편지</span>" },
-  { a: 18.0, b: 21.6, img: "s5", fx: [0.45, 0.45], z: [1.0, 1.15], cap: "비가 오면 천천히,<br>가끔은 <span class='y'>나무에 걸려도</span>", chip: "🌧 그래도 꼭 도착해요" },
-  { a: 21.6, b: 25.2, img: "s3", fx: [0.38, 0.7], z: [1.05, 1.12], cap: "기다리는 동안<br>그 사람을 <span class='y'>한 번 더</span> 생각해요" },
-  { a: 25.2, b: 29.0, img: "s7", fx: [0.2, 0.5], z: [1.0, 1.08], cap: "그래서 도착하면,<br><span class='y'>더 반가워요</span>", chip: "📬 편지가 도착했어요" },
-  { a: 29.0, b: 32.4, kind: "title" },
-  { a: 32.4, b: 38.0, kind: "end" },
+  { a: 0, b: 2.6, kind: "text", dark: true, cap: "주문하면<br><span class='y'>새벽</span>에 오고", hook: true },
+  { a: 2.6, b: 5.8, img: "w2", fx: [0.5, 0.58], z: [1.0, 1.12], cap: "답장이 5분만 늦어도<br><span class='y'>불안</span>해지고" },
+  { a: 5.8, b: 8.4, kind: "text", dark: true, cap: "15초 영상도<br><span class='y'>길어서</span> 넘기는 시대" },
+  { a: 8.4, b: 11.8, img: "s1", fx: [0.4, 0.5], z: [1.15, 1.0], cap: "우리는 언제부터<br><span class='y'>기다리지 못하게</span> 됐을까" },
+  { a: 11.8, b: 15.4, img: "w1", fx: [0.18, 0.45], z: [1.05, 1.12], cap: "예전엔 편지 한 통을<br><span class='y'>며칠씩</span> 기다렸는데" },
+  { a: 15.4, b: 18.4, kind: "text", cap: "그래서 일부러,<br><span class='r'>느린 편지</span>를 만들었어요" },
+  { a: 18.4, b: 22.0, img: "s2", fx: [0.55, 0.45], z: [1.0, 1.12], cap: "실제 새의 비행 속도를 바탕으로<br><span class='y'>날아가는 편지</span>" },
+  { a: 22.0, b: 25.4, img: "s5", fx: [0.45, 0.45], z: [1.0, 1.15], cap: "비가 오면 천천히,<br>가끔은 <span class='y'>나무에 걸려도</span>", chip: "🌧 그래도 꼭 도착해요" },
+  { a: 25.4, b: 29.0, img: "w3", fx: [0.4, 0.75], z: [1.05, 1.1], cap: "기다리는 동안<br>그 사람을 <span class='y'>한 번 더</span> 생각해요" },
+  { a: 29.0, b: 32.8, img: "s7", fx: [0.2, 0.5], z: [1.0, 1.08], cap: "그래서 도착하면,<br><span class='y'>더 반가워요</span>", chip: "📬 편지가 도착했어요" },
+  { a: 32.8, b: 36.2, kind: "title" },
+  { a: 36.2, b: 41.8, kind: "end" },
 ];
 // 7탄 장면(액션)
 const ACTION: Sc[] = [
@@ -221,7 +222,7 @@ ${S.map((s, i) => {
     ${s.chip ? `<div class="chip"><span>${s.chip}</span></div>` : ""}<div class="cap${s.hook ? " hook" : ""}">${s.cap}</div></div>`;
 }).join("\n")}
 <script>
-const FIC_END = ${STORY === "slow" ? 29 : STORY === "nomsg" ? NOMSG_FIC : STORY === "action" ? 49.82 / SPD : STORY === "kakao" ? 37.4 : STORY === "gone2" ? 44.95 / SPD : STORY === "friend" ? 33.82 : STORY === "army" ? 41.66 / SPD : 37.6}, END_AT = ${S[S.length - 1].a};
+const FIC_END = ${STORY === "slow" ? SLOW.find((x) => x.kind === "title")!.a : STORY === "nomsg" ? NOMSG_FIC : STORY === "action" ? 49.82 / SPD : STORY === "kakao" ? 37.4 : STORY === "gone2" ? 44.95 / SPD : STORY === "friend" ? 33.82 : STORY === "army" ? 41.66 / SPD : 37.6}, END_AT = ${S[S.length - 1].a};
 const S = ${JSON.stringify(S.map((s) => ({ a: s.a, b: s.b, fx: s.fx, z: s.z, img: !!s.img })))};
 const IW = ${H} * 1280 / 720; // 그림 높이를 화면에 맞췄을 때 너비
 const ease = (x) => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
