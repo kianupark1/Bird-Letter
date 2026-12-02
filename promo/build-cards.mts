@@ -93,6 +93,13 @@ const cards: { file: string; w: number; h: number; html: string; copyTo?: string
     <p class="sub" style="text-align:center">${STORE_LINES.join("<br>")}</p>
     <div style="display:flex;justify-content:center;gap:14px;margin-top:34px">${BIRDS_SLOW_TO_FAST.slice().reverse().map((b) => bird(b.id, 120)).join("")}</div>${FOOT}</div>` },
 
+  // 2026-12-02 구글 플레이 출시 알림(아이폰 ↔ 안드로이드 편지가 오가요)
+  { file: "06-android", w: 1080, h: 1350, html: `${BAND}<div class="wrap">
+    <div style="margin:0 auto">${bird("pigeon", 420, true)}</div>
+    <h1 style="text-align:center;margin-top:30px;font-size:96px">안드로이드에도<br><span class="hl">날아왔어요</span></h1>
+    <p class="sub" style="text-align:center">구글 플레이에서 ‘새편지’를 찾아 주세요<br>아이폰 친구와도 편지가 오가요</p>
+    <div style="display:flex;justify-content:center;gap:14px;margin-top:34px">${BIRDS_SLOW_TO_FAST.slice().reverse().map((b) => bird(b.id, 120)).join("")}</div>${FOOT}</div>` },
+
   { file: "07-wait", w: 1080, h: 1350, html: `<style>body{background:#16243A;color:#FBF3E4}.brand small{color:#F0BC5C;border-color:#F0BC5C}</style>${BAND}<div class="wrap">
     <h1 style="font-size:88px;margin-top:20px">기다리는 시간도<br><span style="color:#F0BC5C">편지의 일부</span>예요</h1>
     <p class="sub" style="opacity:.9">바로 도착하지 않아서 더 설레는 편지.<br>새가 지금 어디쯤 날고 있는지 같이 지켜봐요.</p>
