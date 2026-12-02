@@ -1189,10 +1189,11 @@
         "instagram",
         "threads"
       ],
-      "video": "video/saepyeonji-15s-dad.mp4",
-      "text": "아빠한테 마지막으로 \"고마워\" 한 게 언제예요? 🕊\n\n{{받기}}\n\n말로는 쑥스러운 그 한마디, 비둘기가 대신 날아가요.\n가입 없이 첫 편지부터 30초면 써요.\n\n기다림도 소통의 일부입니다.\n\n#새편지 #아빠 #편지 #효도 #감성앱",
-      "igCover": "cards/cv/cv-2026-12-03-noon-reel.jpg",
-      "color": "황토"
+      "video": "video/reel-slow.mp4",
+      "text": "주문하면 새벽에 오고, 답장이 늦으면 불안해지는 시대.\n우리는 언제부터 기다리지 못하게 됐을까요?\n\n{{받기}}\n\n그래서 일부러 느린 편지를 만들었어요.\n실제 새의 비행 속도를 바탕으로 날아가서, 기다릴수록 더 반가운 편지.\n\n(연출된 가상의 이야기)\n\n여러분이 마지막으로 무언가를 설레며 기다린 건 언제예요? 👇\n\n#새편지 #기다림 #느린편지 #편지 #감성",
+      "color": "황토",
+      "cover": "video/card/reel-slow-cover.jpg",
+      "igCover": "cards/cv/cv-2026-12-03-noon-reel.jpg"
     },
     {
       "day": 23,
@@ -3234,15 +3235,15 @@
       "to": [
         "threads"
       ],
-      "topicTag": "연애",
-      "text": "헤어진 사람에게 딱 한 번 편지를 보낼 수 있다면? 💌\n\n{{받기}}\n\n(연출된 가상의 이야기)\n\n#연애",
-      "poll": [
-        "보낸다",
-        "절대 안 보낸다",
-        "이미 마음속으로 백 번 씀"
-      ],
-      "video": "video/reel-nomsg.mp4",
+      "topicTag": "감성",
+      "text": "요즘은 답장이 5분만 늦어도 서운하잖아요.\n\n{{받기}}\n\n근데 예전엔 편지 한 통을 일주일씩 기다렸어요.\n그때가 더 설렜던 건 왜일까요?\n\n#감성",
       "igCover": "cards/cv/cv-2026-12-03-talk1-reel.jpg",
+      "poll": [
+        "지금이 좋다",
+        "그때가 그립다",
+        "둘 다 좋다"
+      ],
+      "video": "video/reel-slow.mp4",
       "color": "황토"
     },
     {
@@ -3307,8 +3308,8 @@
       ],
       "topicTag": "앱추천",
       "text": "카톡이 사라진 세상, 남은 건 새편지 하나 📵🕊\n\n{{받기}}\n\n설치 없이 링크로 바로 써 볼 수 있어요.\n\n(연출된 가상의 이야기)\n\n#앱추천",
-      "video": "video/reel-action-ex.mp4",
       "igCover": "cards/cv/cv-2026-12-04-talk1-reel.jpg",
+      "video": "video/reel-nomsg.mp4",
       "color": "한지"
     },
     {
@@ -3365,10 +3366,17 @@
       "to": [
         "threads"
       ],
-      "topicTag": "연애",
-      "text": "3년 전 헤어진 그 사람에게, 미안하다는 말을 새에게 맡겼다 🕊\n\n{{받기}}\n\n(연출된 가상의 이야기)\n\n#연애",
-      "video": "video/reel-kakao-gone2.mp4",
+      "topicTag": "감성",
+      "text": "새벽배송, 1초 답장, 15초 영상.\n다 빨라졌는데, 마음은 왜 더 급해졌을까요?\n\n{{받기}}\n\n오늘은 하나쯤 천천히 해 봐요. 편지 한 통처럼.\n\n#감성",
       "igCover": "cards/cv/cv-2026-12-05-talk1-reel.jpg",
+      "poll": [
+        "공감해요",
+        "저는 빠른 게 좋아요"
+      ],
+      "carousel": [
+        "cv/cv-2026-12-05-talk1.png"
+      ],
+      "image": "cv/cv-2026-12-05-talk1.png",
       "color": "먹"
     },
     {
@@ -3425,10 +3433,13 @@
       "to": [
         "threads"
       ],
-      "topicTag": "군대",
-      "text": "군대 간 친구한테 편지 쓰던 그 감성, 기억나요? 🪖\n\n{{받기}}\n\n(연출된 가상의 이야기)\n\n#군대",
-      "video": "video/reel-kakao-friend.mp4",
+      "topicTag": "일상",
+      "text": "'읽음' 표시 없는 대화, 상상해 봤어요?\n\n{{받기}}\n\n새편지는 상대가 언제 읽었는지 몰라요.\n대신 새가 어디쯤 날고 있는지는 같이 봐요 🕊\n\n#일상",
       "igCover": "cards/cv/cv-2026-12-06-talk1-reel.jpg",
+      "carousel": [
+        "cv/cv-2026-12-06-talk1.png"
+      ],
+      "image": "cv/cv-2026-12-06-talk1.png",
       "color": "다홍"
     },
     {
@@ -3484,10 +3495,13 @@
       "to": [
         "threads"
       ],
-      "topicTag": "우정",
-      "text": "단짝한테 편지 보냈는데, 참새가 은행나무에 걸렸다 🐦🍂\n\n{{받기}}\n\n(연출된 가상의 이야기)\n\n#우정",
-      "video": "video/reel-kakao-army.mp4",
+      "topicTag": "감성",
+      "text": "기다림이 없으면 반가움도 없더라고요.\n\n{{받기}}\n\n서울에서 부산까지 비둘기로 약 5시간.\n그 5시간 동안 상대도 나를 생각해요.\n\n#감성",
       "igCover": "cards/cv/cv-2026-12-07-talk1-reel.jpg",
+      "carousel": [
+        "cv/cv-2026-12-07-talk1.png"
+      ],
+      "image": "cv/cv-2026-12-07-talk1.png",
       "color": "남색"
     },
     {
@@ -3544,10 +3558,13 @@
       "to": [
         "threads"
       ],
-      "topicTag": "연애",
-      "text": "\"카톡 말고 편지로 고백했다\" 🕶️💌\n\n{{받기}}\n\n(연출된 가상의 이야기)\n\n#연애",
-      "video": "video/reel-chulsu.mp4",
+      "topicTag": "직장인",
+      "text": "업무 메신저 알림만 하루 100개.\n정작 기다려지는 메시지는 하나도 없죠 🫠\n\n{{받기}}\n\n기다려지는 알림 하나 만들어 볼래요? \"편지가 도착했어요\"\n\n#직장인",
       "igCover": "cards/cv/cv-2026-12-08-talk1-reel.jpg",
+      "carousel": [
+        "cv/cv-2026-12-08-talk1.png"
+      ],
+      "image": "cv/cv-2026-12-08-talk1.png",
       "color": "황토"
     },
     {
@@ -3603,16 +3620,13 @@
       "to": [
         "threads"
       ],
-      "topicTag": "애니메이션",
-      "text": "선글라스 비둘기 요원 시리즈, 다음 미션 투표 🕶️🕊\n\n{{받기}}\n\n(연출된 가상의 이야기)\n\n#애니메이션",
-      "poll": [
-        "수능 응원 편지",
-        "군대 간 남친",
-        "첫사랑 찾기",
-        "엄마 생신"
-      ],
-      "video": "video/reel-younghee.mp4",
+      "topicTag": "감성",
+      "text": "빨리 보내는 건 쉬워요. 천천히 도착하게 하는 게 어려운 거죠.\n\n{{받기}}\n\n기다릴수록 반가운 편지, 오늘 한 통 어때요?\n\n#감성",
       "igCover": "cards/cv/cv-2026-12-09-talk1-reel.jpg",
+      "carousel": [
+        "cv/cv-2026-12-09-talk1.png"
+      ],
+      "image": "cv/cv-2026-12-09-talk1.png",
       "color": "한지"
     },
     {
