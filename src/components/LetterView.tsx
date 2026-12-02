@@ -266,8 +266,19 @@ export default function LetterView({ id }: { id: string }) {
 
   const recvCard = isRecipient && guest && !IS_TOSS ? (
         <div className="recvcard">
+          {/* 2026-12-02 대표님: 받는 사람은 앱 없이도 보지만, 편하게 쓰려면 앱으로(폰이면 앱 받기가 맨 위) */}
+          {store && replyStage !== "ready" && (
+            <div className="recv-app">
+              <b>📲 {pr.done ? "답장은 앱에서 더 편해요" : "앱으로 받으면 도착할 때 알려 줘요"}</b>
+              <span>도착 알림 · 답장 · 내 편지함이 카톡처럼 한곳에 모여요. 무료예요.<br />카카오로 받아 두면 앱에서도 이 편지가 그대로 있어요.</span>
+              {/* 먼저 받아 둬야(내 편지함) 앱을 깔아도 편지가 안 사라져요 → 받은 뒤 아래 [앱에서 편지 열기] 카드가 떠요 */}
+              <button type="button" className="sbtn kakao" onClick={() => { track("recv_app"); void receive("kakao"); }} disabled={busy !== null || !KAKAO_LOGIN_READY}>
+                <span aria-hidden>💬</span> 카카오로 받고 앱으로 열기
+              </button>
+            </div>
+          )}
           {pr.done && replyStage === "off" && (
-            <button type="button" className="sbtn trial-go" onClick={() => { track("reply_open"); setReplyStage("write"); }}>↩ 가입 없이 답장 먼저 쓰기</button>
+            <button type="button" className={store ? "ghost" : "sbtn trial-go"} onClick={() => { track("reply_open"); setReplyStage("write"); }}>↩ {store ? "앱 없이 여기서 답장 써 보기" : "가입 없이 답장 먼저 쓰기"}</button>
           )}
           <b>{pr.done && replyStage === "ready" ? "✉️ 답장이 준비됐어요! 1초 가입하면 바로 날아가요" : pr.done ? `💌 ${view.fromName || "보낸 사람"}님에게 답장하고 싶다면` : `💌 ${withIGa(view.fromName || "누군가")} 보낸 편지가 날아오고 있어요`}</b>
           <span>{pr.done && replyStage === "ready" ? "쓴 답장은 그대로 남아요 · 이 편지도 내 편지함에 들어가요" : pr.done ? "카카오 버튼 한 번이면 가입 끝이에요. 이 편지가 내 편지함에 들어가고, 나도 새에게 답장을 맡길 수 있어요." : "도착하면 여기서 바로 열어 볼 수 있어요. 카카오로 받아 두면 내 편지함에 들어가고, 도착할 때 알림도 와요."}</span>
