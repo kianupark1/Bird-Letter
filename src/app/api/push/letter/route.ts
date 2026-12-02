@@ -5,6 +5,7 @@ import { verifyFirebaseIdToken } from "../../../../../core/serverAuth";
 import { dedupKey, subKey, type PushPayload, type PushSub } from "../../../../../core/pushPayload";
 import { getRoute } from "../../../../../core/routes";
 import { getBird } from "../../../../../core/birds";
+import { mishapMessage, planFor } from "../../../../../core/flight";
 import { withIGa } from "../../../../../core/korean";
 import { googleToken, serviceAccount } from "@/lib/server/google";
 
@@ -84,6 +85,15 @@ export async function POST(req: Request) {
     if (total > 60) {
       const half = Math.round(total / 2), hh = Math.floor(half / 60), mm = half % 60;
       jobs.push({ p: { title: penpal ? "🌏 펜팔 편지가 절반쯤 왔어요" : `🕊 ${withIGa(who)} 보낸 편지가 절반쯤 왔어요`, body: `${bird.name}가 열심히 날아오는 중 · 도착까지 약 ${hh ? `${hh}시간${mm ? ` ${mm}분` : ""}` : `${mm}분`}`, url, tag: `l-${id}-h` }, at: sentAt + half * 60000 });
+    }
+    // 특이사항(2026-12-01 대표님): 비·눈으로 천천히 오면 출발 직후, 길 잃음·나무 걸림은 그 순간에
+    const weather = str(l, "weather");
+    if (weather === "rain" || weather === "snow")
+      jobs.push({ p: { title: `${penpal ? "🌏 펜팔 편지" : `${withIGa(who)} 보낸 편지`}: ${weather === "snow" ? "❄️ 눈이 와서" : "🌧 비가 와서"} 천천히 와요`, body: `${bird.name}가 조심조심 날아오는 중 · 편지는 꼭 도착해요`, url, tag: `l-${id}-w` }, at: Math.max(Date.now() + 20000, sentAt + 20000) });
+    const plan = planFor(id, str(l, "birdId"), sentAt, arriveAt);
+    if (plan.mishap && plan.stall) {
+      const t = mishapMessage(plan.mishap.kind, bird.name);
+      jobs.push({ p: { title: `${penpal ? "🌏 펜팔 편지" : `${withIGa(who)} 보낸 편지`}: ${t.title}`.slice(0, 80), body: t.body.slice(0, 160), url, tag: `l-${id}-m` }, at: sentAt + plan.stall.from });
     }
     // 곧 도착은 3시간 넘는 긴 편지에만(중간 알림과 너무 붙지 않게)
     if (total > 180) jobs.push({ p: { title: penpal ? "🌏 펜팔 편지가 곧 도착해요" : `🕊 ${who}님의 편지가 곧 도착해요`, body: `30분 뒤 ${bird.name}가 도착해요`, url, tag: `l-${id}-s` }, at: arriveAt - 30 * 60000 });

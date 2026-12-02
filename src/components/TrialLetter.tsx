@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import BirdIcon from "@/components/BirdIcon";
-import { pickableBirds, usableBird } from "@/lib/birds";
+import { getBird, isNight, pickableBirds, usableBird } from "@/lib/birds";
 import { formatMinutes } from "@/lib/geo";
 import { MAX_LETTER_CHARS } from "@/lib/limits";
 import { readTrialDraft, saveTrialDraft } from "@/lib/trialDraft";
@@ -15,12 +15,23 @@ export default function TrialLetter({ onReady, onBack, presetTo, replyId }: { on
   const [to, setTo] = useState(presetTo ?? "");
   const [message, setMessage] = useState("");
   const [birdId, setBirdId] = useState("pigeon");
-  const birds = pickableBirds();
+  // 2026-12-01 대표님: 새는 한 줄에 다 보이게, 매·밤 부엉이는 "가입 혜택"으로 보여 주기(가입은 보낼 때 어차피 1초)
+  const night = isNight(Date.now());
+  const birds = night ? pickableBirds() : [...pickableBirds(), getBird("owl")];
+  const PERK = new Set(["hawk", "owl"]);
   useEffect(() => {
     const d = readTrialDraft();
     if (d && (d.replyId ?? "") === (replyId ?? "")) { if (!presetTo) setTo(d.to); setMessage(d.message); setBirdId(usableBird(d.birdId)); }
   }, [presetTo, replyId]);
   const ok = message.trim().length > 0;
+  // 2026-12-01 대표님 "홍보 영상처럼 재미있게, 처음 쓰는 사람이 안 나가게": 비둘기 요원 + 눌러서 바로 채우는 한 줄
+  const STARTERS: [string, string][] = [
+    ["🥺 보고 싶어", "요즘 잘 지내? 문득 보고 싶어서 편지 써."],
+    ["🙏 미안해", "그때 말 못 한 거, 미안해. 카톡으로는 너무 가벼울 것 같아서 편지로 보내."],
+    ["💛 고마워", "늘 고마워. 말로는 잘 못 해서 편지로 전해."],
+    ["👋 잘 지내?", "잘 지내? 오랜만이야. 갑자기 네 생각이 나서."],
+  ];
+  const WHO = ["엄마", "아빠", "오랜 친구", "헤어진 그 사람", "미래의 나"];
   const bird = birds.find((b) => b.id === birdId) ?? birds[0];
 
   return (
@@ -28,29 +39,38 @@ export default function TrialLetter({ onReady, onBack, presetTo, replyId }: { on
       {presetTo
         ? <button type="button" className="trial-back" onClick={onBack} aria-label="뒤로">‹</button>
         : <button type="button" className="trial-login" onClick={onBack}>이미 가입했어요 · 로그인</button>}
+      <div className="trial-hero">
+        <img src="/agent-pigeon.webp" alt="선글라스 낀 비둘기 요원이 편지를 받는 장면" />
+        <div className="trial-hero-cap"><b>🕶 비둘기 요원 대기 중</b><br />편지 한 통이면 실제 거리만큼 날아가 전해요</div>
+      </div>
       <h1 className="trial-h">{presetTo ? `${presetTo}님에게 답장 ✉️` : "누구에게 쓸까요? ✉️"}</h1>
-      <p className="trial-sub">{presetTo ? "가입 없이 먼저 써 보세요. 보낼 때만 1초 가입이에요." : <>새가 실제 거리만큼 날아가 전해 주는 편지예요 🕊<br />가입 없이 먼저 써 보세요. 보낼 때만 1초 가입이에요.</>}</p>
+      <p className="trial-sub">{presetTo ? "가입 없이 먼저 써 보세요. 보낼 때만 1초 가입이에요." : "가입 없이 먼저 써 보세요. 보낼 때만 1초 가입이에요."}</p>
 
       {!presetTo && <>
         <label className="trial-lbl" htmlFor="trial-to">받는 사람</label>
         <input id="trial-to" className="field trial-to" value={to} onChange={(e) => setTo(e.target.value.slice(0, 20))} placeholder="예: 엄마, 오랜 친구" autoComplete="off" />
+        <div className="trial-chips" aria-label="받는 사람 빨리 고르기">{WHO.map((w) => <button key={w} type="button" className={to === w ? "on" : ""} onClick={() => setTo(w)}>{w}</button>)}</div>
       </>}
 
-      <label className="trial-lbl" htmlFor="trial-msg">편지</label>
+      <label className="trial-lbl" htmlFor="trial-msg">편지 <span className="trial-note">(눌러서 첫 줄 채우기)</span></label>
+      <div className="trial-chips" aria-label="첫 줄 빨리 쓰기">{STARTERS.map(([k, v]) => <button key={k} type="button" onClick={() => setMessage((m) => (m.trim() ? `${m.trimEnd()}\n${v}` : v))}>{k}</button>)}</div>
       <textarea id="trial-msg" className="field trial-msg" value={message} maxLength={MAX_LETTER_CHARS}
         onChange={(e) => setMessage(e.target.value)} placeholder={"요즘 잘 지내?\n문득 생각나서 편지 써."} />
 
       <div className="trial-lbl">편지를 물고 갈 새 <span className="trial-note">(서울→부산이면)</span></div>
       <div className="trial-birds" role="radiogroup" aria-label="새 고르기">
         {birds.map((b) => (
-          <button key={b.id} type="button" role="radio" aria-checked={b.id === birdId} className={`trial-bird${b.id === birdId ? " on" : ""}`} onClick={() => setBirdId(b.id)}>
-            <BirdIcon id={b.id} size={44} />
+          <button key={b.id} type="button" role="radio" aria-checked={b.id === birdId} disabled={b.id === "owl" && !night} className={`trial-bird${b.id === birdId ? " on" : ""}`} onClick={() => setBirdId(b.id)}>
+            {PERK.has(b.id) && <i className="perk">🎁 가입 혜택</i>}
+            <BirdIcon id={b.id} size={40} />
             <b>{b.name}</b>
-            <span>{formatMinutes(b.minutesSeoulBusan)}</span>
+            <span>{b.id === "owl" && !night ? "밤 7시~" : formatMinutes(b.minutesSeoulBusan)}</span>
           </button>
         ))}
       </div>
-      <p className="trial-wait"><b>{bird.name}</b> · {birdFun(bird.id)}<br />날아가는 동안 받는 사람도 지도에서 같이 기다려요</p>
+      <p className="trial-wait"><b>{bird.name}</b> · {birdFun(bird.id)}<br />🌧 비가 오면 늦고, 🌲 가끔 나무에 걸려도… 편지는 반드시 도착해요</p>
+      {PERK.has(bird.id) && <p className="trial-perk">🎁 <b>{bird.name}</b>는 가입하면 쓸 수 있는 새예요. 보낼 때 1초 가입이면 바로 출동해요!</p>}
+      {ok && <p className="trial-mission">📁 미션: <b>{(presetTo || to.trim() || "그 사람")}</b>에게 편지를 전하라 · {bird.name} 요원 출동 준비 완료</p>}
 
       <button type="button" className="sbtn trial-go" disabled={!ok}
         onClick={() => { saveTrialDraft({ to: to.trim(), message, birdId, ...(replyId ? { replyId } : {}) }); onReady(); }}>

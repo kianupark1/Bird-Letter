@@ -6,6 +6,8 @@ export type Profile = {
   nickname: string;
   /** 알림 설정. 실제 푸시는 Firebase(FCM) 연동 후 동작 */
   notify: { arrival: boolean; passing: boolean; reply: boolean };
+  /** 알림 기본값 판(2 = 중간·특이사항 알림 기본 켜짐). 예전 저장값은 한 번 켜 줘요 */
+  notifyV?: number;
   /** 앱이 열려 있을 때 알림 팝업과 함께 새가 짹짹이는 소리 */
   chirp: boolean;
   /** 내가 지금 있는 지역(편지 쓸 때 보내는 곳의 기본값). 지역 id(core/places.ts) */
@@ -77,7 +79,9 @@ export const PROFILE_KEY = "saepyeonji.profile.v1";
 
 export const DEFAULT_PROFILE: Profile = {
   nickname: "", // 기본 이름("새 친구")은 쓰지 않아요: 같은 이름이 여러 명 생겨 헷갈려서. 카카오 닉네임이나 직접 정한 이름만
-  notify: { arrival: true, passing: false, reply: true },
+  // 2026-12-01 대표님: 따로 끄지 않으면 출발·중간·비/눈/사고·도착 알림이 모두 기본으로 가요
+  notify: { arrival: true, passing: true, reply: true },
+  notifyV: 2,
   chirp: true,
   homePlace: "seoul",
   fontScale: "normal",
@@ -101,7 +105,7 @@ export function useProfile() {
       if (raw) {
         const saved = JSON.parse(raw);
         if (saved.nickname === "새 친구") saved.nickname = ""; // 옛 기본 이름은 지워요
-        setProfile({ ...DEFAULT_PROFILE, ...saved, fontScale: saved.fontScale === "xlarge" ? "large" : saved.fontScale ?? "normal", notify: { ...DEFAULT_PROFILE.notify, ...saved.notify } });
+        setProfile({ ...DEFAULT_PROFILE, ...saved, fontScale: saved.fontScale === "xlarge" ? "large" : saved.fontScale ?? "normal", notify: { ...DEFAULT_PROFILE.notify, ...saved.notify, ...((saved.notifyV ?? 0) < 2 ? { passing: true } : {}) }, notifyV: 2 });
       }
     } catch {}
     setReady(true);
