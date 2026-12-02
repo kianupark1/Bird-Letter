@@ -87,7 +87,7 @@
 - **인스타 격자 하루 3개 같은 색**: 날마다 남색 → 황토 → 한지 → 먹 → 다홍(`promo/build-covers.mts`, START 2026-11-17 = 남색). **새 글을 일정에 넣으면 `npx tsx promo/build-covers.mts` 다시 돌리기**(색 표지 자동, 특별 글에 표지가 필요하면 `colorCover: true`). 특별 글은 하루 3개를 넘기지 않게 그날 자동 글 자리를 바꿔 넣기.
 - 스레드 전략: 짧게·질문/투표(`poll: [...]`)로 끝내기·해시태그 1개·하루 여러 번·댓글엔 대표님이 빨리 답. **댓글 → 진짜 편지 이벤트**: "🕊 댓글 편지 배달"이 들어간 우리 글에 댓글을 달면 대표님 계정으로 비둘기 편지(약 1시간)가 가고 링크 답글이 달림(`scripts/threads-letters.mjs`, `core/campaign.ts`, 서버 `/api/campaign/letter` = GitHub OIDC aud `bird-letter-campaign`만, `threads-letters.yml` 한 번 돌면 5시간 40분 동안 5분마다, 기록 `campaign-log` 브랜치).
 - 만든 사람 글로 퍼뜨리기: 긱뉴스 Show GN(계정 animalmode, **2026-11-23 저녁 8시부터** 글쓰기, 알림 예약됨)·디스콰이엇·Product Hunt 등 붙여 넣을 글은 `docs/만든사람-글.md`, `docs/앱소개-사이트.md`. 블로그 체험단은 2주 뒤 소규모 시험(유료라 재무 → 대표 승인, "광고/협찬" 표시 필수).
-- **12/2 공격적 홍보**: 스레드 하루 4번(10:30 dev·12:30 talk1 영상·15:30 talk3·20:30 talk2, 주제 태그 돌림)+아침·저녁, 인스타는 하루 3개. 새 광고 8탄 `reel-nomsg`(카톡·문자가 사라진 세상, **목소리 없이 음악+자막** — 대표님 "목소리 별로", 앞으로 광고는 자막 위주).
+- **12/2 공격적 홍보**: 스레드 하루 4번(10:30 dev·12:30 talk1 영상·15:30 talk3·20:30 talk2, 주제 태그 돌림)+아침·저녁, 인스타는 하루 3개. 새 광고 8탄 `reel-nomsg`(카톡·문자가 사라진 세상, **목소리 없이 음악+자막** — 대표님 "목소리 별로", 앞으로 광고는 자막 위주). 9탄 `reel-slow`(기다림이 사라진 시대: 공감 글씨 화면 → 기다릴수록 반갑다). **2026-12-02 대표님: ElevenLabs 없이 간다** → 새 광고는 있는 그림(`promo/inbox/*`)·글씨 화면·앱 화면·코드로 만든 카드로.
 - 홍보물 만들기: 카드 `promo/build-carousel*.mts`·`build-classic*.mts`·`build-story.mts`, 릴스 `promo/build-reel-*.mts`(철수 씨·영희 씨, 연출 표시), 영상 4:5 사본 `promo/video/card/`. 인스타 자동 게시는 JPG만(카드마다 같은 이름 .jpg). X 영상 글은 표지 그림(`cover` 칸 = 그림 경로, png 없으면 jpg 지정).
 - GitHub 예약 실행은 자주 늦거나 빠짐 → 근본 해결은 QStash 정시 예약(`/api/autopost/tick`), **대표님이 GitHub 토큰을 Vercel `GH_DISPATCH_TOKEN`에 넣은 뒤** `autopost-setup.yml` 실행.
 
