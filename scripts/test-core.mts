@@ -1051,7 +1051,10 @@ import { welcomeMeta, welcomeRoute, welcomeText, isWelcome, WELCOME_FROM } from 
 {
   const AP = await import("../scripts/auto-post.mjs");
   const sch = JSON.parse(readFileSync(new URL("../promo/schedule.json", import.meta.url), "utf8"));
-  const over = sch.posts.filter((q: any) => q.to?.includes("threads")).map((q: any) => [q, [...AP.fillText(AP.soonify(AP.upgraded(q), sch.stores?.android), "threads").text].length]).filter(([, n]: any) => n > 500).map(([q, n]: any) => `${q.date ?? q.day} ${q.slot} ${n}`);
+  // 이미 올린 지난 글은 빼고(안드로이드 줄이 늘어도 다시 안 올라감), 오늘·앞으로 올릴 글만 봐요
+  const kst = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  const dOf = (q: any) => q.date ?? (typeof q.day === "number" ? new Date(Date.parse(sch.launch + "T00:00:00Z") + q.day * 864e5).toISOString().slice(0, 10) : "9999");
+  const over = sch.posts.filter((q: any) => q.to?.includes("threads") && dOf(q) >= kst).map((q: any) => [q, [...AP.fillText(AP.soonify(AP.upgraded(q), sch.stores?.android), "threads").text].length]).filter(([, n]: any) => n > 500).map(([q, n]: any) => `${q.date ?? q.day} ${q.slot} ${n}`);
   eq("스레드 글은 모두 500자 이하(넘으면 threadsText)", over.join(", "), "");
   eq("threadsText가 있으면 스레드엔 그 글", AP.fillText({ text: "긴 글\n\n{{받기}}", threadsText: "짧은 글\n\n{{받기}}", to: ["threads"] }, "threads").text.startsWith("짧은 글"), true);
 }

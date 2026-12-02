@@ -92,7 +92,7 @@ export function storeLines(st, to) {
   // 2026-11-24 대표님 "무조건 머무르게": 맨 위는 설치 없이 바로 써 보기(소개 페이지 → 편지 쓰기·카카오 1초 시작), 앱은 그 아래
   const out = ["✉️ 설치 없이 바로 써 보기 👉 https://bird-letter.vercel.app/welcome"];
   if (st.ios) out.push(`🍎 아이폰 앱 👉 ${st.ios}`);
-  if (st.android) out.push(`👉 구글 플레이 바로 가기 ${st.android}`);
+  if (st.android) out.push(`🤖 안드로이드 앱 👉 ${st.android}`);
   // 플레이 전에는 갤럭시 스토어(삼성 폰)로, 플레이는 곧(2026-11-11 대표님)
   else if (st.galaxy) out.push(`👉 갤럭시 스토어 바로 가기 ${st.galaxy}`, "구글 플레이는 곧 출시돼요");
   // 2026-11-16 대표님: 플레이 출시(11/27 신청) 전까지 안드로이드는 웹으로 바로(크롬 설치 버튼 한 번·앱 꺼도 알림)
