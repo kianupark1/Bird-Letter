@@ -3,6 +3,7 @@ import { lastLogin, type LoginKind as LastKind } from "@/lib/lastLogin";
 import { openAppOrStore } from "@/lib/openApp";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useBeforePaint } from "@/lib/fastStart";
 import PhoneLogin from "@/components/PhoneLogin";
 import { PHONE_LOGIN_READY } from "@/lib/firebase/phone";
 import { CuteArt } from "@/components/CuteBird";
@@ -51,9 +52,14 @@ export default function LoginStart({ onDone, inviter, next }: { onDone: () => vo
     const seen = window.setTimeout(() => track("start_view"), 2500);
     // 소개 페이지·광고의 [설치 없이 지금 편지 써 보기](/?try=1)는 편지 쓰기 화면으로 바로
     // 2026-11-27: 첫 화면 18명 중 [써 보기]를 누른 사람 0 → 이 폰에서 처음 온 사람은 버튼 없이 편지 쓰기 화면부터(가입·로그인은 '이미 가입했어요'로)
-    if (new URLSearchParams(location.search).get("try") === "1") { track("trial_open"); setStage("write"); }
-    else if (isFirstVisit()) { track("trial_auto"); setStage("write"); }
+    if (new URLSearchParams(location.search).get("try") === "1") track("trial_open");
+    else if (isFirstVisit()) track("trial_auto");
     return () => window.clearTimeout(seen);
+  }, [trialOk]);
+  // 2026-12-02 "처음에 늦게 뜸": 첫 화면이 잠깐 보였다가 편지 쓰기로 바뀌지 않게, 화면에 그리기 전에 바로 편지 쓰기로
+  useBeforePaint(() => {
+    if (!trialOk) return;
+    if (new URLSearchParams(location.search).get("try") === "1" || isFirstVisit()) setStage("write");
   }, [trialOk]);
   const afterJoin = () => (stage === "join" && readTrialDraft() ? "/send?draft=1" : undefined);
   useEffect(() => {
