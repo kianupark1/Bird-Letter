@@ -2,6 +2,7 @@
 import Busy from "@/components/Busy";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { getRoute } from "@/lib/routes";
 import { letterProgress, readChecked, syncReadMarks, useLetters, useNow, type Letter } from "@/lib/letters";
 import { isScheduled } from "../../core/schedule";
@@ -42,9 +43,26 @@ import WhoSearch from "@/components/WhoSearch";
 import { rowInfo } from "@/lib/chatRow";
 import { KIND_LABEL, loginKind, markSameAsked, otherAccountHere, saveLastLogin, type LastLogin } from "@/lib/lastLogin";
 
+// 2026-12-02 "처음에 늦게 뜸": 앱을 다시 열면 친구 화면으로 가는 걸(카톡처럼) 홈을 다 그린 뒤 새로 고침하지 않고,
+// 그리기 전에 바로 옮겨요(로그인 확인·편지 불러오기를 두 번 하지 않게)
+function openFriendsFirst(): boolean {
+  try {
+    if (!localStorage.getItem("saepyeonji.seenInbox.v1") || sessionStorage.getItem("saepyeonji.opened.v1")) return false;
+    if (location.pathname !== "/" || location.search || readTrialDraft()) return false;
+    const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    const openedAtHome = !nav || (new URL(nav.name).pathname === "/" && !new URL(nav.name).search);
+    if (!openedAtHome) return false;
+    sessionStorage.setItem("saepyeonji.opened.v1", "1");
+    return true;
+  } catch { return false; }
+}
+
 export default function Home() {
   const { state, recheck } = useSession();
-  if (state === "checking") return <Busy />;
+  const router = useRouter();
+  const [leaving, setLeaving] = useState(false);
+  useBeforePaint(() => { if (state === "ready" && openFriendsFirst()) { setLeaving(true); router.replace("/friends"); } }, [state]);
+  if (state === "checking" || leaving) return <Busy />;
   if (state === "login") return <LoginStart onDone={recheck} />;
   return <Inbox />;
 }
@@ -57,14 +75,9 @@ function Inbox() {
   // 이 폰에서 편지 목록을 본 적 있는 사람만, 앱을 연 첫 화면일 때만(편지 탭을 눌러 오거나 링크·알림·써 둔 편지로 온 건 그대로)
   useEffect(() => {
     try {
-      const seen = localStorage.getItem("saepyeonji.seenInbox.v1");
-      const first = !sessionStorage.getItem("saepyeonji.opened.v1");
+      // 친구 화면으로 옮기는 건 위 Home에서 그리기 전에 해요. 여기서는 "이 폰에서 편지 목록을 봤다"만 적어요
       sessionStorage.setItem("saepyeonji.opened.v1", "1");
       localStorage.setItem("saepyeonji.seenInbox.v1", "1");
-      // 이 문서를 처음 연 주소가 홈(/)일 때만(다른 화면에서 편지 탭을 눌러 온 건 아님)
-      const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
-      const openedAtHome = !nav || (new URL(nav.name).pathname === "/" && !new URL(nav.name).search);
-      if (seen && first && openedAtHome && !location.search && !readTrialDraft()) window.location.replace("/friends");
     } catch {}
   }, []);
   useEffect(() => { const d = readTrialDraft(); if (d) window.location.replace(d.replyId ? `/letter/${encodeURIComponent(d.replyId)}` : "/send?draft=1"); }, []);
