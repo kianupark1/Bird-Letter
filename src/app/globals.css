@@ -1365,3 +1365,9 @@ main.app.room.chat .roomtop button.ch-map { height: 132px; max-height: 132px; }
 .trial-perk { margin: 6px 2px 0; padding: 8px 12px; border-radius: 12px; background: #FFF3D6; color: #16110E; font-size: 14px; }
 .trial-gifts { display: block; margin-top: 6px; font-size: 14px; line-height: 1.5; background: #FFF3D6; color: #16110E; border-radius: 10px; padding: 8px 10px; }
 .trial-gifts b { font-size: inherit; }
+
+/* 받은 편지: 앱으로 받기(2026-12-02) */
+.recv-app { display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 18px; background: #FFF6E0; }
+.recv-app > b { font-size: 18px; line-height: 1.35; }
+.recv-app > span { font-size: 14px; opacity: .8; line-height: 1.5; }
+@media (prefers-color-scheme: dark) { .recv-app { background: rgba(240,188,92,.14); } }
