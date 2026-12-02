@@ -3086,6 +3086,75 @@
       "video": "video/reel-action-ex.mp4",
       "topicTag": "애니메이션",
       "text": "선글라스 비둘기 요원의 첫 번째 미션 🕶️🕊\n\n{{받기}}\n\n서울에서 부산까지, 단 한 통의 편지를 위해.\n폭우 · 나무 · 붕어빵, 세 번의 위기를 넘어서.\n\n2편 보고 싶으면 댓글로 미션을 정해 주세요 👇\n\n(연출된 가상의 이야기)\n\n#애니메이션"
+    },
+    {
+      "date": "2026-12-02",
+      "slot": "special42",
+      "to": [
+        "instagram"
+      ],
+      "carousel": [
+        "06-android.png",
+        "app-01-what.png",
+        "app-03-birds.png",
+        "app-06-kakao.png"
+      ],
+      "image": "06-android.png",
+      "text": "안드로이드에도 새편지가 날아왔어요 🕊🤖\n\n이제 구글 플레이에서 ‘새편지’를 찾아 주세요.\n아이폰 친구와도 편지가 오가요.\n\n실제 거리만큼 새가 날아가 전해 주는 느린 편지.\n첫 편지, 누구에게 보낼 거예요? 댓글로 👇\n\n{{받기}}\n\n기다림도 소통의 일부입니다.\n\n#새편지 #안드로이드 #앱추천 #편지 #감성앱"
+    },
+    {
+      "date": "2026-12-02",
+      "slot": "special43",
+      "to": [
+        "threads"
+      ],
+      "carousel": [
+        "06-android.png",
+        "app-01-what.png",
+        "app-03-birds.png",
+        "app-06-kakao.png"
+      ],
+      "image": "06-android.png",
+      "topicTag": "앱추천",
+      "text": "갤럭시 쓰는 분들, 기다리셨죠 🤖🕊\n\n{{받기}}\n\n새편지가 구글 플레이에 나왔어요.\n실제 거리만큼 새가 날아가 전해 주는 느린 편지예요.\n아이폰 친구와도 편지가 오가요.\n\n#앱추천"
+    },
+    {
+      "date": "2026-12-02",
+      "slot": "special44",
+      "to": [
+        "threads"
+      ],
+      "carousel": [
+        "06-android.png",
+        "app-01-what.png",
+        "app-03-birds.png",
+        "app-06-kakao.png"
+      ],
+      "image": "06-android.png",
+      "topicTag": "1인개발",
+      "text": "1인 개발 앱, 드디어 구글 플레이 정식 출시했어요 🎉\n\n{{받기}}\n\n테스터 12명 × 14일, 검토 두 번 끝에 통과.\n아이폰에 이어 안드로이드까지 날아갔어요.\n써 보고 아쉬운 점 하나만 알려 주세요 🙏\n\n#1인개발"
+    },
+    {
+      "date": "2026-12-02",
+      "slot": "special45",
+      "to": [
+        "threads"
+      ],
+      "carousel": [
+        "06-android.png",
+        "app-01-what.png",
+        "app-03-birds.png",
+        "app-06-kakao.png"
+      ],
+      "image": "06-android.png",
+      "topicTag": "안드로이드",
+      "text": "안드로이드에도 새가 날아왔어요 🕊\n\n{{받기}}\n\n편지를 쓰고 새를 고르면, 실제 새의 비행 속도를 바탕으로 날아가요.\n비 오면 늦고, 가끔 나무에도 걸려요. 그래도 꼭 도착해요.\n\n어떤 새에게 맡길래요?\n\n#안드로이드",
+      "poll": [
+        "빠른 매",
+        "든든한 비둘기",
+        "느긋한 참새",
+        "밤의 부엉이"
+      ]
     }
   ]
 }
