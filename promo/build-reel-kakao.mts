@@ -26,9 +26,10 @@ const f = (p: string) => "file://" + resolve(root, p);
 // 7탄(action, 2026-11-30 대표님 "액션 영화처럼, 웃긴 코드로, 헤어진 여친에게"): 선글라스 비둘기 요원, 예고편 목소리(Lee Sin), 1.08배
 // 8탄(nomsg, 2026-12-02 대표님 "카톡과 문자가 없다면… 새편지만 존재한다면, 헤어진 여친을 다시 만나게 된 이야기"): 안드로이드 출시 뒤 첫 광고, 끝 화면에 앱스토어·구글 플레이 둘 다
 const STORY = (["dad", "dad2", "gone2", "friend", "army", "action", "nomsg"] as const).find((x) => x === process.argv[2]) ?? "kakao";
-const SPD = STORY === "nomsg" ? 1.05 : STORY === "action" ? 1.08 : STORY === "gone2" ? 1.12 : STORY === "army" ? 1.1 : 1; // 내레이션·장면을 이만큼 빠르게
+const SPD = STORY === "action" ? 1.08 : STORY === "gone2" ? 1.12 : STORY === "army" ? 1.1 : 1; // 내레이션·장면을 이만큼 빠르게
 const SRC = STORY === "nomsg" ? "promo/inbox/nomsg" : STORY === "action" ? "promo/inbox/action-ex" : STORY === "army" ? "promo/inbox/kakao-army" : STORY === "friend" ? "promo/inbox/kakao-friend" : STORY === "kakao" || STORY === "gone2" ? "promo/inbox/kakao-gone" : STORY === "dad2" ? "promo/inbox/kakao-dad2" : "promo/inbox/kakao-dad";
-const VOICE = STORY === "nomsg" ? "promo/inbox/nomsg/voice1.mp3" : STORY === "action" ? "promo/inbox/action-ex/voice_2.mp3" : STORY === "army" ? "promo/inbox/kakao-army/voice.mp3" : STORY === "friend" ? "promo/inbox/kakao-friend/voice.mp3" : STORY === "kakao" ? "promo/inbox/kakao-gone/voice.mp3" : STORY === "gone2" ? "promo/inbox/kakao-gone2/voice.mp3" : "promo/inbox/kakao-dad/voice.mp3";
+// 2026-12-02 대표님 "목소리 빼고 자막만": nomsg는 음악+자막만
+const VOICE = STORY === "nomsg" ? "" : STORY === "action" ? "promo/inbox/action-ex/voice_2.mp3" : STORY === "army" ? "promo/inbox/kakao-army/voice.mp3" : STORY === "friend" ? "promo/inbox/kakao-friend/voice.mp3" : STORY === "kakao" ? "promo/inbox/kakao-gone/voice.mp3" : STORY === "gone2" ? "promo/inbox/kakao-gone2/voice.mp3" : "promo/inbox/kakao-dad/voice.mp3";
 const NAME = STORY === "nomsg" ? "reel-nomsg" : STORY === "action" ? "reel-action-ex" : STORY === "army" ? "reel-kakao-army" : STORY === "friend" ? "reel-kakao-friend" : STORY === "kakao" ? "reel-kakao" : STORY === "dad2" ? "reel-kakao-dad2" : STORY === "gone2" ? "reel-kakao-gone2" : "reel-kakao-dad";
 const END = STORY === "nomsg"
   ? { ios: "🍎 앱스토어 · 🤖 구글 플레이 ‘새편지’", android: "💌 받는 사람은 <span style='color:#F0BC5C'>앱 없이 링크로</span> 바로 열어요<br><span style='font-size:32px;font-weight:600;opacity:.85'>설치 없이 써 보기 · bird-letter.vercel.app</span>" }
@@ -115,18 +116,18 @@ const FRIEND: Sc[] = [
 ];
 // 8탄 장면(카톡·문자가 사라진 세상)
 const NOMSG: Sc[] = [
-  { a: 0, b: 5.9, img: "s1", fx: [0.33, 0.45], z: [1.2, 1.0], cap: "만약…<br><span class='y'>카톡도, 문자도</span><br>사라진다면?", hook: true },
-  { a: 5.9, b: 10.2, img: "s2", fx: [0.55, 0.45], z: [1.0, 1.1], cap: "남은 건<br><span class='y'>단 하나.</span>" },
-  { a: 10.2, b: 12.7, img: "s2", fx: [0.45, 0.4], z: [1.1, 1.2], cap: "새가 날아가 전해 주는<br><span class='y'>새편지</span>" },
-  { a: 12.7, b: 18.1, img: "s3", fx: [0.38, 0.72], z: [1.05, 1.12], cap: "3년 전 헤어진 그녀에게<br><span class='y'>꼭 하고 싶은 말</span>이 있었다" },
-  { a: 18.1, b: 22.8, img: "s4", fx: [0.25, 0.68], z: [1.0, 1.08], cap: "비둘기 요원.<br><span class='y'>부탁한다.</span>", chip: "TOP SECRET" },
-  { a: 22.8, b: 25.2, img: "s5", fx: [0.45, 0.45], z: [1.0, 1.15], cap: "<span class='y'>폭우</span>를 뚫고—", chip: "🌧 비 오면 천천히" },
-  { a: 25.2, b: 28.3, img: "s6", fx: [0.3, 0.62], z: [1.15, 1.0], cap: "가끔은<br><span class='y'>나무에도 걸리지만…</span>", chip: "⚠️ 사고 발생" },
-  { a: 28.3, b: 32.8, img: "s7", fx: [0.2, 0.55], z: [1.0, 1.08], cap: "편지는<br><span class='y'>반드시 도착한다.</span>", chip: "📬 도착" },
-  { a: 32.8, b: 38.0, img: "s8", fx: [0.45, 0.5], z: [1.0, 1.12], cap: "그날 밤,<br>부엉이가 <span class='y'>답장</span>을 물고 왔다", chip: "🦉 밤에만 나는 부엉이" },
-  { a: 38.0, b: 42.1, img: "s9", fx: [0.42, 0.45], z: [1.15, 1.0], cap: "모두가 잊고 있던<br><span class='y'>설렘</span>을 찾았다" },
-  { a: 42.1, b: 46.3, kind: "title" },
-  { a: 46.3, b: 52.5, kind: "end" },
+  { a: 0.0, b: 3.4, img: "s1", fx: [0.33, 0.45], z: [1.2, 1.0], cap: "만약…<br><span class='y'>카톡도, 문자도</span><br>사라진다면?", hook: true },
+  { a: 3.4, b: 7.0, img: "s2", fx: [0.55, 0.45], z: [1.0, 1.1], cap: "남은 건<br><span class='y'>단 하나.</span>" },
+  { a: 7.0, b: 10.6, img: "s2", fx: [0.45, 0.4], z: [1.1, 1.2], cap: "새가 날아가 전해 주는<br><span class='y'>새편지</span>" },
+  { a: 10.6, b: 14.2, img: "s3", fx: [0.38, 0.72], z: [1.05, 1.12], cap: "3년 전 헤어진 그녀에게<br><span class='y'>꼭 하고 싶은 말</span>이 있었다" },
+  { a: 14.2, b: 17.8, img: "s4", fx: [0.25, 0.68], z: [1.0, 1.08], cap: "비둘기 요원.<br><span class='y'>부탁한다.</span>", chip: "TOP SECRET" },
+  { a: 17.8, b: 21.4, img: "s5", fx: [0.45, 0.45], z: [1.0, 1.15], cap: "<span class='y'>폭우</span>를 뚫고—", chip: "🌧 비 오면 천천히" },
+  { a: 21.4, b: 25.0, img: "s6", fx: [0.3, 0.62], z: [1.15, 1.0], cap: "가끔은<br><span class='y'>나무에도 걸리지만…</span>", chip: "⚠️ 사고 발생" },
+  { a: 25.0, b: 28.6, img: "s7", fx: [0.2, 0.55], z: [1.0, 1.08], cap: "편지는<br><span class='y'>반드시 도착한다.</span>", chip: "📬 도착" },
+  { a: 28.6, b: 32.2, img: "s8", fx: [0.45, 0.5], z: [1.0, 1.12], cap: "그날 밤,<br>부엉이가 <span class='y'>답장</span>을 물고 왔다", chip: "🦉 밤에만 나는 부엉이" },
+  { a: 32.2, b: 35.8, img: "s9", fx: [0.42, 0.45], z: [1.15, 1.0], cap: "모두가 잊고 있던<br><span class='y'>설렘</span>을 찾았다" },
+  { a: 35.8, b: 39.0, kind: "title" },
+  { a: 39.0, b: 44.5, kind: "end" },
 ];
 // 7탄 장면(액션)
 const ACTION: Sc[] = [
@@ -164,6 +165,7 @@ const GONE2: Sc[] = [
   { a: 49.65, b: 55.1, img: "s09", fx: [0.45, 0.66], z: [1.0, 1.06], cap: "💬 카톡으로 링크만 보내면<br>받는 사람은<br><span class='y'>앱 없이 바로</span> 열어 봐요" },
   { a: 55.1, b: 63.5, kind: "end" },
 ];
+const NOMSG_FIC = NOMSG.find((x) => x.kind === "title")!.a;
 const S: Sc[] = (STORY === "nomsg" ? NOMSG : STORY === "action" ? ACTION : STORY === "kakao" ? KAKAO : STORY === "dad2" ? DAD2 : STORY === "gone2" ? GONE2 : STORY === "friend" ? FRIEND : STORY === "army" ? ARMY : DAD).map((x) => ({ ...x, a: x.a / SPD, b: x.b / SPD }));
 const T = S[S.length - 1].b;
 
@@ -203,7 +205,7 @@ ${S.map((s, i) => {
     ${s.chip ? `<div class="chip"><span>${s.chip}</span></div>` : ""}<div class="cap${s.hook ? " hook" : ""}">${s.cap}</div></div>`;
 }).join("\n")}
 <script>
-const FIC_END = ${STORY === "nomsg" ? 42.1 / SPD : STORY === "action" ? 49.82 / SPD : STORY === "kakao" ? 37.4 : STORY === "gone2" ? 44.95 / SPD : STORY === "friend" ? 33.82 : STORY === "army" ? 41.66 / SPD : 37.6}, END_AT = ${S[S.length - 1].a};
+const FIC_END = ${STORY === "nomsg" ? NOMSG_FIC : STORY === "action" ? 49.82 / SPD : STORY === "kakao" ? 37.4 : STORY === "gone2" ? 44.95 / SPD : STORY === "friend" ? 33.82 : STORY === "army" ? 41.66 / SPD : 37.6}, END_AT = ${S[S.length - 1].a};
 const S = ${JSON.stringify(S.map((s) => ({ a: s.a, b: s.b, fx: s.fx, z: s.z, img: !!s.img })))};
 const IW = ${H} * 1280 / 720; // 그림 높이를 화면에 맞췄을 때 너비
 const ease = (x) => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
@@ -242,10 +244,13 @@ await browser.close();
 
 mkdirSync(resolve(root, "promo/video/card"), { recursive: true });
 const card = resolve(root, `promo/video/card/${NAME}.mp4`);
-const voice = resolve(root, VOICE);
+const voice = VOICE ? resolve(root, VOICE) : "";
 const music = resolve(root, "promo/video/saepyeonji-15s.mp4");
 // 목소리는 그대로, 음악은 작게 깔고 끝에서 줄여요
-execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-framerate", String(FPS), "-i", `${tmp}/f%04d.jpg`, "-i", voice, "-stream_loop", "-1", "-i", music,
+if (!VOICE) execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-framerate", String(FPS), "-i", `${tmp}/f%04d.jpg`, "-stream_loop", "-1", "-i", music,
+  "-filter_complex", `[1:a]atrim=0:${T},volume=0.7,afade=t=out:st=${T - 2.5}:d=2.5[a]`,
+  "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-t", String(T), card]);
+else execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-framerate", String(FPS), "-i", `${tmp}/f%04d.jpg`, "-i", voice, "-stream_loop", "-1", "-i", music,
   "-filter_complex", `[2:a]atrim=0:${T},volume=0.16,afade=t=out:st=${T - 2}:d=2[m];[1:a]${SPD !== 1 ? `atempo=${SPD},` : ""}apad=whole_dur=${T}[v];[v][m]amix=inputs=2:duration=first:normalize=0[a]`,
   "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-t", String(T), card]);
 const tall = resolve(root, `promo/video/${NAME}.mp4`);
