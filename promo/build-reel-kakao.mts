@@ -29,7 +29,8 @@ const STORY = (["dad", "dad2", "gone2", "friend", "army", "action", "nomsg", "sl
 const SPD = STORY === "action" ? 1.08 : STORY === "gone2" ? 1.12 : STORY === "army" ? 1.1 : 1; // 내레이션·장면을 이만큼 빠르게
 const SRC = STORY === "nomsg" || STORY === "slow" ? "promo/inbox/nomsg" : STORY === "action" ? "promo/inbox/action-ex" : STORY === "army" ? "promo/inbox/kakao-army" : STORY === "friend" ? "promo/inbox/kakao-friend" : STORY === "kakao" || STORY === "gone2" ? "promo/inbox/kakao-gone" : STORY === "dad2" ? "promo/inbox/kakao-dad2" : "promo/inbox/kakao-dad";
 // 2026-12-02 대표님 "목소리 빼고 자막만": nomsg는 음악+자막만
-const VOICE = STORY === "nomsg" || STORY === "slow" ? "" : STORY === "action" ? "promo/inbox/action-ex/voice_2.mp3" : STORY === "army" ? "promo/inbox/kakao-army/voice.mp3" : STORY === "friend" ? "promo/inbox/kakao-friend/voice.mp3" : STORY === "kakao" ? "promo/inbox/kakao-gone/voice.mp3" : STORY === "gone2" ? "promo/inbox/kakao-gone2/voice.mp3" : "promo/inbox/kakao-dad/voice.mp3";
+// 2026-12-03 대표님 "음성은 빼자, 유치해": 모든 광고 목소리 없이(음악+자막). 예전 목소리 파일 이름은 기록으로만 남김
+const VOICE_OLD = STORY === "nomsg" || STORY === "slow" ? "" : STORY === "action" ? "promo/inbox/action-ex/voice_2.mp3" : STORY === "army" ? "promo/inbox/kakao-army/voice.mp3" : STORY === "friend" ? "promo/inbox/kakao-friend/voice.mp3" : STORY === "kakao" ? "promo/inbox/kakao-gone/voice.mp3" : STORY === "gone2" ? "promo/inbox/kakao-gone2/voice.mp3" : "promo/inbox/kakao-dad/voice.mp3";
 const NAME = STORY === "slow" ? "reel-slow" : STORY === "nomsg" ? "reel-nomsg" : STORY === "action" ? "reel-action-ex" : STORY === "army" ? "reel-kakao-army" : STORY === "friend" ? "reel-kakao-friend" : STORY === "kakao" ? "reel-kakao" : STORY === "dad2" ? "reel-kakao-dad2" : STORY === "gone2" ? "reel-kakao-gone2" : "reel-kakao-dad";
 const END = STORY === "nomsg" || STORY === "slow"
   ? { ios: "🍎 앱스토어 · 🤖 구글 플레이 ‘새편지’", android: "💌 받는 사람은 <span style='color:#F0BC5C'>앱 없이 링크로</span> 바로 열어요<br><span style='font-size:32px;font-weight:600;opacity:.85'>설치 없이 써 보기 · bird-letter.vercel.app</span>" }
@@ -261,6 +262,7 @@ await browser.close();
 
 mkdirSync(resolve(root, "promo/video/card"), { recursive: true });
 const card = resolve(root, `promo/video/card/${NAME}.mp4`);
+const VOICE = ""; void VOICE_OLD;
 const voice = VOICE ? resolve(root, VOICE) : "";
 const music = resolve(root, "promo/video/saepyeonji-15s.mp4");
 // 목소리는 그대로, 음악은 작게 깔고 끝에서 줄여요
