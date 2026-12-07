@@ -41,6 +41,9 @@ async function post(text, replyTo) {
 if (SEND && !token) { console.log("THREADS_ACCESS_TOKEN 이 없어요"); process.exit(0); }
 
 if (!st.active && START) {
+  // 출근·퇴근 시각에 딱 맞춰 출발(TARGET_AT보다 일찍 깼으면 기다림)
+  const target = Number(process.env.TARGET_AT ?? 0);
+  if (SEND && target > Date.now()) { console.log(`정각까지 ${Math.round((target - Date.now()) / 60000)}분 기다려요`); await sleep(target - Date.now()); }
   const n = (st.n ?? 0) + 1, routeId = process.env.ROUTE || liveRouteFor(n - 1);
   let L;
   if (SEND) {
