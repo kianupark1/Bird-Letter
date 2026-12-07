@@ -231,6 +231,8 @@ function SendForm() {
           <a className={KAKAO_SHARE_READY ? "cta ghost" : "cta big"} href={smsHref(tel, body)}>✉️ 문자로 알려 주기</a>
           <button type="button" className="cta ghost" onClick={async () => { try { await navigator.clipboard.writeText(body); setError("알림 글을 복사했어요. 카카오톡 등에 붙여 넣어 보내세요."); } catch { setError("복사하지 못했어요."); } }}>📋 알림 글 복사하기(카카오톡용)</button>
           {error && <div className="small" role="status">{error}</div>}
+          {/* 2026-12-07 초대 보상: 보낸 직후 한 번 더 퍼지게 */}
+          <Link href="/friends" className="invite-nudge">🎁 친구 초대하면 둘 다 새 옷 &lsquo;우체부 모자&rsquo; ›</Link>
           <button type="button" className="linkbtn" onClick={() => router.push(roomHref({ uid: sent.uid, name: sent.to }))}>건너뛰고 대화방으로 ›</button>
         </div>
       </main>

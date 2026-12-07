@@ -127,7 +127,7 @@ function Friends() {
 
       <div className="pphead">친구 {people.length > 0 && people.length}</div>
       {!loading && people.length === 0 && (
-        <div className="empty">아직 친구가 없어요.<br /><button type="button" className="linkbtn" onClick={() => setAdd(true)}>친구 초대하기 ›</button></div>
+        <div className="empty">아직 친구가 없어요.<br />🎁 초대 링크로 친구가 되면 둘 다 새 옷 &lsquo;우체부 모자&rsquo;를 받아요.<br /><button type="button" className="cta" style={{ marginTop: 10 }} onClick={() => setAdd(true)}>친구 초대하기</button></div>
       )}
       <ul className="klist">
         {people.map((t) => {
