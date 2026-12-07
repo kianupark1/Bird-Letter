@@ -12,8 +12,10 @@ import { birdFun } from "../../core/fun";
  * [새에게 맡기기]를 누르면 onReady → 가입 버튼이 나오고, 가입하면 편지 쓰기 화면에 그대로 채워져요.
  */
 export default function TrialLetter({ onReady, onBack, presetTo, replyId }: { onReady: () => void; onBack: () => void; /** 답장이면 받는 사람이 정해져 있어요 */ presetTo?: string; replyId?: string }) {
-  const [to, setTo] = useState(presetTo ?? "");
-  const [message, setMessage] = useState("");
+  // 2026-12-07 대표님 "처음 온 사람이 무조건 머무르게": 쓰기 화면까지 와서 한 글자도 안 쓰고 나가는 사람이 대부분(하루 20명 중 0~3명만 씀)
+  // → 받는 사람·첫 줄을 미리 채워 두어 버튼 한 번이면 새가 출발. 칩을 누르면 바꾸고, 직접 고쳐 써도 돼요
+  const [to, setTo] = useState(presetTo ?? "오랜 친구");
+  const [message, setMessage] = useState(presetTo ? "고마워. 편지 잘 받았어. 기다린 만큼 더 반가웠어." : "요즘 잘 지내? 문득 보고 싶어서 편지 써.");
   const [birdId, setBirdId] = useState("pigeon");
   // 2026-12-01 대표님: 새는 한 줄에 다 보이게, 매·밤 부엉이는 "가입 혜택"으로 보여 주기(가입은 보낼 때 어차피 1초)
   const night = isNight(Date.now());
@@ -53,7 +55,7 @@ export default function TrialLetter({ onReady, onBack, presetTo, replyId }: { on
       </>}
 
       <label className="trial-lbl" htmlFor="trial-msg">편지 <span className="trial-note">(눌러서 첫 줄 채우기)</span></label>
-      <div className="trial-chips" aria-label="첫 줄 빨리 쓰기">{STARTERS.map(([k, v]) => <button key={k} type="button" onClick={() => setMessage((m) => (m.trim() ? `${m.trimEnd()}\n${v}` : v))}>{k}</button>)}</div>
+      <div className="trial-chips" aria-label="첫 줄 빨리 쓰기">{STARTERS.map(([k, v]) => <button key={k} type="button" className={message === v ? "on" : ""} onClick={() => setMessage((m) => (!m.trim() || STARTERS.some(([, x]) => x === m) ? v : `${m.trimEnd()}\n${v}`))}>{k}</button>)}</div>
       <textarea id="trial-msg" className="field trial-msg" value={message} maxLength={MAX_LETTER_CHARS}
         onChange={(e) => setMessage(e.target.value)} placeholder={"요즘 잘 지내?\n문득 생각나서 편지 써."} />
 
@@ -72,11 +74,13 @@ export default function TrialLetter({ onReady, onBack, presetTo, replyId }: { on
       {PERK.has(bird.id) && <p className="trial-perk">🎁 <b>{bird.name}</b>는 가입하면 쓸 수 있는 새예요. 보낼 때 1초 가입이면 바로 출동해요!</p>}
       {ok && <p className="trial-mission">📁 미션: <b>{(presetTo || to.trim() || "그 사람")}</b>에게 편지를 전하라 · {bird.name} 요원 출동 준비 완료</p>}
 
+      <div className="trial-go-bar">
       <button type="button" className="sbtn trial-go" disabled={!ok}
         onClick={() => { saveTrialDraft({ to: to.trim(), message, birdId, ...(replyId ? { replyId } : {}) }); onReady(); }}>
-        🕊 새에게 맡기기
+        🕊 {presetTo ? "답장 맡기기" : `${to.trim() || "그 사람"}에게 ${bird.name} 보내기`}
       </button>
-      {!ok && <p className="trial-fine">한 줄만 써도 괜찮아요</p>}
+      {!ok ? <p className="trial-fine">한 줄만 써도 괜찮아요</p> : <p className="trial-fine">미리 채워 둔 글 그대로 보내도 돼요 · 고쳐 써도 좋아요</p>}
+      </div>
     </main>
   );
 }

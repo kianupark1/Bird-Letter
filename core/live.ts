@@ -38,7 +38,7 @@ export type LiveUpdate = { key: string; at: number; text: string };
 /** 중계 글(첫 글) */
 export function liveRootText(n: number, routeId: string, birdId: string, sentAt: number, arriveAt: number, link: string) {
   const b = getBird(birdId).name;
-  return `🕊 실시간 비행 중계 #${n}\n지금 ${b}가 서울에서 ${toward(destName(routeId))} 진짜 편지를 물고 출발했어요.\n\n${link}\n\n도착 예정 ${kst(arriveAt)} (약 ${dur(arriveAt - sentAt)}) · 비 오면 늦고, 가끔 나무에도 걸려요.\n도착하면 이 링크로 누구나 편지를 열어 볼 수 있어요. 어디쯤인지 댓글로 계속 알려 드릴게요 👇\n\n기다림도 소통의 일부입니다.\n\n#새편지`;
+  return `🕊 실시간 비행 중계 #${n}\n지금 ${b}가 서울에서 ${toward(destName(routeId))} 진짜 편지를 물고 출발했어요.\n\n${link}\n\n도착 예정 ${kst(arriveAt)} (약 ${dur(arriveAt - sentAt)}) · 비 오면 늦고, 가끔 나무에도 걸려요.\n도착하면 이 링크로 누구나 편지를 열어 볼 수 있어요. 어디쯤인지 댓글로 계속 알려 드릴게요 👇\n\n✋ 다음 중계는 어느 도시로 보낼까요? 댓글로 정해 주세요.\n\n기다림도 소통의 일부입니다.\n\n#새편지`;
 }
 
 /** 중계 댓글들(시각 순): 지나는 곳마다, 사고 나면 멈춤·다시 출발, 마지막에 도착 */
@@ -55,6 +55,6 @@ export function liveUpdates(id: string, routeId: string, birdId: string, sentAt:
     out.push({ key: "stall", at: sentAt + plan.stall.from, text: `⚠️ ${kst(sentAt + plan.stall.from)} ${m.title}\n${m.body}` });
     out.push({ key: "go", at: sentAt + plan.stall.to, text: `🕊 ${kst(sentAt + plan.stall.to)} ${bird.name}가 다시 날아올랐어요!` });
   }
-  out.push({ key: "arrive", at: arriveAt, text: `📬 ${kst(arriveAt)} 도착했어요! ${dur(arriveAt - sentAt)} 걸렸어요.\n이제 누구나 편지를 열어 볼 수 있어요 👇\n${link}\n\n나도 누군가에게 보내 보기 👉 https://bird-letter.vercel.app/welcome` });
+  out.push({ key: "arrive", at: arriveAt, text: `📬 ${kst(arriveAt)} 도착했어요! ${dur(arriveAt - sentAt)} 걸렸어요.\n이제 누구나 편지를 열어 볼 수 있어요 👇\n${link}\n\n나도 누군가에게 보내 보기 👉 https://bird-letter.vercel.app/welcome\n✋ 다음 중계 도시도 댓글로 정해 주세요!` });
   return out.sort((a, b) => a.at - b.at);
 }
