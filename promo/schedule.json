@@ -1373,17 +1373,12 @@
         "instagram",
         "threads"
       ],
-      "text": "올해가 가기 전에 \"고마웠어\" 말하고 싶은 사람 있어요? 🕊\n\n{{받기}}\n\n연말엔 카톡 말고, 새가 물고 가는 편지로.\n\n기다림도 소통의 일부입니다.\n\n#새편지 #연말 #고마워 #편지 #감성",
-      "image": "cv/cv-2026-12-08-evening.png",
-      "carousel": [
-        "cv/cv-2026-12-08-evening.png",
-        "more-24-thanks.png",
-        "story/d28-evening-more-24-thanks-2.png",
-        "story/how.png",
-        "story/easy.png",
-        "story/cta.png"
-      ],
-      "color": "황토"
+      "text": "카톡은 1초면 가는데, 이 편지는 5시간 6분 걸렸어요 🕊\n\n{{받기}}\n\n12월 7일, 서울에서 부산까지 비둘기가 진짜 편지를 물고 날아간 기록을 30초로 줄였어요.\n실제 새의 비행 속도를 바탕으로, 실제 거리만큼.\n\n매일 아침 8:30·저녁 5:30 스레드에서 실시간 중계해요.\n다음엔 어느 도시로 보낼까요? 댓글로 정해 주세요 👇\n\n기다림도 소통의 일부입니다.\n\n#새편지 #실시간중계 #느린편지 #편지 #감성",
+      "color": "황토",
+      "video": "video/reel-live-1.mp4",
+      "cover": "video/card/reel-live-1-cover.jpg",
+      "note": "12/7 실시간 중계 #1 영상(build-reel-live.mts)",
+      "igCover": "cards/cv/cv-2026-12-08-evening-reel.jpg"
     },
     {
       "day": 29,
