@@ -1385,3 +1385,6 @@ main.app.room.chat .roomtop button.ch-map { height: 132px; max-height: 132px; }
 .wardrobe-invite { display: flex; flex-direction: column; gap: 6px; text-align: center; padding: 12px; border-radius: 16px; background: #FFF6E0; width: 100%; }
 .wardrobe-invite span { font-size: 14px; opacity: .8; }
 @media (prefers-color-scheme: dark) { .wardrobe-invite { background: rgba(240,188,92,.14); } }
+
+.invite-nudge { display: block; text-align: center; padding: 10px 12px; border-radius: 14px; background: #FFF6E0; color: inherit; text-decoration: none; font-size: 15px; font-weight: 600; }
+@media (prefers-color-scheme: dark) { .invite-nudge { background: rgba(240,188,92,.14); } }
