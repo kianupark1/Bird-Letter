@@ -77,7 +77,7 @@ export async function shareInviteToKakao(code: string, inviterName: string): Pro
       objectType: "feed",
       content: {
         title: `💌 ${inviterName}님이 편지를 주고받고 싶대요`,
-        description: "카톡으로는 어려운 말도, 새가 천천히 전해 주면 한결 부드러워져요 🕊",
+        description: "카톡으로는 어려운 말도, 새가 천천히 전해 주면 한결 부드러워져요 🕊\n🎁 친구가 되면 둘 다 새 옷 '우체부 모자'를 받아요",
         imageUrl: `${location.origin}/og.png`,
         link,
       },

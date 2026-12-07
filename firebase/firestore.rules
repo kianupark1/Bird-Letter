@@ -42,7 +42,9 @@ service cloud.firestore {
         allow read: if signedIn() && request.auth.uid == uid;
         allow create, update: if signedIn()
           && (request.auth.uid == uid || request.auth.uid == friendUid)
-          && request.resource.data.keys().hasOnly(['uid', 'name', 'at', 'bird', 'photo', 'prev'])
+          && request.resource.data.keys().hasOnly(['uid', 'name', 'at', 'bird', 'photo', 'prev', 'via'])
+          // 초대 링크·친구 코드로 맺었다는 표시(초대 보상). 없어도 됨
+          && (!('via' in request.resource.data) || request.resource.data.via == 'invite')
           && request.resource.data.uid == friendUid
           // 같은 사람이 예전에 쓰던 계정 목록(편지 링크를 열었던 임시 계정). 없어도 되고, 10개까지
           && (!('prev' in request.resource.data) || (request.resource.data.prev is list && request.resource.data.prev.size() <= 10))

@@ -12,7 +12,8 @@ export function inviteText(nickname: string) {
   const live = STORE.android || STORE.galaxy || !!STORE.iosUrl;
   // 2026-11-09 대표님: "내가 보낸 걸 상대가 받길 원하는 것 · 카톡으로 힘든 말을 기분 풀리는 시간을 주는 것 · 궁금증"
   const head = `💌 ${who}님이 당신과 편지를 주고받고 싶대요\n카톡으로는 꺼내기 어려운 말도, 새가 천천히 전해 주면 마음이 한결 풀려요 🕊`;
-  return live
+  const gift = "\n🎁 이 링크로 친구가 되면 둘 다 새 옷 '우체부 모자'를 받아요.";
+  return (live
     ? `${head}\n링크를 누르면 앱을 받고 바로 ${who}님과 친구가 돼요.`
-    : `${head}\n링크를 누르면 버튼 한 번으로 가입하고 바로 ${who}님과 친구가 돼요.`;
+    : `${head}\n링크를 누르면 버튼 한 번으로 가입하고 바로 ${who}님과 친구가 돼요.`) + gift;
 }

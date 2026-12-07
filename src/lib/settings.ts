@@ -20,6 +20,8 @@ export type Profile = {
   theme?: Theme;
   /** 내 새(내 얼굴이 되는 새 그림). 처음 가입할 때 직접 골라요. 비어 있으면 아직 안 고른 것 */
   avatarBird: string;
+  /** 내 새가 입은 옷(core/inviteReward.ts로 가진 것만). 이 폰에만 저장 */
+  wear?: string[];
   /** 마지막으로 "내 위치로" 찾았을 때의 구 이름(예: 부산 해운대구). 표시용이고 좌표는 저장하지 않아요 */
   homeLabel?: string;
   /** 내 동네(구)를 친구에게 알려 줄지. 기본 켜짐. 끄면 친구가 받는 곳을 직접 골라요 */
