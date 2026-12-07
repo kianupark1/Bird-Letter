@@ -17,7 +17,7 @@ on:
         description: "true 면 실제로 올리고, false 면 미리보기만"
         default: "false"
       start:
-        description: "진행 중인 중계가 없으면 지금 새로 시작(true/false)"
+        description: "진행 중인 중계가 없으면 지금 새로 시작(true/false, slot = 정시 예약이 부를 때: 아침·저녁 칸에 아직 없으면 시작)"
         default: "false"
       route:
         description: "노선(비우면 순서대로): seoul-busan·seoul-gangneung·seoul-gwangju·seoul-daejeon·seoul-jeonju"
@@ -61,11 +61,11 @@ jobs:
           # 아침 칸 = 한국 8~15시, 저녁 칸 = 16~23시. 그 칸에 이미 시작한 중계가 있으면 새로 시작하지 않아요
           SLOT=$([ "$H" -ge 8 ] && [ "$H" -le 15 ] && echo am || ([ "$H" -ge 16 ] && echo pm) || echo none)
           DONE=$(node -e 'const s=require(process.env.STATE_FILE);const k=t=>{const d=new Date(t+9*36e5);const h=d.getUTCHours();return d.toISOString().slice(0,10)+(h>=8&&h<=15?"am":h>=16?"pm":"x")};const all=[...(s.history||[]),...(s.active?[s.active]:[])].map(x=>k(x.sentAt));const d=new Date(Date.now()+9*36e5).toISOString().slice(0,10);console.log(all.includes(d+process.argv[1])?"yes":"no")' "$SLOT")
-          if [ "$EVENT" = "schedule" ]; then
+          if [ "$EVENT" = "schedule" ] || [ "$IN_START" = "slot" ]; then
             if [ "$SLOT" != "none" ] && [ "$DONE" = "no" ]; then export START=true; else export START=false; fi
           else export START="$IN_START"; fi
           # 정각(8:30·17:30) 전에 깼으면 그때까지 기다렸다 출발
-          if [ "$START" = "true" ] && [ "$EVENT" = "schedule" ]; then
+          if [ "$START" = "true" ] && { [ "$EVENT" = "schedule" ] || [ "$IN_START" = "slot" ]; }; then
             T=$([ "$SLOT" = am ] && echo "08:30" || echo "17:30")
             export TARGET_AT=$(( $(TZ=Asia/Seoul date -d "today $T" +%s) * 1000 ))
           fi
