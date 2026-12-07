@@ -3587,13 +3587,8 @@
       "to": [
         "threads"
       ],
-      "topicTag": "감성",
-      "text": "연락 끊긴 친구에게 먼저 연락할 용기, 있어요?\n\n{{받기}}\n\n편지는 바로 답장 안 해도 돼서 덜 부담스러워요.\n\n#감성",
-      "poll": [
-        "있다",
-        "없다",
-        "편지라면 해 볼게"
-      ],
+      "topicTag": "이벤트",
+      "text": "댓글 달면, 진짜 편지가 날아가요 🕊\n\n{{받기}}\n\n이 글에 아무 말이나 남겨 주시면 비둘기가 편지 한 통을 물고 출발해요.\n도착까지 1시간쯤, 오는 동안 지도에서 어디쯤인지 볼 수 있어요.\n(답글로 링크를 달아 드려요 · 가입 없이 열어 볼 수 있어요)\n\n🕊 댓글 편지 배달\n\n#새편지",
       "carousel": [
         "cv/cv-2026-12-08-talk2.png"
       ],
@@ -3656,6 +3651,344 @@
       ],
       "image": "cv/cv-2026-12-09-talk2.png",
       "color": "한지"
+    },
+    {
+      "date": "2026-12-10",
+      "slot": "talk1",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "감성",
+      "text": "요즘은 '읽음' 표시 하나에 하루 기분이 정해지죠.\n\n{{받기}}\n\n#감성",
+      "poll": [
+        "읽씹 당해 본 적 있다",
+        "읽씹 해 본 적 있다",
+        "둘 다…"
+      ],
+      "carousel": [
+        "cv/cv-2026-12-10-talk1.png"
+      ],
+      "image": "cv/cv-2026-12-10-talk1.png",
+      "color": "먹"
+    },
+    {
+      "date": "2026-12-10",
+      "slot": "talk3",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "일상",
+      "text": "빨리 답장하는 사람이 좋아요, 천천히 답장하는 사람이 좋아요?\n\n{{받기}}\n\n#일상",
+      "poll": [
+        "빨리",
+        "천천히",
+        "사람 따라"
+      ],
+      "carousel": [
+        "cv/cv-2026-12-10-talk3.png"
+      ],
+      "image": "cv/cv-2026-12-10-talk3.png",
+      "color": "먹"
+    },
+    {
+      "date": "2026-12-10",
+      "slot": "talk2",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "이벤트",
+      "text": "댓글 달면, 진짜 편지가 날아가요 🕊\n\n{{받기}}\n\n이 글에 아무 말이나 남겨 주시면 비둘기가 편지 한 통을 물고 출발해요.\n도착까지 1시간쯤, 오는 동안 지도에서 어디쯤인지 볼 수 있어요.\n(답글로 링크를 달아 드려요 · 가입 없이 열어 볼 수 있어요)\n\n🕊 댓글 편지 배달\n\n#새편지",
+      "carousel": [
+        "cv/cv-2026-12-10-talk2.png"
+      ],
+      "image": "cv/cv-2026-12-10-talk2.png",
+      "color": "먹"
+    },
+    {
+      "date": "2026-12-11",
+      "slot": "talk1",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "감성",
+      "text": "마지막으로 누군가를 기다리며 설렌 게 언제예요?\n\n{{받기}}\n\n#감성",
+      "carousel": [
+        "cv/cv-2026-12-11-talk1.png"
+      ],
+      "image": "cv/cv-2026-12-11-talk1.png",
+      "color": "다홍"
+    },
+    {
+      "date": "2026-12-11",
+      "slot": "talk3",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "연애",
+      "text": "좋아하는 사람 답장, 몇 분까지 기다릴 수 있어요?\n\n{{받기}}\n\n#연애",
+      "poll": [
+        "1분",
+        "10분",
+        "하루",
+        "답장 안 와도 기다림"
+      ],
+      "carousel": [
+        "cv/cv-2026-12-11-talk3.png"
+      ],
+      "image": "cv/cv-2026-12-11-talk3.png",
+      "color": "다홍"
+    },
+    {
+      "date": "2026-12-11",
+      "slot": "talk2",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "감성",
+      "text": "카톡 프로필 사진 바뀐 걸로 안부를 대신하는 사이, 있죠.\n\n{{받기}}\n\n#감성",
+      "carousel": [
+        "cv/cv-2026-12-11-talk2.png"
+      ],
+      "image": "cv/cv-2026-12-11-talk2.png",
+      "color": "다홍"
+    },
+    {
+      "date": "2026-12-12",
+      "slot": "talk1",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "일상",
+      "text": "하루에 받는 알림 중에 진짜 기다려지는 건 몇 개예요?\n\n{{받기}}\n\n#일상",
+      "poll": [
+        "0개",
+        "1~2개",
+        "많아요"
+      ],
+      "carousel": [
+        "cv/cv-2026-12-12-talk1.png"
+      ],
+      "image": "cv/cv-2026-12-12-talk1.png",
+      "color": "남색"
+    },
+    {
+      "date": "2026-12-12",
+      "slot": "talk3",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "감성",
+      "text": "너무 빨라서 오히려 할 말을 못 하는 시대예요.\n\n{{받기}}\n\n#감성",
+      "carousel": [
+        "cv/cv-2026-12-12-talk3.png"
+      ],
+      "image": "cv/cv-2026-12-12-talk3.png",
+      "color": "남색"
+    },
+    {
+      "date": "2026-12-12",
+      "slot": "talk2",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "이벤트",
+      "text": "댓글 달면, 진짜 편지가 날아가요 🕊\n\n{{받기}}\n\n이 글에 아무 말이나 남겨 주시면 비둘기가 편지 한 통을 물고 출발해요.\n도착까지 1시간쯤, 오는 동안 지도에서 어디쯤인지 볼 수 있어요.\n(답글로 링크를 달아 드려요 · 가입 없이 열어 볼 수 있어요)\n\n🕊 댓글 편지 배달\n\n#새편지",
+      "carousel": [
+        "cv/cv-2026-12-12-talk2.png"
+      ],
+      "image": "cv/cv-2026-12-12-talk2.png",
+      "color": "남색"
+    },
+    {
+      "date": "2026-12-13",
+      "slot": "talk1",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "가족",
+      "text": "엄마한테 마지막으로 먼저 연락한 게 언제예요?\n\n{{받기}}\n\n#가족",
+      "poll": [
+        "오늘",
+        "이번 주",
+        "기억 안 남…"
+      ],
+      "carousel": [
+        "cv/cv-2026-12-13-talk1.png"
+      ],
+      "image": "cv/cv-2026-12-13-talk1.png",
+      "color": "황토"
+    },
+    {
+      "date": "2026-12-13",
+      "slot": "talk3",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "감성",
+      "text": "'보고 싶다'는 말, 바로 보내는 게 좋아요? 천천히 도착하는 게 좋아요?\n\n{{받기}}\n\n#감성",
+      "poll": [
+        "바로",
+        "천천히"
+      ],
+      "carousel": [
+        "cv/cv-2026-12-13-talk3.png"
+      ],
+      "image": "cv/cv-2026-12-13-talk3.png",
+      "color": "황토"
+    },
+    {
+      "date": "2026-12-13",
+      "slot": "talk2",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "우정",
+      "text": "연락 끊긴 친구, 먼저 연락할 핑계가 있었으면 좋겠죠.\n\n{{받기}}\n\n#우정",
+      "carousel": [
+        "cv/cv-2026-12-13-talk2.png"
+      ],
+      "image": "cv/cv-2026-12-13-talk2.png",
+      "color": "황토"
+    },
+    {
+      "date": "2026-12-14",
+      "slot": "talk1",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "감성",
+      "text": "기다림이 없으면 반가움도 없더라고요.\n\n{{받기}}\n\n#감성",
+      "carousel": [
+        "cv/cv-2026-12-14-talk1.png"
+      ],
+      "image": "cv/cv-2026-12-14-talk1.png",
+      "color": "한지"
+    },
+    {
+      "date": "2026-12-14",
+      "slot": "talk3",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "직장인",
+      "text": "퇴근길에 도착하는 편지 한 통, 받아 보고 싶지 않아요?\n\n{{받기}}\n\n#직장인",
+      "poll": [
+        "받고 싶다",
+        "보내고 싶다"
+      ],
+      "carousel": [
+        "cv/cv-2026-12-14-talk3.png"
+      ],
+      "image": "cv/cv-2026-12-14-talk3.png",
+      "color": "한지"
+    },
+    {
+      "date": "2026-12-14",
+      "slot": "talk2",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "이벤트",
+      "text": "댓글 달면, 진짜 편지가 날아가요 🕊\n\n{{받기}}\n\n이 글에 아무 말이나 남겨 주시면 비둘기가 편지 한 통을 물고 출발해요.\n도착까지 1시간쯤, 오는 동안 지도에서 어디쯤인지 볼 수 있어요.\n(답글로 링크를 달아 드려요 · 가입 없이 열어 볼 수 있어요)\n\n🕊 댓글 편지 배달\n\n#새편지",
+      "carousel": [
+        "cv/cv-2026-12-14-talk2.png"
+      ],
+      "image": "cv/cv-2026-12-14-talk2.png",
+      "color": "한지"
+    },
+    {
+      "date": "2026-12-15",
+      "slot": "talk1",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "감성",
+      "text": "답장이 늦어도 괜찮은 사이가 진짜 편한 사이 같아요.\n\n{{받기}}\n\n#감성",
+      "carousel": [
+        "cv/cv-2026-12-15-talk1.png"
+      ],
+      "image": "cv/cv-2026-12-15-talk1.png",
+      "color": "먹"
+    },
+    {
+      "date": "2026-12-15",
+      "slot": "talk3",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "일상",
+      "text": "오늘 하루, 누가 제일 먼저 생각났어요?\n\n{{받기}}\n\n#일상",
+      "carousel": [
+        "cv/cv-2026-12-15-talk3.png"
+      ],
+      "image": "cv/cv-2026-12-15-talk3.png",
+      "color": "먹"
+    },
+    {
+      "date": "2026-12-15",
+      "slot": "talk2",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "감성",
+      "text": "요즘은 '읽음' 표시 하나에 하루 기분이 정해지죠.\n\n{{받기}}\n\n#감성",
+      "poll": [
+        "읽씹 당해 본 적 있다",
+        "읽씹 해 본 적 있다",
+        "둘 다…"
+      ],
+      "carousel": [
+        "cv/cv-2026-12-15-talk2.png"
+      ],
+      "image": "cv/cv-2026-12-15-talk2.png",
+      "color": "먹"
+    },
+    {
+      "date": "2026-12-16",
+      "slot": "talk1",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "일상",
+      "text": "빨리 답장하는 사람이 좋아요, 천천히 답장하는 사람이 좋아요?\n\n{{받기}}\n\n#일상",
+      "poll": [
+        "빨리",
+        "천천히",
+        "사람 따라"
+      ],
+      "carousel": [
+        "cv/cv-2026-12-16-talk1.png"
+      ],
+      "image": "cv/cv-2026-12-16-talk1.png",
+      "color": "다홍"
+    },
+    {
+      "date": "2026-12-16",
+      "slot": "talk3",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "감성",
+      "text": "마지막으로 누군가를 기다리며 설렌 게 언제예요?\n\n{{받기}}\n\n#감성",
+      "carousel": [
+        "cv/cv-2026-12-16-talk3.png"
+      ],
+      "image": "cv/cv-2026-12-16-talk3.png",
+      "color": "다홍"
+    },
+    {
+      "date": "2026-12-16",
+      "slot": "talk2",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "이벤트",
+      "text": "댓글 달면, 진짜 편지가 날아가요 🕊\n\n{{받기}}\n\n이 글에 아무 말이나 남겨 주시면 비둘기가 편지 한 통을 물고 출발해요.\n도착까지 1시간쯤, 오는 동안 지도에서 어디쯤인지 볼 수 있어요.\n(답글로 링크를 달아 드려요 · 가입 없이 열어 볼 수 있어요)\n\n🕊 댓글 편지 배달\n\n#새편지",
+      "carousel": [
+        "cv/cv-2026-12-16-talk2.png"
+      ],
+      "image": "cv/cv-2026-12-16-talk2.png",
+      "color": "다홍"
     }
   ]
 }
