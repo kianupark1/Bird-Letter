@@ -1,11 +1,16 @@
 name: 스레드 실시간 비행 중계
 # 2026-12-07 대표님: 매번 같은 광고 대신 "실시간 비행 중계". 진짜 편지 한 통을 보내고(만든 사람 → 중계를 지켜본 분께)
 # 스레드 글 하나에 출발·지나는 곳·사고·도착을 댓글로 이어 붙여요(scripts/flight-live.mjs, core/live.ts).
-# 하루 한 번(한국 시각 오전 10~13시에 처음 도는 실행) 새 중계를 시작하고, 길면 다음 실행이 이어서 올려요.
+# 2026-12-07 대표님 "출근 8시 반·퇴근 5시 반에 딱딱": 하루 두 번 시작(아침 8:30·저녁 5:30, 한국 시각).
+# GitHub 예약은 늦게 돌 때가 많아서 30분 일찍 깨워 두고 정각까지 기다렸다가 출발, 놓치면 20분 뒤 예약이 대신. 길면 2시간마다 이어서 올려요.
 # 사이트 /api/campaign/letter 는 이 작업의 GitHub 신분증(OIDC, aud bird-letter-campaign, main)으로만 열려요.
 on:
   schedule:
-    - cron: "17 */2 * * *"
+    - cron: "0 23 * * *"   # 한국 8:00 → 8:30까지 기다렸다 출발
+    - cron: "20 23 * * *"  # 한국 8:20 (위가 늦거나 빠질 때)
+    - cron: "0 8 * * *"    # 한국 17:00 → 17:30까지 기다렸다 출발
+    - cron: "20 8 * * *"   # 한국 17:20
+    - cron: "17 */2 * * *" # 진행 중인 중계 이어서
   workflow_dispatch:
     inputs:
       send:
@@ -52,14 +57,21 @@ jobs:
           EVENT: ${{ github.event_name }}
           REPO_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
         run: |
-          H=$(TZ=Asia/Seoul date +%H); TODAY=$(TZ=Asia/Seoul date +%F)
-          LAST=$(node -e 'const s=require(process.env.STATE_FILE);const h=(s.history||[]).at(-1);const a=s.active;const t=(a||h)?.sentAt;console.log(t?new Date(t+9*36e5).toISOString().slice(0,10):"")')
+          H=$((10#$(TZ=Asia/Seoul date +%H)))
+          # 아침 칸 = 한국 8~15시, 저녁 칸 = 16~23시. 그 칸에 이미 시작한 중계가 있으면 새로 시작하지 않아요
+          SLOT=$([ "$H" -ge 8 ] && [ "$H" -le 15 ] && echo am || ([ "$H" -ge 16 ] && echo pm) || echo none)
+          DONE=$(node -e 'const s=require(process.env.STATE_FILE);const k=t=>{const d=new Date(t+9*36e5);const h=d.getUTCHours();return d.toISOString().slice(0,10)+(h>=8&&h<=15?"am":h>=16?"pm":"x")};const all=[...(s.history||[]),...(s.active?[s.active]:[])].map(x=>k(x.sentAt));const d=new Date(Date.now()+9*36e5).toISOString().slice(0,10);console.log(all.includes(d+process.argv[1])?"yes":"no")' "$SLOT")
           if [ "$EVENT" = "schedule" ]; then
-            if [ "$H" -ge 10 ] && [ "$H" -le 13 ] && [ "$LAST" != "$TODAY" ]; then export START=true; else export START=false; fi
+            if [ "$SLOT" != "none" ] && [ "$DONE" = "no" ]; then export START=true; else export START=false; fi
           else export START="$IN_START"; fi
+          # 정각(8:30·17:30) 전에 깼으면 그때까지 기다렸다 출발
+          if [ "$START" = "true" ] && [ "$EVENT" = "schedule" ]; then
+            T=$([ "$SLOT" = am ] && echo "08:30" || echo "17:30")
+            export TARGET_AT=$(( $(TZ=Asia/Seoul date -d "today $T" +%s) * 1000 ))
+          fi
           export CAMPAIGN_OIDC=$(curl -fsS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=bird-letter-campaign" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).value))')
           export DEADLINE=$(( ($(date +%s) + 330*60) * 1000 ))
-          echo "시작 여부: $START (한국 $H시, 마지막 중계 $LAST)"
+          echo "시작 여부: $START (한국 $H시, 칸 $SLOT, 이미 함 $DONE)"
           npx -y tsx scripts/flight-live.mjs || echo "중계 중 오류(기록은 저장)"
           if [ "$SEND" = "true" ]; then
             ( cd "$RUNNER_TEMP/l" && rm -rf .git && git init -q && git checkout -q -b live-log \
