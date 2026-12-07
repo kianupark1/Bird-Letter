@@ -76,6 +76,7 @@
 - 가격: 펜팔 우표 **3장 1,300원·5장 1,700원**(하루 5통 무료, 7일 답장 없으면 돌려줌), **붕붕이 1,000원**, 새 옷 **한 개 900원·왕관 1,100원·우체부 세트 1,500원**(꽃핀 무료). 코드 `core/appleIap.ts`, `src/components/BirdOutfit.tsx`.
 - 앱 안 결제는 **새 앱 버전(1.2/1.3)+StoreKit**이 있어야 함. 옷 시안(`docs/시안/images/v13-*`) 대표님 확정 대기.
 - 광고(앱 안)는 지금 없음. 유료 홍보 광고는 재무 → 대표 승인 뒤(애플 검색 광고 검토, 메타는 비즈니스 계정 광고 제한 상태).
+- **초대 보상(2026-12-07 대표님 승인)**: 초대 링크·친구 코드로 친구가 되면 둘 다 새 옷 '우체부 모자' 무료(친구 문서 `via: "invite"`, `core/inviteReward.ts`, 설정 > 내 새 꾸미기 `Wardrobe.tsx`). 법무는 AI 정리만(전문가 검토 아님): 돈·확률 없음, 조건 표시함, 애플 3.1.1 관련은 「미확인」.
 - 선물(용돈 봉투·기프티콘)은 zardu 끝·정식 출시 뒤.
 
 ## 8. 홍보 운영 (`scripts/auto-post.mjs`, `promo/schedule.json`, `.github/workflows/auto-post.yml`)
@@ -87,6 +88,7 @@
 - **인스타 격자 하루 3개 같은 색**: 날마다 남색 → 황토 → 한지 → 먹 → 다홍(`promo/build-covers.mts`, START 2026-11-17 = 남색). **새 글을 일정에 넣으면 `npx tsx promo/build-covers.mts` 다시 돌리기**(색 표지 자동, 특별 글에 표지가 필요하면 `colorCover: true`). 특별 글은 하루 3개를 넘기지 않게 그날 자동 글 자리를 바꿔 넣기.
 - 스레드 전략: 짧게·질문/투표(`poll: [...]`)로 끝내기·해시태그 1개·하루 여러 번·댓글엔 대표님이 빨리 답. **댓글 → 진짜 편지 이벤트**: "🕊 댓글 편지 배달"이 들어간 우리 글에 댓글을 달면 대표님 계정으로 비둘기 편지(약 1시간)가 가고 링크 답글이 달림(`scripts/threads-letters.mjs`, `core/campaign.ts`, 서버 `/api/campaign/letter` = GitHub OIDC aud `bird-letter-campaign`만, `threads-letters.yml` 한 번 돌면 5시간 40분 동안 5분마다, 기록 `campaign-log` 브랜치).
 - 만든 사람 글로 퍼뜨리기: 긱뉴스 Show GN(계정 animalmode, **2026-11-23 저녁 8시부터** 글쓰기, 알림 예약됨)·디스콰이엇·Product Hunt 등 붙여 넣을 글은 `docs/만든사람-글.md`, `docs/앱소개-사이트.md`. 블로그 체험단은 2주 뒤 소규모 시험(유료라 재무 → 대표 승인, "광고/협찬" 표시 필수).
+- **실시간 비행 중계(2026-12-07)**: 매일 8:30·17:30(한국) 진짜 편지 출발 → 스레드 글 하나에 지나는 곳·사고·도착 댓글(`core/live.ts`, `scripts/flight-live.mjs`, `flight-live.yml`, 기록 `live-log` 브랜치). 댓글 편지 배달·공감 한 줄 글도 함께. 써 보기는 받는 사람·첫 줄 미리 채움(버튼 한 번에 출발).
 - **12/2 공격적 홍보**: 스레드 하루 4번(10:30 dev·12:30 talk1 영상·15:30 talk3·20:30 talk2, 주제 태그 돌림)+아침·저녁, 인스타는 하루 3개. 새 광고 8탄 `reel-nomsg`(카톡·문자가 사라진 세상, **목소리 없이 음악+자막** — 대표님 "목소리 별로", 앞으로 광고는 자막 위주). 9탄 `reel-slow`(기다림이 사라진 시대: 공감 글씨 화면 → 기다릴수록 반갑다). **2026-12-03 대표님 "음성은 빼자, 유치해": 모든 광고 영상 목소리 없음(음악+자막), 예전 카톡 시리즈·액션 릴도 목소리 빼고 다시 만듦.** **2026-12-02 대표님: ElevenLabs 없이 간다** → 새 광고는 있는 그림(`promo/inbox/*`)·글씨 화면·앱 화면·코드로 만든 카드로.
 - 홍보물 만들기: 카드 `promo/build-carousel*.mts`·`build-classic*.mts`·`build-story.mts`, 릴스 `promo/build-reel-*.mts`(철수 씨·영희 씨, 연출 표시), 영상 4:5 사본 `promo/video/card/`. 인스타 자동 게시는 JPG만(카드마다 같은 이름 .jpg). X 영상 글은 표지 그림(`cover` 칸 = 그림 경로, png 없으면 jpg 지정).
 - GitHub 예약 실행은 자주 늦거나 빠짐 → 근본 해결은 QStash 정시 예약(`/api/autopost/tick`), **대표님이 GitHub 토큰을 Vercel `GH_DISPATCH_TOKEN`에 넣은 뒤** `autopost-setup.yml` 실행.

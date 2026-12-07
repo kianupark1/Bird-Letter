@@ -9,6 +9,7 @@ import { tryMoveHome } from "@/lib/homePlace";
 import { LETTERS_KEY, SAMPLE_INBOX, useLetters } from "@/lib/letters";
 import Face from "@/components/Face";
 import BirdPicker from "@/components/BirdPicker";
+import Wardrobe from "@/components/Wardrobe";
 import { compressAvatar } from "@/lib/photo";
 import { saveMyPenpal } from "@/lib/firebase/penpal";
 import { myPenpalDoc } from "@/lib/penpalSync";
@@ -123,6 +124,9 @@ export default function Settings() {
         </button>
         {pickBird && <div style={{ display: "flex", justifyContent: "center" }}><BirdPicker value={profile.avatarBird} onChange={(id) => { update({ avatarBird: id }); setPickBird(false); }} /></div>}
       </div>
+
+      <h2>내 새 꾸미기</h2>
+      <Wardrobe bird={profile.avatarBird} wear={profile.wear} onWear={(w) => update({ wear: w })} />
 
       <div className="scalebox">
         <div className="name">글씨 크기</div>

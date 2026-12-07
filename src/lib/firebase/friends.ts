@@ -3,7 +3,7 @@ import { arrayUnion, collection, deleteDoc, deleteField, doc, getDoc, getDocs, s
 import { auth, db, ensureUser } from "./client";
 import { FRIENDS_CACHE_KEY, onClearFastCache, readJson, writeJson } from "../fastStart";
 
-export type Friend = { uid: string; name: string; /** 친구가 고른 "내 새"(없으면 이름으로 정해요) */ bird?: string; /** 친구가 올린 프로필 사진(작은 JPEG 글자). 없으면 새 얼굴 */ photo?: string; /** 이 친구가 예전에 쓰던 계정(링크로 편지를 받았을 때의 임시 계정 등). 같은 사람으로 묶어요 */ prev?: string[] };
+export type Friend = { uid: string; name: string; /** 친구가 고른 "내 새"(없으면 이름으로 정해요) */ bird?: string; /** 친구가 올린 프로필 사진(작은 JPEG 글자). 없으면 새 얼굴 */ photo?: string; /** 이 친구가 예전에 쓰던 계정(링크로 편지를 받았을 때의 임시 계정 등). 같은 사람으로 묶어요 */ prev?: string[]; /** 초대 링크·친구 코드로 맺은 친구(초대 보상 core/inviteReward.ts) */ via?: "invite" };
 const BIRDS_OK = ["magpie", "pigeon", "swallow", "crane", "bungbungi", "hawk"];
 const okBird = (b: unknown): string | undefined => (typeof b === "string" && BIRDS_OK.includes(b) ? b : undefined);
 /** 서버 규칙과 같은 조건: 30,000글자 이하의 JPEG 글자만 */
@@ -68,15 +68,17 @@ export async function addFriend(code: string, myName: string, myBird?: string, m
   if (!other) throw new Error("not-found");
   if (other.uid === user.uid) throw new Error("self");
   const d = db();
-  const write = async (withBird: boolean, withPhoto: boolean) => {
+  const write = async (withBird: boolean, withPhoto: boolean, withVia = false) => {
     const batch = writeBatch(d);
     const ob = withBird ? okBird(other.bird) : undefined, mb = withBird ? okBird(myBird) : undefined;
     const op = withPhoto ? okPhoto(other.photo) : undefined, mp = withPhoto ? okPhoto(myPhoto) : undefined;
-    batch.set(doc(d, "users", user.uid, "friends", other.uid), { uid: other.uid, name: nick(other.name), at: serverTimestamp(), ...(ob ? { bird: ob } : {}), ...(op ? { photo: op } : {}) });
-    batch.set(doc(d, "users", other.uid, "friends", user.uid), { uid: user.uid, name: nick(myName), at: serverTimestamp(), ...(mb ? { bird: mb } : {}), ...(mp ? { photo: mp } : {}) });
+    const via = withVia ? { via: "invite" } : {};
+    batch.set(doc(d, "users", user.uid, "friends", other.uid), { uid: other.uid, name: nick(other.name), at: serverTimestamp(), ...(ob ? { bird: ob } : {}), ...(op ? { photo: op } : {}), ...via });
+    batch.set(doc(d, "users", other.uid, "friends", user.uid), { uid: user.uid, name: nick(myName), at: serverTimestamp(), ...(mb ? { bird: mb } : {}), ...(mp ? { photo: mp } : {}), ...via });
     await batch.commit();
   };
-  // 서버 규칙이 아직 사진·"내 새"를 모르면 하나씩 빼고 다시 해요(친구 맺기 자체는 꼭 되게)
+  // 서버 규칙이 아직 사진·"내 새"·초대 표시를 모르면 하나씩 빼고 다시 해요(친구 맺기 자체는 꼭 되게)
+  try { await write(true, true, true); return other; } catch {}
   try { await write(true, true); }
   catch (e) {
     try { await write(true, false); }
@@ -127,7 +129,7 @@ async function fetchFriends(): Promise<Friend[]> {
   const user = await ensureUser();
   const s = await getDocs(collection(db(), "users", user.uid, "friends"));
   const okPrev = (p: unknown) => (Array.isArray(p) ? p.filter((u): u is string => typeof u === "string").slice(0, 10) : undefined);
-  const list = s.docs.map((x) => ({ uid: x.id, name: x.data().name as string, bird: okBird(x.data().bird), photo: okPhoto(x.data().photo), prev: okPrev(x.data().prev) })).sort((a, b) => a.name.localeCompare(b.name, "ko"));
+  const list = s.docs.map((x) => ({ uid: x.id, name: x.data().name as string, bird: okBird(x.data().bird), photo: okPhoto(x.data().photo), prev: okPrev(x.data().prev), ...(x.data().via === "invite" ? { via: "invite" as const } : {}) })).sort((a, b) => a.name.localeCompare(b.name, "ko"));
   // 다음에 열 때 바로 보이게 적어 둬요(사진이 너무 많으면 사진은 빼고)
   const heavy = list.reduce((n, f) => n + (f.photo?.length ?? 0), 0) > 1_500_000;
   writeJson(FRIENDS_CACHE_KEY, { uid: user.uid, list: heavy ? list.map(({ photo: _p, ...f }) => f) : list });

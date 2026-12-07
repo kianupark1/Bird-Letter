@@ -78,6 +78,7 @@ function Invite() {
               <Face name={inviter.name} bird={inviter.bird} size={84} />
             </div>
             <h1 style={{ fontSize: 28 }}>{inviter.name}님과<br />편지 친구가 되었어요!</h1>
+            <p className="small" style={{ textAlign: "center" }}>🎁 초대 선물: 둘 다 새 옷 &lsquo;우체부 모자&rsquo;를 받았어요 · 설정 &gt; 내 새 꾸미기</p>
             {store ? <p>앱을 받아 <b>같은 계정</b>으로 시작하면<br />{inviter.name}님이 친구 목록에 그대로 있어요</p> : <p>첫 편지를 써서<br />새에게 맡겨 보세요</p>}
           </>
         )}

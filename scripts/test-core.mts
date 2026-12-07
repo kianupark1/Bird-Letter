@@ -1132,6 +1132,13 @@ import { welcomeMeta, welcomeRoute, welcomeText, isWelcome, WELCOME_FROM } from 
   eq("중계 노선은 날마다 돌아감", [0, 1, 5].map(L.liveRouteFor).join(","), "seoul-busan,seoul-gangneung,seoul-busan");
   eq("중계는 정해 둔 노선·새만", [L.isLiveRoute("seoul-busan"), L.isLiveRoute("seoul-dokdo"), L.isLiveBird("owl")].join(","), "true,false,false");
 }
+// ── 초대 보상(core/inviteReward.ts, 2026-12-07) ──
+{
+  const R = await import("../core/inviteReward.ts");
+  eq("초대 친구 없으면 꽃핀만", R.ownedOutfits([{}, {}]).join(","), "flower");
+  eq("초대로 맺은 친구가 있으면 우체부 모자도", R.ownedOutfits([{}, { via: "invite" }]).join(","), "flower,postman");
+  eq("못 가진 옷은 벗김", R.wearable(["postman", "flower", "crown"], ["flower"]).join(","), "flower");
+}
 console.log(`핵심 계산 시험: 통과 ${pass} / 실패 ${fail}`);
 process.exit(fail ? 1 : 0);
 
