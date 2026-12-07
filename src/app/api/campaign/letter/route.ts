@@ -5,6 +5,7 @@ import { ADMIN_UIDS } from "../../../../../core/adminStats";
 import { CAMPAIGN_BIRD, CAMPAIGN_FROM_NAME, CAMPAIGN_ROUTE, campaignMessage, toNameOf } from "../../../../../core/campaign";
 import { getRoute } from "../../../../../core/routes";
 import { totalMinutes } from "../../../../../core/flight";
+import { LIVE_FROM_NAME, LIVE_TO_NAME, isLiveBird, isLiveRoute, liveMessage } from "../../../../../core/live";
 import { googleToken, serviceAccount } from "@/lib/server/google";
 
 // 스레드 댓글 → 편지 배달 이벤트. GitHub 작업 threads-letters.yml(OIDC aud bird-letter-campaign, main)만 부를 수 있어요.
@@ -37,16 +38,20 @@ export async function POST(req: Request) {
   if (!ok) { try { const keys = await githubKeys(); ok = verifyGithubOidc(token, (kid) => keys.get(kid), Math.floor(Date.now() / 1000), GITHUB_OIDC_CAMPAIGN); } catch {} }
   if (!ok) return NextResponse.json({ error: "forbidden" }, { status: 403 });
 
-  const body = (await req.json().catch(() => ({}))) as { username?: string; seed?: string };
+  const body = (await req.json().catch(() => ({}))) as { username?: string; seed?: string; live?: { routeId?: string; birdId?: string } };
+  // 실시간 비행 중계(core/live.ts): 정해 둔 노선·새로만, 받는 사람은 '중계를 지켜본 분께'(링크를 연 누구나 읽음)
+  const live = body.live ? { routeId: String(body.live.routeId ?? ""), birdId: String(body.live.birdId ?? "") } : null;
+  if (live && !(isLiveRoute(live.routeId) && isLiveBird(live.birdId))) return NextResponse.json({ error: "live" }, { status: 400 });
   const username = String(body.username ?? "").replace(/^@+/, "").trim();
-  if (!/^[A-Za-z0-9._]{1,30}$/.test(username)) return NextResponse.json({ error: "username" }, { status: 400 });
+  if (!live && !/^[A-Za-z0-9._]{1,30}$/.test(username)) return NextResponse.json({ error: "username" }, { status: 400 });
+  const routeId = live?.routeId ?? CAMPAIGN_ROUTE, birdId = live?.birdId ?? CAMPAIGN_BIRD;
   const sa = serviceAccount();
   const from = (process.env.ADMIN_UIDS ?? "").split(",").map((x) => x.trim()).filter(Boolean)[0] ?? ADMIN_UIDS[0];
   if (!sa || !from) return NextResponse.json({ error: "config" }, { status: 500 });
 
   const id = newId();
   const now = Date.now();
-  const minutes = totalMinutes(id, CAMPAIGN_BIRD, getRoute(CAMPAIGN_ROUTE).km, now, 1);
+  const minutes = totalMinutes(id, birdId, getRoute(routeId).km, now, 1);
   const ts = (ms: number) => ({ timestampValue: new Date(ms).toISOString() });
   const str = (v: string) => ({ stringValue: v });
   const at = await googleToken(sa, "https://www.googleapis.com/auth/datastore");
@@ -57,14 +62,14 @@ export async function POST(req: Request) {
     body: JSON.stringify({
       writes: [
         { update: { name: `${base}/letters/${id}`, fields: {
-          fromUid: str(from), fromName: str(CAMPAIGN_FROM_NAME), toName: str(toNameOf(username)),
-          routeId: str(CAMPAIGN_ROUTE), birdId: str(CAMPAIGN_BIRD), sentAt: ts(now), arriveAt: ts(now + minutes * 60000),
+          fromUid: str(from), fromName: str(live ? LIVE_FROM_NAME : CAMPAIGN_FROM_NAME), toName: str(live ? LIVE_TO_NAME : toNameOf(username)),
+          routeId: str(routeId), birdId: str(birdId), sentAt: ts(now), arriveAt: ts(now + minutes * 60000),
           recipientUid: { nullValue: null },
         } }, currentDocument: { exists: false } },
-        { update: { name: `${base}/letters/${id}/private/body`, fields: { message: str(campaignMessage(username, body.seed ?? id)) } } },
+        { update: { name: `${base}/letters/${id}/private/body`, fields: { message: str(live ? liveMessage(routeId, birdId) : campaignMessage(username, body.seed ?? id)) } } },
       ],
     }),
   });
   if (!r.ok) return NextResponse.json({ error: "firestore", status: r.status, detail: (await r.text()).slice(0, 200) }, { status: 502 });
-  return NextResponse.json({ id, link: `${siteUrl()}/letter/${id}`, minutes: Math.round(minutes) });
+  return NextResponse.json({ id, link: `${siteUrl()}/letter/${id}`, minutes: Math.round(minutes), sentAt: now, arriveAt: now + minutes * 60000, routeId, birdId });
 }

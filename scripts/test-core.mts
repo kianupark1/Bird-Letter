@@ -1107,6 +1107,31 @@ import { welcomeMeta, welcomeRoute, welcomeText, isWelcome, WELCOME_FROM } from 
   eq("펜팔 글: 연락처+욕 같이", cleanPenpalText("병신아 010-1234-5678").masked + cleanPenpalText("병신아 010-1234-5678").bad, 2);
   eq("한 줄 소개도 욕 가림", cleanIntro("존나 좋아").includes("존나"), false);
 }
+// ── 실시간 비행 중계(core/live.ts, 2026-12-07) ──
+{
+  const L = await import("../core/live.ts");
+  const F = await import("../core/flight.ts");
+  const t0 = Date.parse("2026-12-07T10:20:00+09:00");
+  // 사고 나는 편지 ID와 안 나는 편지 ID를 하나씩 찾아서 둘 다 확인
+  let withM = "", without = "";
+  for (let i = 0; i < 400 && (!withM || !without); i++) { const id = "live" + i; const m = F.rollMishap(id, "pigeon", t0); if (m && !withM) withM = id; if (!m && !without) without = id; }
+  for (const id of [withM, without]) {
+    const arrive = t0 + F.totalMinutes(id, "pigeon", 325, t0, 1) * 60000;
+    const ups = L.liveUpdates(id, "seoul-busan", "pigeon", t0, arrive, "https://x/letter/" + id);
+    eq(`중계 댓글은 시각 순 (${id})`, ups.every((u, i) => i === 0 || ups[i - 1].at <= u.at), true);
+    eq(`마지막은 도착 + 링크 (${id})`, ups.at(-1)!.key === "arrive" && ups.at(-1)!.text.includes("https://x/letter/" + id), true);
+    eq(`도착 시각 = 편지 도착 시각 (${id})`, ups.at(-1)!.at, arrive);
+    eq(`사고 있으면 멈춤·다시 출발 댓글 (${id})`, ups.some((u) => u.key === "stall") && ups.some((u) => u.key === "go"), id === withM);
+    eq(`지나는 곳 3군데 (${id})`, ups.filter((u) => u.key.startsWith("p")).length, 3);
+  }
+  const root = L.liveRootText(3, "seoul-busan", "pigeon", t0, t0 + 5 * 3600e3, "https://x/letter/abc");
+  eq("중계 첫 글: 첫 문단 바로 아래 링크", root.split("\n\n")[1], "https://x/letter/abc");
+  eq("중계 첫 글: 슬로건", root.includes("기다림도 소통의 일부입니다."), true);
+  eq("중계 첫 글: '실제 새 속도와 같다' 없음", /실제 새 속도/.test(root + L.liveMessage("seoul-busan", "pigeon")), false);
+  eq("중계 첫 글: 부산으로·광주로", [root.includes("부산으로"), L.liveRootText(1, "seoul-gwangju", "pigeon", t0, t0 + 1, "l").includes("광주로")].join(","), "true,true");
+  eq("중계 노선은 날마다 돌아감", [0, 1, 5].map(L.liveRouteFor).join(","), "seoul-busan,seoul-gangneung,seoul-busan");
+  eq("중계는 정해 둔 노선·새만", [L.isLiveRoute("seoul-busan"), L.isLiveRoute("seoul-dokdo"), L.isLiveBird("owl")].join(","), "true,false,false");
+}
 console.log(`핵심 계산 시험: 통과 ${pass} / 실패 ${fail}`);
 process.exit(fail ? 1 : 0);
 

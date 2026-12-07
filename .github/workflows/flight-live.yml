@@ -1,0 +1,68 @@
+name: 스레드 실시간 비행 중계
+# 2026-12-07 대표님: 매번 같은 광고 대신 "실시간 비행 중계". 진짜 편지 한 통을 보내고(만든 사람 → 중계를 지켜본 분께)
+# 스레드 글 하나에 출발·지나는 곳·사고·도착을 댓글로 이어 붙여요(scripts/flight-live.mjs, core/live.ts).
+# 하루 한 번(한국 시각 오전 10~13시에 처음 도는 실행) 새 중계를 시작하고, 길면 다음 실행이 이어서 올려요.
+# 사이트 /api/campaign/letter 는 이 작업의 GitHub 신분증(OIDC, aud bird-letter-campaign, main)으로만 열려요.
+on:
+  schedule:
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      send:
+        description: "true 면 실제로 올리고, false 면 미리보기만"
+        default: "false"
+      start:
+        description: "진행 중인 중계가 없으면 지금 새로 시작(true/false)"
+        default: "false"
+      route:
+        description: "노선(비우면 순서대로): seoul-busan·seoul-gangneung·seoul-gwangju·seoul-daejeon·seoul-jeonju"
+        default: ""
+      bird:
+        description: "새: pigeon·magpie·hawk"
+        default: "pigeon"
+jobs:
+  live:
+    if: ${{ vars.AUTO_POST_ENABLED == 'true' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: write
+      id-token: write
+    concurrency:
+      group: flight-live
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 중계 기록 가져오기
+        run: |
+          mkdir -p "$RUNNER_TEMP/l"
+          if git fetch -q origin live-log 2>/dev/null; then git show origin/live-log:state.json > "$RUNNER_TEMP/l/state.json" 2>/dev/null || true; fi
+          [ -s "$RUNNER_TEMP/l/state.json" ] || echo '{"n":0,"active":null,"history":[]}' > "$RUNNER_TEMP/l/state.json"
+          echo "STATE_FILE=$RUNNER_TEMP/l/state.json" >> "$GITHUB_ENV"
+      - name: 중계하기
+        env:
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          SEND: ${{ github.event_name == 'schedule' && 'true' || inputs.send }}
+          ROUTE: ${{ inputs.route }}
+          BIRD: ${{ inputs.bird || 'pigeon' }}
+          IN_START: ${{ inputs.start }}
+          EVENT: ${{ github.event_name }}
+          REPO_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+        run: |
+          H=$(TZ=Asia/Seoul date +%H); TODAY=$(TZ=Asia/Seoul date +%F)
+          LAST=$(node -e 'const s=require(process.env.STATE_FILE);const h=(s.history||[]).at(-1);const a=s.active;const t=(a||h)?.sentAt;console.log(t?new Date(t+9*36e5).toISOString().slice(0,10):"")')
+          if [ "$EVENT" = "schedule" ]; then
+            if [ "$H" -ge 10 ] && [ "$H" -le 13 ] && [ "$LAST" != "$TODAY" ]; then export START=true; else export START=false; fi
+          else export START="$IN_START"; fi
+          export CAMPAIGN_OIDC=$(curl -fsS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=bird-letter-campaign" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).value))')
+          export DEADLINE=$(( ($(date +%s) + 330*60) * 1000 ))
+          echo "시작 여부: $START (한국 $H시, 마지막 중계 $LAST)"
+          npx -y tsx scripts/flight-live.mjs || echo "중계 중 오류(기록은 저장)"
+          if [ "$SEND" = "true" ]; then
+            ( cd "$RUNNER_TEMP/l" && rm -rf .git && git init -q && git checkout -q -b live-log \
+              && git config user.name autopost && git config user.email autopost@users.noreply.github.com \
+              && echo '{"git":{"deploymentEnabled":false}}' > vercel.json && git add state.json vercel.json && git commit -qm "중계 기록" && git push -q -f "$REPO_URL" live-log ) || echo "기록 저장 실패"
+          fi
