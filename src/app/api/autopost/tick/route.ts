@@ -13,7 +13,10 @@ export const dynamic = "force-dynamic";
 
 const REPO = "kianupark1/Bird-Letter";
 /** 한국 08:30·17:30·22:00 + 각 20분 뒤 한 번 더(UTC로 적음, 같은 글은 두 번 안 올라감) */
-const SCHEDULES: { id: string; cron: string }[] = [
+const SCHEDULES: { id: string; cron: string; job?: "live" }[] = [
+  // 2026-12-07 실시간 비행 중계(flight-live.yml)도 출근 8:30·퇴근 17:30 정각에
+  { id: "saepyeonji-live-morning", cron: "30 23 * * *", job: "live" },
+  { id: "saepyeonji-live-evening", cron: "30 8 * * *", job: "live" },
   { id: "saepyeonji-autopost-morning", cron: "30 23 * * *" },
   { id: "saepyeonji-autopost-morning2", cron: "50 23 * * *" },
   { id: "saepyeonji-autopost-evening", cron: "30 8 * * *" },
@@ -55,13 +58,14 @@ async function fromGithub(req: Request) {
 }
 
 /** GitHub 작업 "홍보 글 자동 게시"를 지금 실행 */
-async function dispatch(): Promise<string> {
+async function dispatch(job?: string): Promise<string> {
   const t = process.env.GH_DISPATCH_TOKEN?.trim();
   if (!t) return "no-token";
-  const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/auto-post.yml/dispatches`, {
+  const live = job === "live";
+  const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${live ? "flight-live.yml" : "auto-post.yml"}/dispatches`, {
     method: "POST",
     headers: { Authorization: `Bearer ${t}`, Accept: "application/vnd.github+json", "Content-Type": "application/json", "User-Agent": "saepyeonji-autopost" },
-    body: JSON.stringify({ ref: "main", inputs: { send: "true", slot: "auto" } }),
+    body: JSON.stringify({ ref: "main", inputs: live ? { send: "true", start: "slot" } : { send: "true", slot: "auto" } }),
   });
   return r.status === 204 ? "dispatched" : `github-${r.status}`;
 }
@@ -81,7 +85,7 @@ export async function POST(req: Request) {
       else {
         const c = new Client({ token: qtoken });
         for (const s of SCHEDULES) {
-          try { await c.schedules.create({ destination: `${base}/api/autopost/tick`, cron: s.cron, scheduleId: s.id, method: "POST", body: "{}" }); out[s.id] = "ok"; }
+          try { await c.schedules.create({ destination: `${base}/api/autopost/tick`, cron: s.cron, scheduleId: s.id, method: "POST", body: s.job ? JSON.stringify({ job: s.job }) : "{}" }); out[s.id] = "ok"; }
           catch (e) { out[s.id] = `fail: ${e instanceof Error ? e.message : ""}`.slice(0, 160); }
         }
       }
@@ -89,6 +93,8 @@ export async function POST(req: Request) {
     out.token = process.env.GH_DISPATCH_TOKEN?.trim() ? "있음" : "없음(Vercel에 GH_DISPATCH_TOKEN 필요)";
     return NextResponse.json(out);
   }
-  const result = await dispatch();
+  let job: string | undefined;
+  try { job = (JSON.parse(body || "{}") as { job?: string }).job; } catch {}
+  const result = await dispatch(job);
   return NextResponse.json({ result }, { status: result === "dispatched" ? 200 : 502 });
 }
