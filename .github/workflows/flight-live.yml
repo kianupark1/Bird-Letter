@@ -98,6 +98,9 @@ jobs:
         env:
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
           REPO_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_LOGIN: ${{ vars.IG_LOGIN }}
           PENDING_N: ${{ steps.vid.outputs.n }}
           SEND: "true"
         run: |
