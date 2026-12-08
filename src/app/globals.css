@@ -1396,3 +1396,5 @@ main.app.room.chat .roomtop button.ch-map { height: 132px; max-height: 132px; }
 .guest-sent .cta { width: 100%; text-align: center; }
 .guest-join { width: 100%; margin-top: 12px; padding-bottom: 10px; }
 .guest-join .sbtn { width: 100%; margin-top: 6px; }
+.trial-apps { text-align: center; font-size: 13px; opacity: .7; margin: 14px 0 90px; }
+.trial-apps a { color: inherit; text-decoration: underline; }
