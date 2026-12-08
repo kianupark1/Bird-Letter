@@ -1388,3 +1388,11 @@ main.app.room.chat .roomtop button.ch-map { height: 132px; max-height: 132px; }
 
 .invite-nudge { display: block; text-align: center; padding: 10px 12px; border-radius: 14px; background: #FFF6E0; color: inherit; text-decoration: none; font-size: 15px; font-weight: 600; }
 @media (prefers-color-scheme: dark) { .invite-nudge { background: rgba(240,188,92,.14); } }
+
+/* 2026-12-08 가입 없이 첫 편지 보내기 */
+.trial-ready .guest-name { width: 100%; margin: 8px 0 2px; text-align: center; }
+.trial-ready .trial-go { width: 100%; margin: 4px 0; }
+.guest-sent { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.guest-sent .cta { width: 100%; text-align: center; }
+.guest-join { width: 100%; margin-top: 12px; padding-bottom: 10px; }
+.guest-join .sbtn { width: 100%; margin-top: 6px; }
