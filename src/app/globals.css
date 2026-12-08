@@ -1402,3 +1402,5 @@ main.app.room.chat .roomtop button.ch-map { height: 132px; max-height: 132px; }
 .guest-must span { font-size: 13px; opacity: .75; }
 .recvcard .recv-send { display: block; width: 100%; text-align: center; margin-top: 10px; }
 .recvcard .recv-send small { opacity: .6; margin-left: 4px; }
+/* 2026-12-08 도착 카운트다운 */
+.countdown { font-variant-numeric: tabular-nums; letter-spacing: 0; }

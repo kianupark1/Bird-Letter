@@ -1060,6 +1060,10 @@ import { welcomeMeta, welcomeRoute, welcomeText, isWelcome, WELCOME_FROM } from 
 }
 // ── 들어온 사람 흐름 세기(core/funnel.ts, 2026-11-24) ──
 {
+  const { countdownText } = await import("../core/countdown.ts");
+  eq("카운트다운: 2시간 13분 45초", countdownText((2 * 3600 + 13 * 60 + 45) * 1000 + 999), "02:13:45");
+  eq("카운트다운: 하루 넘으면 일", countdownText((86400 + 3600) * 1000), "1일 01:00:00");
+  eq("카운트다운: 지나면 0", countdownText(-5000), "00:00:00");
   const { FUNNEL_STEPS, isFunnelStep, kstDate, funnelLine } = await import("../core/funnel.ts");
   eq("흐름 단계는 24개", FUNNEL_STEPS.length, 24);
   eq("모르는 단계는 안 받음", !isFunnelStep("hack") && !isFunnelStep(1) && isFunnelStep("trial_open"), true);
