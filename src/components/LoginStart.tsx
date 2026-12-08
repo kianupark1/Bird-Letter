@@ -15,7 +15,11 @@ import { addToHome, markJustJoined, useInstall } from "@/lib/install";
 import { STORE } from "@/lib/release";
 import { storeFor, type StoreBtn } from "../../core/storeLinks";
 import TrialLetter from "@/components/TrialLetter";
-import { readTrialDraft } from "@/lib/trialDraft";
+import { clearTrialDraft, readTrialDraft } from "@/lib/trialDraft";
+import BirdIcon from "@/components/BirdIcon";
+import { getBird, usableBird } from "@/lib/birds";
+import { letterHref } from "@/lib/target";
+import { KAKAO_SHARE_READY, shareToKakao } from "@/lib/kakaoShare";
 import { track } from "@/lib/funnel";
 import { START_LINES, startLine } from "../../core/fun";
 
@@ -76,9 +80,34 @@ export default function LoginStart({ onDone, inviter, next }: { onDone: () => vo
     return () => { delete document.body.dataset.hideNav; };
   }, []);
 
+  // 2026-12-08 대표님 "가자": 맡기기까지 온 22명이 가입 화면에서 모두 나감 → 첫 편지는 가입 없이 바로 날려요.
+  // 이 폰의 임시 계정으로 보내고, 나중에 카카오·구글로 가입하면 같은 계정이 이어져서(서버 claimAccount·linkWithPopup) 편지함에 그대로 남아요.
+  // 매·부엉이는 가입 혜택이라 가입 없이 보내면 비둘기가 가요. 노선은 써 보기 화면 안내와 같은 서울→부산.
+  const [guestName, setGuestName] = useState("");
+  const [guestBusy, setGuestBusy] = useState(false);
+  const [guestSent, setGuestSent] = useState<{ id: string; to: string; birdId: string } | null>(null);
+  async function sendAsGuest() {
+    const d = readTrialDraft();
+    if (!d) { setStage("write"); return; }
+    setMsg(""); setGuestBusy(true); markVisited();
+    try {
+      const { sendLetter } = await import("@/lib/firebase/remote");
+      const birdId = ["hawk", "owl"].includes(d.birdId) ? "pigeon" : usableBird(d.birdId);
+      const to = d.to.trim() || "그 사람";
+      const id = await sendLetter({ toName: to, fromName: guestName.trim() || "익명", routeId: "seoul-busan", birdId, message: d.message });
+      clearTrialDraft();
+      track("guest_sent"); track("letter_sent");
+      setGuestSent({ id, to, birdId });
+    } catch {
+      setMsg("편지를 보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.");
+    }
+    setGuestBusy(false);
+  }
+
   async function go(kind: LoginKind) {
     setMsg("");
     markVisited();
+    track("join_click");
     if (kind === "kakao") {
       if (!KAKAO_LOGIN_READY) { setMsg("카카오 로그인이 아직 준비되지 않았어요."); return; }
       markJustJoined(); // 돌아오면 "홈 화면에 추가할까요?"를 한 번 물어요(취소하고 돌아오면 로그인 화면이라 안 보여요)
@@ -95,13 +124,39 @@ export default function LoginStart({ onDone, inviter, next }: { onDone: () => vo
     const r = await linkAccount(kind);
     setBusy(null);
     if (r.ok) { markJustJoined(); const go2 = afterJoin(); if (go2) window.location.assign(go2); else onDone(); }
-    else setMsg(r.message);
+    else { track("join_fail"); setMsg(r.message); }
   }
 
   // 지난번에 이 폰에서 들어온 방법(같은 사람이 다른 버튼으로 또 가입해 계정이 둘이 되지 않게)
   const [last, setLast] = useState<LastKind | null>(null);
   useEffect(() => { setLast(lastLogin()?.kind ?? null); }, []);
   const badge = (k: LastKind) => (last === k ? <span className="lastbadge">지난번에 이걸로 들어왔어요</span> : null);
+
+  if (guestSent) {
+    const b = getBird(guestSent.birdId);
+    const url = `${location.origin}${letterHref(guestSent.id)}`;
+    return (
+      <main className="start">
+        <div className="sentcard guest-sent">
+          <BirdIcon id={guestSent.birdId} size={96} letter />
+          <h1>{b.name}가 날아올랐어요!</h1>
+          <p className="sub"><b>{guestSent.to}</b>에게 링크만 보내 주세요.<br />앱이 없어도 날아오는 모습을 보고, 도착하면 바로 열어 봐요.</p>
+          {KAKAO_SHARE_READY && (
+            <button type="button" className="cta big kakaoshare" onClick={async () => { track("kakao_share"); if (!(await shareToKakao(guestSent.id, b.name, guestName.trim() || undefined))) setMsg("카카오톡을 열지 못했어요. 아래 ‘링크 복사하기’로 보내 주세요."); }}>💬 카카오톡으로 보내기</button>
+          )}
+          <button type="button" className={KAKAO_SHARE_READY ? "cta ghost" : "cta big"} onClick={async () => { try { await navigator.clipboard.writeText(url); setMsg("링크를 복사했어요. 카카오톡이나 문자에 붙여 넣어 보내세요."); } catch { setMsg(url); } }}>📋 링크 복사하기</button>
+          <Link href={letterHref(guestSent.id)} className="cta ghost">🕊 날아가는 모습 보기</Link>
+          {msg && <p className="start-msg" role="status">{msg}</p>}
+          <div className="trial-ready guest-join">
+            <b>📬 답장이 오면 알려 드릴게요</b>
+            <span>카카오로 1초 연결하면 이 편지도 내 편지함에 그대로 남아요</span>
+            <button type="button" className="sbtn kakao" onClick={() => go("kakao")} disabled={busy !== null}><span aria-hidden>💬</span> 카카오로 1초 연결</button>
+            <button type="button" className="linkbtn" onClick={() => go("google")} disabled={busy !== null}>{busy === "google" ? "열고 있어요…" : "구글로 연결"}</button>
+          </div>
+        </div>
+      </main>
+    );
+  }
 
   if (trialOk && stage === "write") return <TrialLetter onReady={() => { track("trial_ready"); setStage("join"); }} onBack={() => { markVisited(); setStage("start"); }} />;
 
@@ -131,11 +186,14 @@ export default function LoginStart({ onDone, inviter, next }: { onDone: () => vo
         {trialOk && stage === "join" && (
           <div className="trial-ready" role="status">
             <b>✉️ 편지가 준비됐어요!</b>
-            <span>1초 가입하면 바로 날아가요 · 쓴 편지는 그대로 남아요</span>
-            <span className="trial-gifts">🎁 가입 혜택: 가장 빠른 <b>매</b> · 밤에만 나는 <b>부엉이</b><br />💬 보낸 뒤 <b>카카오톡·문자로 링크</b>만 보내면, 받는 사람은 앱 없이 바로 열어 봐요</span>
+            <input className="field guest-name" value={guestName} maxLength={12} onChange={(e) => setGuestName(e.target.value)} placeholder="보내는 사람 이름 (안 쓰면 ‘익명’)" aria-label="보내는 사람 이름" autoComplete="nickname" />
+            <button type="button" className="sbtn trial-go" onClick={sendAsGuest} disabled={guestBusy}>{guestBusy ? "새를 깨우는 중…" : "🕊 가입 없이 지금 보내기"}</button>
+            <span>받는 사람은 앱 없이 링크로 열어 봐요</span>
+            {["hawk", "owl"].includes(readTrialDraft()?.birdId ?? "") && <span className="trial-gifts">🎁 매·부엉이는 가입 혜택이라, 가입 없이 보내면 <b>비둘기</b>가 날아가요</span>}
             <button type="button" className="linkbtn" onClick={() => setStage("write")}>편지 고치기</button>
           </div>
         )}
+        {trialOk && stage === "join" && <p className="start-or">가입하고 보내면 답장 알림 · 매·부엉이까지</p>}
         <button type="button" className="sbtn kakao" onClick={() => go("kakao")} disabled={busy !== null}>
           <span aria-hidden>💬</span> 카카오로 가입하기{badge("kakao")}
         </button>
