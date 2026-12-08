@@ -3993,6 +3993,669 @@
       "cover": "video/card/reel-live-2-cover.jpg",
       "text": "카톡은 1초면 가는데, 이 편지는 2시간 33분 걸렸어요 🕊\n\n{{받기}}\n\n어제 저녁, 서울에서 강릉까지 비둘기가 진짜 편지를 물고 날아간 기록을 30초로 줄였어요.\n소양강 지나고, 오대산 넘어서, 경포대 도착.\n실제 새의 비행 속도를 바탕으로, 실제 거리만큼.\n\n매일 아침 8:30·저녁 5:30 스레드에서 실시간으로 중계해요.\n다음엔 어느 도시로 보낼까요? 댓글로 정해 주세요 👇\n\n#새편지 #실시간중계 #느린편지 #편지 #감성",
       "note": "12/8 대표님 \"자동화로 올릴 수 있는 곳은 지금 다 올려줘\" — 인스타 릴스(중계 #2)"
+    },
+    {
+      "date": "2026-12-09",
+      "slot": "evening",
+      "to": [
+        "instagram",
+        "threads"
+      ],
+      "text": "편지가 언제 도착할지 아는데도, 자꾸 지도를 열어 보게 돼요 🗺\n\n{{받기}}\n\n실제 새의 비행 속도를 바탕으로 날아가서, 지금 어디쯤인지 같이 볼 수 있어요.\n오늘은 누구에게 한 통 보낼래요?\n\n#새편지 #편지 #기다림 #감성 #느린편지",
+      "image": "cv/cv-2026-12-09-evening.png",
+      "carousel": [
+        "cv/cv-2026-12-09-evening.png",
+        "more-14-when.png",
+        "story/how.png",
+        "story/easy.png",
+        "story/cta.png"
+      ],
+      "color": "한지"
+    },
+    {
+      "date": "2026-12-10",
+      "slot": "evening",
+      "to": [
+        "instagram",
+        "threads"
+      ],
+      "text": "하루 종일 스크롤만 하다 끝난 날, 마음에 남는 게 있었나요? 📱\n\n{{받기}}\n\n손가락 대신 새가 움직이는 메시지.\n가입 없이 바로 써서 보낼 수 있어요. 오늘 생각난 사람, 있어요?\n\n#새편지 #디지털디톡스 #편지 #감성 #일상",
+      "image": "cv/cv-2026-12-10-evening.png",
+      "carousel": [
+        "cv/cv-2026-12-10-evening.png",
+        "more-17-scroll.png",
+        "story/how.png",
+        "story/easy.png",
+        "story/cta.png"
+      ],
+      "color": "먹"
+    },
+    {
+      "date": "2026-12-12",
+      "slot": "noon",
+      "to": [
+        "instagram",
+        "threads"
+      ],
+      "text": "기다리는 시간이 있어서, 도착이 더 반가운 거래요 ⏳\n\n{{받기}}\n\n서울에서 부산까지, 새가 실제 거리만큼 날아가요.\n주말에 받으면 좋을 편지, 누구에게 보낼까요?\n\n#새편지 #주말 #편지 #기다림 #감성",
+      "image": "cv/cv-2026-12-12-noon.png",
+      "carousel": [
+        "cv/cv-2026-12-12-noon.png",
+        "more-18-hourglass.png",
+        "story/how.png",
+        "story/easy.png",
+        "story/cta.png"
+      ],
+      "color": "남색"
+    },
+    {
+      "date": "2026-12-13",
+      "slot": "noon",
+      "to": [
+        "instagram",
+        "threads"
+      ],
+      "text": "보낼까 말까 망설인 메시지, 하나쯤 있죠? 💭\n\n{{받기}}\n\n편지로 쓰면 조금 덜 쑥스러워요. 새가 천천히 전해 주니까.\n망설였던 그 한마디, 오늘은 보내 볼래요?\n\n#새편지 #마음 #편지 #용기 #감성",
+      "image": "cv/cv-2026-12-13-noon.png",
+      "carousel": [
+        "cv/cv-2026-12-13-noon.png",
+        "more-16-hesitate.png",
+        "story/how.png",
+        "story/easy.png",
+        "story/cta.png"
+      ],
+      "color": "황토"
+    },
+    {
+      "date": "2026-12-14",
+      "slot": "noon",
+      "to": [
+        "instagram",
+        "threads"
+      ],
+      "text": "매일 아침 8:30, 진짜 편지가 날아가는 걸 실시간으로 중계해요 🕊\n\n{{받기}}\n\n지나는 곳마다 댓글로 알려 드려요. 도착하면 누구나 열어 볼 수 있어요.\n다음 중계는 어느 도시로 보낼까요?\n\n#새편지 #실시간중계 #편지 #여행 #감성",
+      "image": "cv/cv-2026-12-14-noon.png",
+      "carousel": [
+        "cv/cv-2026-12-14-noon.png",
+        "more-21-map.png",
+        "story/how.png",
+        "story/easy.png",
+        "story/cta.png"
+      ],
+      "color": "한지"
+    },
+    {
+      "date": "2026-12-15",
+      "slot": "noon",
+      "to": [
+        "instagram",
+        "threads"
+      ],
+      "text": "누군가 나를 생각하며 편지를 쓰고 있다는 것 💌\n\n{{받기}}\n\n받는 사람은 앱이 없어도 링크로 날아오는 걸 보고, 도착하면 바로 열어요.\n오늘 그 누군가가 되어 볼래요?\n\n#새편지 #편지 #마음 #선물 #감성",
+      "image": "cv/cv-2026-12-15-noon.png",
+      "carousel": [
+        "cv/cv-2026-12-15-noon.png",
+        "more-23-someone.png",
+        "story/how.png",
+        "story/easy.png",
+        "story/cta.png"
+      ],
+      "color": "먹"
+    },
+    {
+      "date": "2026-12-16",
+      "slot": "noon",
+      "to": [
+        "instagram",
+        "threads"
+      ],
+      "text": "도시락에 붙어 있던 쪽지, 기억나요? 🍱\n\n{{받기}}\n\n그때처럼 짧아도 괜찮아요. 한 줄이면 새가 출발해요.\n어릴 때 받은 쪽지 중에 아직 기억나는 말 있어요?\n\n#새편지 #추억 #편지 #쪽지 #감성",
+      "image": "cv/cv-2026-12-16-noon.png",
+      "carousel": [
+        "cv/cv-2026-12-16-noon.png",
+        "more-11-lunchnote.png",
+        "story/how.png",
+        "story/easy.png",
+        "story/cta.png"
+      ],
+      "color": "다홍"
+    },
+    {
+      "date": "2026-12-17",
+      "slot": "noon",
+      "to": [
+        "instagram",
+        "threads"
+      ],
+      "text": "크리스마스 카드, 올해는 새가 전해 줄게요 🎄\n\n{{받기}}\n\n미리 보내 두면 날아가는 동안 둘 다 설레요.\n올해 크리스마스 카드, 누구에게 쓸래요?\n\n#새편지 #크리스마스 #카드 #편지 #연말",
+      "image": "cv/cv-2026-12-17-noon.png",
+      "carousel": [
+        "cv/cv-2026-12-17-noon.png",
+        "more-12-xmascard.png",
+        "story/how.png",
+        "story/easy.png",
+        "story/cta.png"
+      ],
+      "color": "남색"
+    },
+    {
+      "date": "2026-12-18",
+      "slot": "noon",
+      "to": [
+        "instagram",
+        "threads"
+      ],
+      "text": "한 해 끝에 \"고마웠어\" 한마디, 미뤄 두지 말아요 🙏\n\n{{받기}}\n\n말로 하면 쑥스러운 말도 편지로는 쓸 수 있어요.\n올해 가장 고마웠던 사람은 누구예요?\n\n#새편지 #연말 #고마워 #편지 #감성",
+      "image": "cv/cv-2026-12-18-noon.png",
+      "carousel": [
+        "cv/cv-2026-12-18-noon.png",
+        "more-24-thanks.png",
+        "story/how.png",
+        "story/easy.png",
+        "story/cta.png"
+      ],
+      "color": "황토"
+    },
+    {
+      "date": "2026-12-22",
+      "slot": "evening",
+      "to": [
+        "instagram",
+        "threads"
+      ],
+      "text": "밤에만 나는 부엉이가 있어요 🦉\n\n{{받기}}\n\n저녁 7시부터 새벽 6시까지, 조용히 편지를 물고 날아요.\n잠들기 전에 생각나는 사람, 있어요?\n\n#새편지 #밤 #부엉이 #편지 #감성",
+      "image": "cv/cv-2026-12-22-evening.png",
+      "carousel": [
+        "cv/cv-2026-12-22-evening.png",
+        "classic-7-night.png",
+        "story/how.png",
+        "story/easy.png",
+        "story/cta.png"
+      ],
+      "color": "남색"
+    },
+    {
+      "date": "2026-12-10",
+      "slot": "dev",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "1인개발",
+      "text": "혼자 만든 앱에 하루 두 번 진짜 편지를 날려요 🕊\n\n{{받기}}\n\n아침 8:30·저녁 5:30, 서울에서 출발하는 편지를 스레드에서 실시간으로 중계해요.\n다음엔 어느 도시가 좋을까요?\n\n#1인개발",
+      "carousel": [
+        "cv/cv-2026-12-10-dev.png"
+      ],
+      "image": "cv/cv-2026-12-10-dev.png",
+      "color": "먹"
+    },
+    {
+      "date": "2026-12-11",
+      "slot": "dev",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "1인개발",
+      "text": "처음 온 분이 가입 없이 바로 보낼 수 있게 바꿨어요 ✉️\n\n{{받기}}\n\n가입 화면에서 다들 나가시길래, 첫 편지는 그냥 보내지게 했어요.\n앱을 처음 쓸 때 가장 귀찮은 게 뭐예요?\n\n#1인개발",
+      "carousel": [
+        "cv/cv-2026-12-11-dev.png"
+      ],
+      "image": "cv/cv-2026-12-11-dev.png",
+      "color": "다홍"
+    },
+    {
+      "date": "2026-12-12",
+      "slot": "dev",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "1인개발",
+      "text": "편지 받은 분도 바로 자기 편지를 보낼 수 있어요 🔁\n\n{{받기}}\n\n받은 링크 아래 \"나도 보내 보기\" 버튼 하나면 돼요.\n누가 먼저 편지를 보내 주면 답장하는 편이에요?\n\n#1인개발",
+      "carousel": [
+        "cv/cv-2026-12-12-dev.png"
+      ],
+      "image": "cv/cv-2026-12-12-dev.png",
+      "color": "남색"
+    },
+    {
+      "date": "2026-12-13",
+      "slot": "dev",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "1인개발",
+      "text": "새가 가끔 나무에 걸려요 🌲\n\n{{받기}}\n\n일부러 넣은 거예요. 늦어져도 편지는 꼭 도착해요.\n이런 작은 사고, 귀여워요 아니면 답답해요?\n\n#1인개발",
+      "carousel": [
+        "cv/cv-2026-12-13-dev.png"
+      ],
+      "image": "cv/cv-2026-12-13-dev.png",
+      "color": "황토"
+    },
+    {
+      "date": "2026-12-14",
+      "slot": "dev",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "1인개발",
+      "text": "비 오는 날엔 새가 천천히 날아요 🌧\n\n{{받기}}\n\n출발지와 도착지 날씨를 보고 진짜로 늦어져요.\n비 오는 날 받는 편지, 어때요?\n\n#1인개발",
+      "carousel": [
+        "cv/cv-2026-12-14-dev.png"
+      ],
+      "image": "cv/cv-2026-12-14-dev.png",
+      "color": "한지"
+    },
+    {
+      "date": "2026-12-15",
+      "slot": "dev",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "1인개발",
+      "text": "앱 이름을 \"새편지\"로 정한 이유 🐦\n\n{{받기}}\n\n새가 물어다 주는 편지이자, 새로 온 편지라서요.\n이름 듣고 처음 떠오른 건 뭐였어요?\n\n#1인개발",
+      "carousel": [
+        "cv/cv-2026-12-15-dev.png"
+      ],
+      "image": "cv/cv-2026-12-15-dev.png",
+      "color": "먹"
+    },
+    {
+      "date": "2026-12-16",
+      "slot": "dev",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "1인개발",
+      "text": "카톡이 1초면 가는 시대에 왜 느린 편지냐고요? ⏳\n\n{{받기}}\n\n빨라서 놓치는 마음이 있는 것 같아서요.\n가장 최근에 오래 기다려 본 메시지, 있어요?\n\n#1인개발",
+      "carousel": [
+        "cv/cv-2026-12-16-dev.png"
+      ],
+      "image": "cv/cv-2026-12-16-dev.png",
+      "color": "다홍"
+    },
+    {
+      "date": "2026-12-17",
+      "slot": "dev",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "1인개발",
+      "text": "부엉이는 밤에만 날아요 🦉\n\n{{받기}}\n\n저녁 7시부터 새벽 6시까지만 고를 수 있어요.\n밤에 쓰는 편지와 낮에 쓰는 편지, 다를까요?\n\n#1인개발",
+      "carousel": [
+        "cv/cv-2026-12-17-dev.png"
+      ],
+      "image": "cv/cv-2026-12-17-dev.png",
+      "color": "남색"
+    },
+    {
+      "date": "2026-12-18",
+      "slot": "dev",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "1인개발",
+      "text": "지도에서 새가 지나는 곳이 진짜 명소예요 🗺\n\n{{받기}}\n\n서울→부산이면 독립기념관, 속리산, 83타워를 지나요.\n여러분 동네엔 어떤 명소가 있어요?\n\n#1인개발",
+      "carousel": [
+        "cv/cv-2026-12-18-dev.png"
+      ],
+      "image": "cv/cv-2026-12-18-dev.png",
+      "color": "황토"
+    },
+    {
+      "date": "2026-12-19",
+      "slot": "dev",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "1인개발",
+      "text": "매일 저녁 숫자를 보고 하나씩 고치고 있어요 🔧\n\n{{받기}}\n\n어디서 사람들이 나가는지 보고, 그 자리를 매일 하나씩 손봐요.\n앱 쓰다가 \"이건 좀\" 싶었던 거 있으면 알려 주세요!\n\n#1인개발",
+      "carousel": [
+        "cv/cv-2026-12-19-dev.png"
+      ],
+      "image": "cv/cv-2026-12-19-dev.png",
+      "color": "한지"
+    },
+    {
+      "date": "2026-12-20",
+      "slot": "dev",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "1인개발",
+      "text": "받는 분은 앱이 없어도 돼요 📩\n\n{{받기}}\n\n링크만 누르면 날아오는 모습을 보고, 도착하면 바로 열어요.\n앱 설치하라는 말, 듣기 싫으시죠?\n\n#1인개발",
+      "carousel": [
+        "cv/cv-2026-12-20-dev.png"
+      ],
+      "image": "cv/cv-2026-12-20-dev.png",
+      "color": "먹"
+    },
+    {
+      "date": "2026-12-21",
+      "slot": "dev",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "1인개발",
+      "text": "하루 두 번 진짜 편지 중계, 다음 도시를 댓글로 정해요 📍\n\n{{받기}}\n\n정해 주신 도시로 실제로 날려 보낼게요.\n어디로 보내 볼까요?\n\n#1인개발",
+      "carousel": [
+        "cv/cv-2026-12-21-dev.png"
+      ],
+      "image": "cv/cv-2026-12-21-dev.png",
+      "color": "다홍"
+    },
+    {
+      "date": "2026-12-22",
+      "slot": "dev",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "1인개발",
+      "text": "처음 만든 앱이라 아직 부족해요 🙏\n\n{{받기}}\n\n그래도 매일 고치고, 매일 편지를 날려요.\n혼자 무언가를 꾸준히 해 본 적 있어요?\n\n#1인개발",
+      "carousel": [
+        "cv/cv-2026-12-22-dev.png"
+      ],
+      "image": "cv/cv-2026-12-22-dev.png",
+      "color": "남색"
+    },
+    {
+      "date": "2026-12-17",
+      "slot": "talk1",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "직장인",
+      "text": "퇴근길에 가장 기다려지는 알림은 뭐예요? 🚇\n\n{{받기}}\n\n#직장인",
+      "poll": [
+        "택배 도착",
+        "친구 연락",
+        "월급",
+        "없어요"
+      ],
+      "carousel": [
+        "cv/cv-2026-12-17-talk1.png"
+      ],
+      "image": "cv/cv-2026-12-17-talk1.png",
+      "color": "남색"
+    },
+    {
+      "date": "2026-12-17",
+      "slot": "talk3",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "감성",
+      "text": "기다리는 동안 더 많이 생각하게 돼요. 그 사람을. 🕊\n\n{{받기}}\n\n오늘 문득 생각난 사람, 있어요?\n\n#감성",
+      "carousel": [
+        "cv/cv-2026-12-17-talk3.png"
+      ],
+      "image": "cv/cv-2026-12-17-talk3.png",
+      "color": "남색"
+    },
+    {
+      "date": "2026-12-17",
+      "slot": "talk2",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "일상",
+      "text": "편지를 받으면 바로 열어요, 아껴 뒀다 열어요? 📮\n\n{{받기}}\n\n#일상",
+      "poll": [
+        "바로 열기",
+        "아껴 두기",
+        "상황 따라"
+      ],
+      "carousel": [
+        "cv/cv-2026-12-17-talk2.png"
+      ],
+      "image": "cv/cv-2026-12-17-talk2.png",
+      "color": "남색"
+    },
+    {
+      "date": "2026-12-18",
+      "slot": "talk1",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "연말",
+      "text": "연말 인사, 어떻게 하는 편이에요? 🎄\n\n{{받기}}\n\n#연말",
+      "poll": [
+        "단톡방 한 줄",
+        "따로 연락",
+        "손편지",
+        "안 해요"
+      ],
+      "carousel": [
+        "cv/cv-2026-12-18-talk1.png"
+      ],
+      "image": "cv/cv-2026-12-18-talk1.png",
+      "color": "황토"
+    },
+    {
+      "date": "2026-12-18",
+      "slot": "talk3",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "직장인",
+      "text": "업무 메시지 말고, 기다려지는 메시지 하나만 있어도 하루가 달라져요 📬\n\n{{받기}}\n\n오늘 하나 만들어 볼래요?\n\n#직장인",
+      "carousel": [
+        "cv/cv-2026-12-18-talk3.png"
+      ],
+      "image": "cv/cv-2026-12-18-talk3.png",
+      "color": "황토"
+    },
+    {
+      "date": "2026-12-18",
+      "slot": "talk2",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "이벤트",
+      "text": "댓글 하나에 진짜 편지가 날아가요 🕊\n\n{{받기}}\n\n이 글에 한마디만 남겨 주세요. 비둘기가 편지 한 통을 물고 출발해요.\n1시간쯤 걸리고, 오는 동안 지도에서 어디쯤인지 볼 수 있어요.\n(답글로 링크를 달아 드려요 · 가입 없이 열어 볼 수 있어요)\n\n🕊 댓글 편지 배달\n\n#새편지",
+      "carousel": [
+        "cv/cv-2026-12-18-talk2.png"
+      ],
+      "image": "cv/cv-2026-12-18-talk2.png",
+      "color": "황토"
+    },
+    {
+      "date": "2026-12-19",
+      "slot": "talk1",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "일상",
+      "text": "답장이 늦으면 어떤 생각이 들어요? ⏰\n\n{{받기}}\n\n#일상",
+      "poll": [
+        "바쁜가 보다",
+        "내가 뭐 했나",
+        "신경 안 씀"
+      ],
+      "carousel": [
+        "cv/cv-2026-12-19-talk1.png"
+      ],
+      "image": "cv/cv-2026-12-19-talk1.png",
+      "color": "한지"
+    },
+    {
+      "date": "2026-12-19",
+      "slot": "talk3",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "일상",
+      "text": "빠르게 주고받다 보면 정작 하고 싶은 말은 못 하게 돼요 💬\n\n{{받기}}\n\n미뤄 둔 한마디, 있어요?\n\n#일상",
+      "carousel": [
+        "cv/cv-2026-12-19-talk3.png"
+      ],
+      "image": "cv/cv-2026-12-19-talk3.png",
+      "color": "한지"
+    },
+    {
+      "date": "2026-12-19",
+      "slot": "talk2",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "감성",
+      "text": "받는 편지와 보내는 편지, 뭐가 더 설레요? 💌\n\n{{받기}}\n\n#감성",
+      "poll": [
+        "받는 편지",
+        "보내는 편지",
+        "둘 다"
+      ],
+      "carousel": [
+        "cv/cv-2026-12-19-talk2.png"
+      ],
+      "image": "cv/cv-2026-12-19-talk2.png",
+      "color": "한지"
+    },
+    {
+      "date": "2026-12-20",
+      "slot": "talk1",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "감성",
+      "text": "마지막으로 손편지 받은 게 언제예요? ✉️\n\n{{받기}}\n\n#감성",
+      "poll": [
+        "올해",
+        "몇 년 전",
+        "기억 안 남",
+        "받은 적 없음"
+      ],
+      "carousel": [
+        "cv/cv-2026-12-20-talk1.png"
+      ],
+      "image": "cv/cv-2026-12-20-talk1.png",
+      "color": "먹"
+    },
+    {
+      "date": "2026-12-20",
+      "slot": "talk3",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "마음",
+      "text": "천천히 와도 괜찮아요. 꼭 도착하니까. 🌙\n\n{{받기}}\n\n요즘 기다리고 있는 게 있어요?\n\n#마음",
+      "carousel": [
+        "cv/cv-2026-12-20-talk3.png"
+      ],
+      "image": "cv/cv-2026-12-20-talk3.png",
+      "color": "먹"
+    },
+    {
+      "date": "2026-12-20",
+      "slot": "talk2",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "이벤트",
+      "text": "오늘 밤, 댓글 달아 주신 분께 편지를 날려요 🌙\n\n{{받기}}\n\n아무 말이나 괜찮아요. 남겨 주시면 비둘기가 바로 출발해요.\n도착까지 1시간쯤, 날아오는 길은 지도로 볼 수 있어요.\n(링크는 답글로 · 가입 없이 열려요)\n\n🕊 댓글 편지 배달\n\n#새편지",
+      "carousel": [
+        "cv/cv-2026-12-20-talk2.png"
+      ],
+      "image": "cv/cv-2026-12-20-talk2.png",
+      "color": "먹"
+    },
+    {
+      "date": "2026-12-21",
+      "slot": "talk1",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "마음",
+      "text": "빠른 답장과 정성 담긴 늦은 답장, 뭐가 더 좋아요? 💭\n\n{{받기}}\n\n#마음",
+      "poll": [
+        "빠른 답장",
+        "늦어도 정성",
+        "둘 다"
+      ],
+      "carousel": [
+        "cv/cv-2026-12-21-talk1.png"
+      ],
+      "image": "cv/cv-2026-12-21-talk1.png",
+      "color": "다홍"
+    },
+    {
+      "date": "2026-12-21",
+      "slot": "talk3",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "감성",
+      "text": "읽음 표시 대신, 도착 알림을 기다려 본 적 있어요? 🔔\n\n{{받기}}\n\n기다림이 설렌 적, 언제였어요?\n\n#감성",
+      "carousel": [
+        "cv/cv-2026-12-21-talk3.png"
+      ],
+      "image": "cv/cv-2026-12-21-talk3.png",
+      "color": "다홍"
+    },
+    {
+      "date": "2026-12-21",
+      "slot": "talk2",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "마음",
+      "text": "말로 못 한 걸 글로 써 본 적 있어요? ✍️\n\n{{받기}}\n\n#마음",
+      "poll": [
+        "자주",
+        "가끔",
+        "거의 없음"
+      ],
+      "carousel": [
+        "cv/cv-2026-12-21-talk2.png"
+      ],
+      "image": "cv/cv-2026-12-21-talk2.png",
+      "color": "다홍"
+    },
+    {
+      "date": "2026-12-22",
+      "slot": "talk1",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "크리스마스",
+      "text": "크리스마스에 받고 싶은 건? 🎁\n\n{{받기}}\n\n#크리스마스",
+      "poll": [
+        "선물",
+        "편지",
+        "둘 다",
+        "그냥 쉬기"
+      ],
+      "carousel": [
+        "cv/cv-2026-12-22-talk1.png"
+      ],
+      "image": "cv/cv-2026-12-22-talk1.png",
+      "color": "남색"
+    },
+    {
+      "date": "2026-12-22",
+      "slot": "talk3",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "연말",
+      "text": "올해 마지막 편지는 누구에게 보낼까요? 🎄\n\n{{받기}}\n\n떠오르는 사람 한 명만 적어 주세요.\n\n#연말",
+      "carousel": [
+        "cv/cv-2026-12-22-talk3.png"
+      ],
+      "image": "cv/cv-2026-12-22-talk3.png",
+      "color": "남색"
+    },
+    {
+      "date": "2026-12-22",
+      "slot": "talk2",
+      "to": [
+        "threads"
+      ],
+      "topicTag": "이벤트",
+      "text": "크리스마스 전에, 댓글 편지 배달 한 번 더 🎄\n\n{{받기}}\n\n이 글에 댓글을 남기면 진짜 편지 한 통이 날아가요.\n1시간쯤 뒤 도착하고, 오는 동안 지도에서 따라가 볼 수 있어요.\n(링크는 답글로 · 가입 없이 열려요)\n\n🕊 댓글 편지 배달\n\n#새편지",
+      "carousel": [
+        "cv/cv-2026-12-22-talk2.png"
+      ],
+      "image": "cv/cv-2026-12-22-talk2.png",
+      "color": "남색"
     }
   ]
 }
