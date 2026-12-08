@@ -25,6 +25,8 @@ export const FUNNEL_STEPS = [
   "guest_sent", // 가입 없이 첫 편지를 바로 보냄
   "join_click", // 첫 화면에서 가입 버튼(카카오·구글·애플·네이버)을 누름
   "join_fail", // 가입이 실패함(앱 속 브라우저에서 구글이 막히는 경우 등)
+  "link_share", // 가입 없이 보낸 뒤 [받는 사람에게 링크 보내기]
+  "invite_share", // [친구에게 새편지 알려 주기]
 ] as const;
 export type FunnelStep = (typeof FUNNEL_STEPS)[number];
 
@@ -50,6 +52,8 @@ export const FUNNEL_LABEL: Record<FunnelStep, string> = {
   guest_sent: "가입 없이 보냄",
   join_click: "가입 누름",
   join_fail: "가입 실패",
+  link_share: "링크 보내기",
+  invite_share: "친구에게 알리기",
 };
 
 export const isFunnelStep = (s: unknown): s is FunnelStep => typeof s === "string" && (FUNNEL_STEPS as readonly string[]).includes(s);
@@ -62,5 +66,5 @@ export function kstDate(ms: number) {
 /** 매일 숫자 알림에 붙일 한 줄: "첫 화면 40 → 써 보기 12 → 맡기기 6 → 써 보고 가입 2 · 편지 보냄 5 → 카톡 보냄 3 · 받은 링크 열기 4" */
 export function funnelLine(c: Partial<Record<FunnelStep, number>>) {
   const n = (k: FunnelStep) => `${FUNNEL_LABEL[k]} ${c[k] ?? 0}`;
-  return `${n("welcome_view")} → ${n("welcome_try")}·${n("welcome_kakao")}·${n("welcome_store")} | ${["start_view", "trial_auto", "trial_open", "trial_ready", "trial_join"].map((k) => n(k as FunnelStep)).join(" → ")}·${n("guest_sent")} · ${n("join_click")} → ${n("join_fail")} · ${n("letter_sent")} → ${n("kakao_share")} · ${n("link_open")} → ${n("recv_app")}·${n("reply_open")} → ${n("reply_ready")} → ${n("reply_join")} · ${n("push_ask")} → ${n("push_on")}`;
+  return `${n("welcome_view")} → ${n("welcome_try")}·${n("welcome_kakao")}·${n("welcome_store")} | ${["start_view", "trial_auto", "trial_open", "trial_ready", "trial_join"].map((k) => n(k as FunnelStep)).join(" → ")}·${n("guest_sent")} → ${n("link_share")} → ${n("invite_share")} · ${n("join_click")} → ${n("join_fail")} · ${n("letter_sent")} → ${n("kakao_share")} · ${n("link_open")} → ${n("recv_app")}·${n("reply_open")} → ${n("reply_ready")} → ${n("reply_join")} · ${n("push_ask")} → ${n("push_on")}`;
 }
