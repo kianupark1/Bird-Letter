@@ -3558,7 +3558,8 @@
       "color": "황토",
       "video": "video/reel-live-2.mp4",
       "cover": "video/card/reel-live-2-cover.jpg",
-      "note": "12/8 중계 #2 영상(build-reel-live.mts)"
+      "note": "12/8 중계 #2 영상(build-reel-live.mts)",
+      "igCover": "cards/cv/cv-2026-12-08-talk1-reel.jpg"
     },
     {
       "date": "2026-12-08",
@@ -3652,11 +3653,11 @@
         "threads"
       ],
       "topicTag": "감성",
-      "text": "요즘은 '읽음' 표시 하나에 하루 기분이 정해지죠.\n\n{{받기}}\n\n#감성",
+      "text": "사진 한 장도 폴라로이드처럼 천천히 받아 보면 어떨까요? 📸\n\n{{받기}}\n\n새가 물고 와서, 도착하면 서서히 선명해져요.\n\n#감성",
       "poll": [
-        "읽씹 당해 본 적 있다",
-        "읽씹 해 본 적 있다",
-        "둘 다…"
+        "설렐 것 같아요",
+        "답답할 것 같아요",
+        "궁금해요"
       ],
       "carousel": [
         "cv/cv-2026-12-10-talk1.png"
@@ -4001,16 +4002,12 @@
         "instagram",
         "threads"
       ],
-      "text": "편지가 언제 도착할지 아는데도, 자꾸 지도를 열어 보게 돼요 🗺\n\n{{받기}}\n\n실제 새의 비행 속도를 바탕으로 날아가서, 지금 어디쯤인지 같이 볼 수 있어요.\n오늘은 누구에게 한 통 보낼래요?\n\n#새편지 #편지 #기다림 #감성 #느린편지",
-      "image": "cv/cv-2026-12-09-evening.png",
-      "carousel": [
-        "cv/cv-2026-12-09-evening.png",
-        "more-14-when.png",
-        "story/how.png",
-        "story/easy.png",
-        "story/cta.png"
-      ],
-      "color": "한지"
+      "text": "사진, 보내자마자 \"읽음\" 뜨고 끝나죠? 📸\n\n{{받기}}\n\n새편지에선 사진도 새가 물고 날아가요.\n도착하면 폴라로이드처럼 천천히 선명해지고, 폰에 저장도 돼요.\n\n(연출된 가상의 이야기)\n\n요즘 누군가에게 보여 주고 싶은 사진, 있어요?\n\n#새편지 #폴라로이드 #사진 #편지 #감성",
+      "color": "한지",
+      "video": "video/reel-polaroid.mp4",
+      "cover": "video/card/reel-polaroid-cover.jpg",
+      "note": "12/8 대표님 \"폴라로이드가 홍보에 빠져 있음\"",
+      "igCover": "cards/cv/cv-2026-12-09-evening-reel.jpg"
     },
     {
       "date": "2026-12-10",
