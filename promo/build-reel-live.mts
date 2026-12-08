@@ -24,6 +24,7 @@ const { chromium } = (() => { try { return req("playwright"); } catch { return r
 // 지난 중계 기록(live-log 브랜치 state.json history). 새 중계를 영상으로 만들 땐 여기에 한 줄 더해요
 const RELAYS: Record<number, { id: string; routeId: string; birdId: string; sentAt: number; from: string; to: string }> = {
   1: { id: "LrMdFA95VXE5RSTj7JkK", routeId: "seoul-busan", birdId: "pigeon", sentAt: 1796606395520, from: "seoul", to: "busan" },
+  2: { id: "X3DIs84hUevKnBPyomPb", routeId: "seoul-gangneung", birdId: "pigeon", sentAt: 1796632250150, from: "seoul", to: "gangneung" },
 };
 const N = Number(process.argv[2] ?? 1);
 const R = RELAYS[N];
@@ -34,6 +35,7 @@ const plan = planFor(R.id, R.birdId, R.sentAt, arriveAt);
 const kst = (ms: number) => new Date(ms + 9 * 3_600_000).toISOString().slice(11, 16);
 const dur = (ms: number) => { const m = Math.round(ms / 60000); return m >= 60 ? `${Math.floor(m / 60)}시간${m % 60 ? ` ${m % 60}분` : ""}` : `${m}분`; };
 // 지나는 곳마다 실제 시각
+const destN = route.to.name.replace(/^서울 .*/, "서울");
 const marks = route.points.map((pt, i) => ({ name: pt.name, f: route.fractions[i], at: R.sentAt + elapsedAtFraction(plan, route.fractions[i]) }));
 marks[marks.length - 1].at = arriveAt;
 
@@ -44,7 +46,15 @@ const FONT = resolve(root, "node_modules/pretendard/dist/web/variable/woff2/Pret
 const P = projector(MAP_W, MAP_H);
 const pts = route.points.map((p) => P(p.lng, p.lat));
 const pathD = "M" + pts.map((q) => q.map((v) => v.toFixed(1)).join(" ")).join("L");
-const fly = renderToStaticMarkup(React.createElement(FlyBird as any, { birdId: R.birdId, x: 0, y: 0, size: 3.2, angle: 0 }));
+// 짧은 길(서울→강릉 등)은 지도를 길 쪽으로 당겨서 크게(지도·길·새가 함께 커져요)
+const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]);
+const bw = Math.max(...xs) - Math.min(...xs), bh = Math.max(...ys) - Math.min(...ys);
+const ZOOM = Math.max(1, Math.min(2.2, (MAP_W * 0.62) / Math.max(bw, 1), (MAP_H * 0.55) / Math.max(bh, 1)));
+const cxR = (Math.max(...xs) + Math.min(...xs)) / 2, cyR = (Math.max(...ys) + Math.min(...ys)) / 2;
+// 지도 밖(빈 곳)이 보이지 않게 가장자리에서 멈춰요
+const clampT = (v: number, size: number) => Math.min(0, Math.max(size - size * ZOOM, v));
+const TX = clampT(MAP_W / 2 - cxR * ZOOM, MAP_W), TY = clampT(MAP_H * 0.42 - cyR * ZOOM, MAP_H);
+const fly = renderToStaticMarkup(React.createElement(FlyBird as any, { birdId: R.birdId, x: 0, y: 0, size: 3.2 / ZOOM, angle: 0 }));
 
 // 장면 시각(초)
 const HOOK = [0, 3.2], FLY = [3.2, 22.5], ARR = [22.5, 26], END = [26, T];
@@ -66,7 +76,9 @@ ${MAP_CSS}
 .live i { width: 18px; height: 18px; border-radius: 50%; background: #fff; display: inline-block; }
 .q { font-size: 86px; font-weight: 900; margin-top: 26px; color: #1E3A5C; }
 .sub { font-size: 38px; font-weight: 700; margin-top: 10px; color: #6B5A45; }
-#map { position: absolute; left: 0; top: ${MAP_Y}px; width: ${MAP_W}px; height: ${MAP_H}px; }
+#stage { position: absolute; left: 0; top: ${MAP_Y}px; width: ${MAP_W}px; height: ${MAP_H}px; overflow: hidden; background: #E4F1F5; }
+#zoom { position: absolute; left: 0; top: 0; width: ${MAP_W}px; height: ${MAP_H}px; transform-origin: 0 0; transform: translate(${TX}px, ${TY}px) scale(${ZOOM}); }
+#map { position: absolute; left: 0; top: 0; width: ${MAP_W}px; height: ${MAP_H}px; }
 .clock { position: absolute; left: 50px; right: 50px; top: ${MAP_Y + MAP_H + 36}px; background: #1E3A5C; color: #fff; border-radius: 36px; padding: 30px 40px; display: flex; justify-content: space-between; align-items: center; }
 .clock b { font-size: 96px; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: 2px; }
 .clock span { font-size: 40px; font-weight: 700; text-align: right; line-height: 1.4; }
@@ -80,24 +92,24 @@ ${MAP_CSS}
 </style></head><body>
 <div class="sc dark" id="hook">
   <div class="mid dim">카톡은 1초면 가는데</div>
-  <div class="big">이 편지는<br>서울에서 부산까지<br>${dur(arriveAt - R.sentAt)} 걸렸어요</div>
-  <div class="mid dim">오늘 실제로 날아간 기록이에요</div>
+  <div class="big">이 편지는<br>서울에서 ${destN}까지<br>${dur(arriveAt - R.sentAt)} 걸렸어요</div>
+  <div class="mid dim">실제로 날아간 진짜 편지 기록이에요</div>
 </div>
 <div class="sc" id="fly">
-  <div class="top"><span class="live"><i></i>실시간 비행 중계 #${N}</span><div class="q">편지가 지금 어디쯤?</div><div class="sub">서울 → 부산 ${route.km}km · ${bird.name}가 물고 가는 중</div></div>
-  <div id="map">${map.replace("<svg ", '<svg id="msvg" ')}</div>
-  <svg style="position:absolute;left:0;top:${MAP_Y}px" width="${MAP_W}" height="${MAP_H}">
-    <path d="${pathD}" fill="none" stroke="#1E3A5C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>
-    <path id="done" d="${pathD}" fill="none" stroke="#C1481F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-    ${marks.slice(1, -1).map((m, i) => { const [x, y] = pts[i + 1]; return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13" fill="#fff" stroke="#1E3A5C" stroke-width="5"/>`; }).join("")}
+  <div class="top"><span class="live"><i></i>실시간 비행 중계 #${N}</span><div class="q">편지가 지금 어디쯤?</div><div class="sub">서울 → ${destN} ${route.km}km · ${bird.name}가 물고 가는 중</div></div>
+  <div id="stage"><div id="zoom"><div id="map">${map.replace("<svg ", '<svg id="msvg" ')}</div>
+  <svg style="position:absolute;left:0;top:0" width="${MAP_W}" height="${MAP_H}">
+    <path d="${pathD}" fill="none" stroke="#1E3A5C" stroke-width="${8 / ZOOM}" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>
+    <path id="done" d="${pathD}" fill="none" stroke="#C1481F" stroke-width="${12 / ZOOM}" stroke-linecap="round" stroke-linejoin="round"/>
+    ${marks.slice(1, -1).map((m, i) => { const [x, y] = pts[i + 1]; return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${13 / ZOOM}" fill="#fff" stroke="#1E3A5C" stroke-width="${5 / ZOOM}"/>`; }).join("")}
     <g id="bird">${fly}</g>
-  </svg>
+  </svg></div></div>
   ${marks.slice(1, -1).map((m, i) => `<div class="toast" id="t${i}">📍 ${kst(m.at)} ${m.name} 지나는 중<small>출발한 지 ${dur(m.at - R.sentAt)} · 남은 길 ${Math.round(route.km * (1 - m.f))}km</small></div>`).join("")}
   <div class="clock"><b id="clk">${kst(R.sentAt)}</b><span id="el">출발 ${kst(R.sentAt)}<br>도착 예정 ${kst(arriveAt)}</span></div>
 </div>
 <div class="sc dark" id="arr">
   <div style="font-size:160px">📬</div>
-  <div class="big">${kst(arriveAt)} 부산 도착!</div>
+  <div class="big">${kst(arriveAt)} ${destN} 도착!</div>
   <div class="mid">${dur(arriveAt - R.sentAt)} 기다린 편지</div>
   <div class="mid dim">기다린 만큼, 더 반가워요</div>
 </div>
@@ -134,7 +146,7 @@ window.at = (t) => {
   path.style.strokeDasharray = dl + " " + L;
   const pt = path.getPointAtLength(dl), pt2 = path.getPointAtLength(Math.min(L, dl + 4));
   const ang = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180 / Math.PI;
-  document.getElementById("bird").setAttribute("transform", "translate(" + pt.x + " " + (pt.y - 30 + Math.sin(t * 9) * 6) + ")" + (Math.abs(ang) > 90 ? " scale(-1 1)" : ""));
+  document.getElementById("bird").setAttribute("transform", "translate(" + pt.x + " " + (pt.y + (-30 + Math.sin(t * 9) * 6) / ${ZOOM}) + ")" + (Math.abs(ang) > 90 ? " scale(-1 1)" : ""));
   document.getElementById("clk").textContent = kst(now);
   document.getElementById("el").innerHTML = now >= ARRIVE ? "도착!<br>" + dur(ARRIVE - SENT) + " 걸림" : "출발한 지 " + dur(now - SENT) + "<br>도착 예정 ${kst(arriveAt)}";
   for (let i = 0; i < n - 1; i++) {
