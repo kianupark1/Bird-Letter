@@ -12,22 +12,29 @@ import { getRoute } from "../core/routes.ts";
 
 const STATE = process.env.STATE_FILE ?? "live-state.json";
 const st = JSON.parse(readFileSync(STATE, "utf8"));
-const FIRST_AUTO = 3; // 1·2번은 손으로 만들어 올림
+// 올린 기록은 따로(live-video 브랜치 posted.json: { "3": { video, igVideo, igTries } }) — 중계 작업과 서로 덮어쓰지 않게
+const VSTATE = process.env.VSTATE_FILE ?? "live-video-posted.json";
+let vs = {}; try { vs = JSON.parse(readFileSync(VSTATE, "utf8")); } catch {}
+const flags = (n) => (vs[n] ??= {});
+const saveV = () => writeFileSync(VSTATE, JSON.stringify(vs, null, 2));
+const FIRST_AUTO = 3; // 1·2번은 손으로 만들어 올림. 중계 기록(STATE_FILE)은 읽기만
 if (process.env.MODE === "pending") {
-  const h = (st.history ?? []).filter((x) => x.n >= FIRST_AUTO && (!x.video || (!x.igVideo && (x.igTries ?? 0) < 3)) && Date.now() - x.sentAt < 2 * 86_400_000).slice(-1)[0];
+  const h = (st.history ?? []).filter((x) => x.n >= FIRST_AUTO && (!flags(x.n).video || (!flags(x.n).igVideo && (flags(x.n).igTries ?? 0) < 3)) && Date.now() - x.sentAt < 2 * 86_400_000).slice(-1)[0];
   console.log(h ? JSON.stringify({ n: h.n, id: h.id, routeId: h.routeId, birdId: h.birdId || "pigeon", sentAt: h.sentAt }) : "");
   process.exit(0);
 }
 const n = Number(process.env.PENDING_N);
-const h = (st.history ?? []).find((x) => x.n === n);
-if (!h) { console.log("그 중계가 없어요"); process.exit(0); }
+const h0 = (st.history ?? []).find((x) => x.n === n);
+if (!h0) { console.log("그 중계가 없어요"); process.exit(0); }
+const f = flags(n);
+const h = h0;
 const token = (process.env.THREADS_ACCESS_TOKEN ?? "").trim();
-const url = `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY ?? "kianupark1/Bird-Letter"}/live-log/videos/reel-live-${n}.mp4`;
+const url = `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY ?? "kianupark1/Bird-Letter"}/live-video/videos/reel-live-${n}.mp4`;
 const bird = h.birdId || "pigeon";
 const arriveAt = h.arriveAt ?? h.sentAt + totalMinutes(h.id, bird, getRoute(h.routeId).km, h.sentAt, 1) * 60000;
 const text = liveVideoText(n, h.routeId, bird, h.sentAt, arriveAt);
 if (process.env.SEND !== "true") { console.log(`미리보기: ${url}\n${text}`); process.exit(0); }
-if (!token && !h.video) { console.log("THREADS_ACCESS_TOKEN 이 없어요"); process.exit(1); }
+if (!token && !f.video) { console.log("THREADS_ACCESS_TOKEN 이 없어요"); process.exit(1); }
 const G = "https://graph.threads.net/v1.0";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function call(u, params) {
@@ -38,7 +45,7 @@ async function call(u, params) {
 }
 // raw 주소가 바로 열리는지 확인(방금 올린 파일은 몇 초 늦을 수 있어요)
 for (let i = 0; i < 12; i++) { const r = await fetch(url, { method: "HEAD" }).catch(() => null); if (r?.ok) break; await sleep(5000); }
-if (!h.video) {
+if (!f.video) {
   const me = (await call(`${G}/me?fields=id&access_token=${token}`)).id;
   const c = await call(`${G}/${me}/threads`, { media_type: "VIDEO", video_url: url, text });
   for (let i = 0; i < 40; i++) {
@@ -48,13 +55,12 @@ if (!h.video) {
     await sleep(10000);
   }
   const p = await call(`${G}/${me}/threads_publish`, { creation_id: c.id });
-  h.video = true; h.videoPostId = p.id;
-  writeFileSync(STATE, JSON.stringify(st, null, 2));
+  f.video = true; f.videoPostId = p.id; saveV();
   console.log(`✓ 스레드: 중계 #${n} 영상 올림 ${p.id}`);
 }
 // 2026-12-08 대표님 "광고비 없이 어떻게든": 인스타 릴스에도(팔로워 아닌 사람에게도 보이는 무료 노출). 격자(하루 3개 같은 색)는 그대로 두려고 릴스 탭에만(share_to_feed false)
 const ig = (process.env.IG_ACCESS_TOKEN ?? "").trim();
-if (!h.igVideo && ig) {
+if (!f.igVideo && ig) {
   try {
     const host = process.env.IG_LOGIN === "facebook" || /^EAA/.test(ig) ? "https://graph.facebook.com" : "https://graph.instagram.com";
     const igCall = async (u, params) => {
@@ -73,11 +79,10 @@ if (!h.igVideo && ig) {
       await sleep(10000);
     }
     const p = await igCall(`${host}/v21.0/${igId}/media_publish`, { creation_id: c.id });
-    h.igVideo = true; h.igPostId = p.id;
-    writeFileSync(STATE, JSON.stringify(st, null, 2));
+    f.igVideo = true; f.igPostId = p.id; saveV();
     console.log(`✓ 인스타 릴스: 중계 #${n} 영상 올림 ${p.id}`);
   } catch (e) {
-    h.igTries = (h.igTries ?? 0) + 1; writeFileSync(STATE, JSON.stringify(st, null, 2));
-    console.log(`✗ 인스타 릴스 실패(${h.igTries}/3, 다음 실행이 다시) → ${e.message}`);
+    f.igTries = (f.igTries ?? 0) + 1; saveV();
+    console.log(`✗ 인스타 릴스 실패(${f.igTries}/3, 다음 실행이 다시) → ${e.message}`);
   }
 }
