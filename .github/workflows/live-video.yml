@@ -1,0 +1,63 @@
+name: 중계 도착 영상 올리기
+# 2026-12-08 대표님 "자동화 돌려서 1만 명, 광고비 없이": 실시간 중계(flight-live.yml)가 도착하면 30초 영상을 만들어
+# 스레드 새 글 + 인스타 릴스(릴스 탭만)로 올려요. 중계 기록(live-log)은 읽기만 하고, 올린 기록·영상은 live-video 브랜치에 따로 둬요
+# (중계 작업과 서로 덮어쓰지 않게). 매시간 확인.
+on:
+  schedule:
+    - cron: "47 * * * *"
+  workflow_dispatch:
+jobs:
+  video:
+    if: ${{ vars.AUTO_POST_ENABLED == 'true' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    concurrency:
+      group: live-video
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: 기록 가져오기
+        run: |
+          mkdir -p "$RUNNER_TEMP/v"
+          git fetch -q origin live-log && git show origin/live-log:state.json > "$RUNNER_TEMP/live-state.json"
+          if git fetch -q origin live-video 2>/dev/null; then git show origin/live-video:posted.json > "$RUNNER_TEMP/v/posted.json" 2>/dev/null || true; fi
+          [ -s "$RUNNER_TEMP/v/posted.json" ] || echo '{}' > "$RUNNER_TEMP/v/posted.json"
+          echo "STATE_FILE=$RUNNER_TEMP/live-state.json" >> "$GITHUB_ENV"
+          echo "VSTATE_FILE=$RUNNER_TEMP/v/posted.json" >> "$GITHUB_ENV"
+      - name: 영상 만들기
+        id: vid
+        run: |
+          P=$(MODE=pending npx -y tsx scripts/live-video-post.mjs | tail -1)
+          if [ -z "$P" ]; then echo "올릴 중계 영상 없음"; exit 0; fi
+          echo "영상 만들 중계: $P"
+          command -v ffmpeg >/dev/null || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          npm ci --no-audit --no-fund
+          npm i --no-save --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+          LIVE="$P" OUT_DIR="$RUNNER_TEMP/v/videos" npx tsx promo/build-reel-live.mts
+          rm -rf "$RUNNER_TEMP/v/videos/card" "$RUNNER_TEMP/v/videos/"*.png
+          echo "n=$(node -e 'console.log(JSON.parse(process.argv[1]).n)' "$P")" >> "$GITHUB_OUTPUT"
+      - name: 영상 저장(live-video 브랜치)
+        if: ${{ steps.vid.outputs.n != '' }}
+        env:
+          REPO_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+        run: bash .github/live-video-save.sh
+      - name: 스레드·인스타 릴스에 올리기
+        if: ${{ steps.vid.outputs.n != '' }}
+        env:
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_LOGIN: ${{ vars.IG_LOGIN }}
+          PENDING_N: ${{ steps.vid.outputs.n }}
+          SEND: "true"
+          REPO_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+        run: |
+          npx -y tsx scripts/live-video-post.mjs || echo "올리기 실패(다음 실행이 다시)"
+          bash .github/live-video-save.sh
