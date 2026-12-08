@@ -291,6 +291,10 @@ export default function LetterView({ id }: { id: string }) {
             <button type="button" className="linkbtn" onClick={() => void receive("apple")} disabled={busy !== null}>{busy === "apple" ? "여는 중…" : "애플로 받기"}</button>
             {PHONE_LOGIN_READY && <button type="button" className="linkbtn" onClick={() => setPhoneOn(true)} disabled={busy !== null}>문자로 받기</button>}
           </div>
+          {/* 2026-12-08 대표님 "유료는 나중에, 사람부터": 받은 사람도 가입 없이 바로 자기 편지를 보내 보게(받은 사람 → 보내는 사람) */}
+          {replyStage !== "ready" && (
+            <a href="/?try=1" className="cta ghost recv-send" onClick={() => track("recv_send")}>🕊 {pr.done ? "나도 누군가에게 편지 보내 보기" : "기다리는 동안, 나도 한 통 보내 보기"} <small>가입 없이</small></a>
+          )}
           {phoneOn && <PhoneLogin title="문자로 받기" onClose={() => setPhoneOn(false)} onDone={() => { setPhoneOn(false); setLoginTick((t) => t + 1); }} />}
         </div>
   ) : null;
