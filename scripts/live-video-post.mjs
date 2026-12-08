@@ -14,7 +14,7 @@ const STATE = process.env.STATE_FILE ?? "live-state.json";
 const st = JSON.parse(readFileSync(STATE, "utf8"));
 const FIRST_AUTO = 3; // 1·2번은 손으로 만들어 올림
 if (process.env.MODE === "pending") {
-  const h = (st.history ?? []).filter((x) => x.n >= FIRST_AUTO && !x.video && Date.now() - x.sentAt < 2 * 86_400_000).slice(-1)[0];
+  const h = (st.history ?? []).filter((x) => x.n >= FIRST_AUTO && (!x.video || (!x.igVideo && (x.igTries ?? 0) < 3)) && Date.now() - x.sentAt < 2 * 86_400_000).slice(-1)[0];
   console.log(h ? JSON.stringify({ n: h.n, id: h.id, routeId: h.routeId, birdId: h.birdId || "pigeon", sentAt: h.sentAt }) : "");
   process.exit(0);
 }
@@ -27,6 +27,7 @@ const bird = h.birdId || "pigeon";
 const arriveAt = h.arriveAt ?? h.sentAt + totalMinutes(h.id, bird, getRoute(h.routeId).km, h.sentAt, 1) * 60000;
 const text = liveVideoText(n, h.routeId, bird, h.sentAt, arriveAt);
 if (process.env.SEND !== "true") { console.log(`미리보기: ${url}\n${text}`); process.exit(0); }
+if (!token && !h.video) { console.log("THREADS_ACCESS_TOKEN 이 없어요"); process.exit(1); }
 const G = "https://graph.threads.net/v1.0";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function call(u, params) {
@@ -37,15 +38,46 @@ async function call(u, params) {
 }
 // raw 주소가 바로 열리는지 확인(방금 올린 파일은 몇 초 늦을 수 있어요)
 for (let i = 0; i < 12; i++) { const r = await fetch(url, { method: "HEAD" }).catch(() => null); if (r?.ok) break; await sleep(5000); }
-const me = (await call(`${G}/me?fields=id&access_token=${token}`)).id;
-const c = await call(`${G}/${me}/threads`, { media_type: "VIDEO", video_url: url, text });
-for (let i = 0; i < 40; i++) {
-  const s = await call(`${G}/${c.id}?fields=status,error_message&access_token=${token}`);
-  if (s.status === "FINISHED") break;
-  if (s.status === "ERROR") throw new Error(`영상 처리 실패: ${s.error_message}`);
-  await sleep(10000);
+if (!h.video) {
+  const me = (await call(`${G}/me?fields=id&access_token=${token}`)).id;
+  const c = await call(`${G}/${me}/threads`, { media_type: "VIDEO", video_url: url, text });
+  for (let i = 0; i < 40; i++) {
+    const s = await call(`${G}/${c.id}?fields=status,error_message&access_token=${token}`);
+    if (s.status === "FINISHED") break;
+    if (s.status === "ERROR") throw new Error(`영상 처리 실패: ${s.error_message}`);
+    await sleep(10000);
+  }
+  const p = await call(`${G}/${me}/threads_publish`, { creation_id: c.id });
+  h.video = true; h.videoPostId = p.id;
+  writeFileSync(STATE, JSON.stringify(st, null, 2));
+  console.log(`✓ 스레드: 중계 #${n} 영상 올림 ${p.id}`);
 }
-const p = await call(`${G}/${me}/threads_publish`, { creation_id: c.id });
-h.video = true; h.videoPostId = p.id;
-writeFileSync(STATE, JSON.stringify(st, null, 2));
-console.log(`✓ 중계 #${n} 영상 올림 ${p.id}`);
+// 2026-12-08 대표님 "광고비 없이 어떻게든": 인스타 릴스에도(팔로워 아닌 사람에게도 보이는 무료 노출). 격자(하루 3개 같은 색)는 그대로 두려고 릴스 탭에만(share_to_feed false)
+const ig = (process.env.IG_ACCESS_TOKEN ?? "").trim();
+if (!h.igVideo && ig) {
+  try {
+    const host = process.env.IG_LOGIN === "facebook" || /^EAA/.test(ig) ? "https://graph.facebook.com" : "https://graph.instagram.com";
+    const igCall = async (u, params) => {
+      const r = await fetch(u, { method: params ? "POST" : "GET", body: params ? new URLSearchParams({ ...params, access_token: ig }) : undefined });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || j.error) throw new Error(`${u.split("?")[0]} → ${r.status} ${JSON.stringify(j.error ?? j).slice(0, 200)}`);
+      return j;
+    };
+    const igId = process.env.IG_USER_ID || (await igCall(`${host}/v21.0/me?fields=user_id,id&access_token=${encodeURIComponent(ig)}`)).user_id;
+    const caption = text.replace(/👉 https:\/\/\S+/, "👉 프로필 링크에서").replace("#실시간중계", "#새편지 #실시간중계 #느린편지 #편지 #감성");
+    const c = await igCall(`${host}/v21.0/${igId}/media`, { media_type: "REELS", video_url: url, caption, share_to_feed: "false" });
+    for (let i = 0; i < 40; i++) {
+      const s = await igCall(`${host}/v21.0/${c.id}?fields=status_code&access_token=${encodeURIComponent(ig)}`);
+      if (s.status_code === "FINISHED") break;
+      if (s.status_code === "ERROR") throw new Error("인스타 영상 처리 실패");
+      await sleep(10000);
+    }
+    const p = await igCall(`${host}/v21.0/${igId}/media_publish`, { creation_id: c.id });
+    h.igVideo = true; h.igPostId = p.id;
+    writeFileSync(STATE, JSON.stringify(st, null, 2));
+    console.log(`✓ 인스타 릴스: 중계 #${n} 영상 올림 ${p.id}`);
+  } catch (e) {
+    h.igTries = (h.igTries ?? 0) + 1; writeFileSync(STATE, JSON.stringify(st, null, 2));
+    console.log(`✗ 인스타 릴스 실패(${h.igTries}/3, 다음 실행이 다시) → ${e.message}`);
+  }
+}
