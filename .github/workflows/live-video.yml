@@ -41,7 +41,7 @@ jobs:
           npm i --no-save --no-audit --no-fund playwright
           npx playwright install --with-deps chromium
           LIVE="$P" OUT_DIR="$RUNNER_TEMP/v/videos" npx tsx promo/build-reel-live.mts
-          rm -rf "$RUNNER_TEMP/v/videos/card" "$RUNNER_TEMP/v/videos/"*.png
+          rm -f "$RUNNER_TEMP/v/videos/card/"*.mp4 "$RUNNER_TEMP/v/videos/"*.png
           echo "n=$(node -e 'console.log(JSON.parse(process.argv[1]).n)' "$P")" >> "$GITHUB_OUTPUT"
       - name: 영상 저장(live-video 브랜치)
         if: ${{ steps.vid.outputs.n != '' }}

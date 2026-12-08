@@ -58,6 +58,7 @@ if (!f.video) {
   f.video = true; f.videoPostId = p.id; saveV();
   console.log(`✓ 스레드: 중계 #${n} 영상 올림 ${p.id}`);
 }
+// 표지(cover_url)를 꼭 정해요(2026-12-08 대표님 "인스타 썸네일 또 이상하게": 정하지 않으면 인스타가 아무 장면이나 고름)
 // 2026-12-08 대표님 "광고비 없이 어떻게든": 인스타 릴스에도(팔로워 아닌 사람에게도 보이는 무료 노출). 격자(하루 3개 같은 색)는 그대로 두려고 릴스 탭에만(share_to_feed false)
 const ig = (process.env.IG_ACCESS_TOKEN ?? "").trim();
 if (!f.igVideo && ig) {
@@ -71,7 +72,7 @@ if (!f.igVideo && ig) {
     };
     const igId = process.env.IG_USER_ID || (await igCall(`${host}/v21.0/me?fields=user_id,id&access_token=${encodeURIComponent(ig)}`)).user_id;
     const caption = text.replace(/👉 https:\/\/\S+/, "👉 프로필 링크에서").replace("#실시간중계", "#새편지 #실시간중계 #느린편지 #편지 #감성");
-    const c = await igCall(`${host}/v21.0/${igId}/media`, { media_type: "REELS", video_url: url, caption, share_to_feed: "false" });
+    const c = await igCall(`${host}/v21.0/${igId}/media`, { media_type: "REELS", video_url: url, caption, share_to_feed: "false", cover_url: url.replace(/reel-live-(\d+)\.mp4$/, "card/reel-live-$1-cover.jpg") });
     for (let i = 0; i < 40; i++) {
       const s = await igCall(`${host}/v21.0/${c.id}?fields=status_code&access_token=${encodeURIComponent(ig)}`);
       if (s.status_code === "FINISHED") break;
