@@ -58,3 +58,9 @@ export function liveUpdates(id: string, routeId: string, birdId: string, sentAt:
   out.push({ key: "arrive", at: arriveAt, text: `📬 ${kst(arriveAt)} 도착했어요! ${dur(arriveAt - sentAt)} 걸렸어요.\n이제 누구나 편지를 열어 볼 수 있어요 👇\n${link}\n\n나도 누군가에게 보내 보기 👉 https://bird-letter.vercel.app/welcome\n✋ 다음 중계 도시도 댓글로 정해 주세요!` });
   return out.sort((a, b) => a.at - b.at);
 }
+
+/** 중계가 도착한 뒤 올리는 30초 영상 글(2026-12-08 대표님 "자동화 돌려서 빨리 1000명": 중계마다 영상이 저절로) */
+export function liveVideoText(n: number, routeId: string, birdId: string, sentAt: number, arriveAt: number) {
+  const b = getBird(birdId).name, d = destName(routeId);
+  return `📬 실시간 중계 #${n} 도착! 서울에서 ${d}까지 ${dur(arriveAt - sentAt)} 걸렸어요 🕊\n\n✉️ 가입 없이 바로 써서 보내기 👉 https://bird-letter.vercel.app/welcome\n\n${b}가 진짜 편지를 물고 날아간 기록을 30초로 줄였어요.\n실제 새의 비행 속도를 바탕으로, 실제 거리만큼.\n\n매일 아침 8:30·저녁 5:30 실시간으로 중계해요.\n다음엔 어느 도시로 보낼까요? 댓글로 정해 주세요 👇\n\n🍎🤖 앱스토어·구글 플레이에서 ‘새편지’\n\n기다림도 소통의 일부입니다.\n\n#실시간중계`;
+}
