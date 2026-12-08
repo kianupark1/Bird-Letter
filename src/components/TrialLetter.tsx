@@ -6,6 +6,8 @@ import { formatMinutes } from "@/lib/geo";
 import { MAX_LETTER_CHARS } from "@/lib/limits";
 import { readTrialDraft, saveTrialDraft } from "@/lib/trialDraft";
 import { birdFun } from "../../core/fun";
+import { STORE } from "@/lib/release";
+import { playUrl } from "../../core/storeLinks";
 
 /**
  * 첫 화면의 "가입 없이 편지 먼저 써 보기"(2026-11-24). 서버에 아무것도 보내지 않고 이 폰에만 담아 둬요.
@@ -81,6 +83,10 @@ export default function TrialLetter({ onReady, onBack, presetTo, replyId }: { on
       </button>
       {!ok ? <p className="trial-fine">한 줄만 써도 괜찮아요</p> : <p className="trial-fine">미리 채워 둔 글 그대로 보내도 돼요 · 고쳐 써도 좋아요</p>}
       </div>
+      {/* 2026-12-08: 소개 페이지를 건너뛰고 바로 여기로 오니, 앱으로 받고 싶은 사람 길은 맨 아래 작게 */}
+      {!presetTo && (
+        <p className="trial-apps">📲 앱으로: <a href={STORE.iosUrl}>앱스토어</a>{STORE.android && <> · <a href={playUrl("trial")}>구글 플레이</a></>} · <a href="/welcome?about=1">새편지가 뭐예요?</a></p>
+      )}
     </main>
   );
 }
