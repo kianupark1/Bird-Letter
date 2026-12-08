@@ -30,6 +30,11 @@ import { START_LINES, startLine } from "../../core/fun";
  */
 const SEEN_KEY = "saepyeonji.seenStart.v1";
 const isFirstVisit = () => { try { return !localStorage.getItem(SEEN_KEY); } catch { return false; } };
+// 가입 없이 보낸 편지 중 아직 링크를 안 보낸 것(2026-12-08 대표님 "어떻게든 다 사용하고 초대하게"): 다시 오면 보내기 화면부터
+type GuestLetter = { id: string; to: string; birdId: string; at: number; shared?: boolean };
+const GUEST_KEY = "saepyeonji.guestLetter.v1";
+const readGuest = (): GuestLetter | null => { try { const g = JSON.parse(localStorage.getItem(GUEST_KEY) || "null"); return g && Date.now() - g.at < 3 * 86_400_000 ? g : null; } catch { return null; } };
+const saveGuest = (g: GuestLetter) => { try { localStorage.setItem(GUEST_KEY, JSON.stringify(g)); } catch {} };
 const markVisited = () => { try { localStorage.setItem(SEEN_KEY, "1"); } catch {} };
 
 export default function LoginStart({ onDone, inviter, next }: { onDone: () => void; inviter?: string; /** 카카오 로그인이 끝난 뒤 돌아올 주소(기본은 홈) */ next?: string }) {
@@ -85,7 +90,10 @@ export default function LoginStart({ onDone, inviter, next }: { onDone: () => vo
   // 매·부엉이는 가입 혜택이라 가입 없이 보내면 비둘기가 가요. 노선은 써 보기 화면 안내와 같은 서울→부산.
   const [guestName, setGuestName] = useState("");
   const [guestBusy, setGuestBusy] = useState(false);
-  const [guestSent, setGuestSent] = useState<{ id: string; to: string; birdId: string } | null>(null);
+  const [guestSent, setGuestSent] = useState<GuestLetter | null>(null);
+  // 링크를 아직 안 보냈으면 다시 와도 보내기 화면부터(받는 사람이 링크를 받아야 편지가 닿아요)
+  useEffect(() => { const g = readGuest(); if (trialOk && g && !g.shared) setGuestSent(g); }, [trialOk]);
+  const markShared = () => setGuestSent((g) => { if (!g) return g; const n = { ...g, shared: true }; saveGuest(n); return n; });
   async function sendAsGuest() {
     const d = readTrialDraft();
     if (!d) { setStage("write"); return; }
@@ -97,7 +105,8 @@ export default function LoginStart({ onDone, inviter, next }: { onDone: () => vo
       const id = await sendLetter({ toName: to, fromName: guestName.trim() || "익명", routeId: "seoul-busan", birdId, message: d.message });
       clearTrialDraft();
       track("guest_sent"); track("letter_sent");
-      setGuestSent({ id, to, birdId });
+      const g = { id, to, birdId, at: Date.now() };
+      saveGuest(g); setGuestSent(g);
     } catch {
       setMsg("편지를 보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.");
     }
@@ -133,26 +142,56 @@ export default function LoginStart({ onDone, inviter, next }: { onDone: () => vo
   const badge = (k: LastKind) => (last === k ? <span className="lastbadge">지난번에 이걸로 들어왔어요</span> : null);
 
   if (guestSent) {
-    const b = getBird(guestSent.birdId);
-    const url = `${location.origin}${letterHref(guestSent.id)}`;
+    const g = guestSent;
+    const b = getBird(g.birdId);
+    const url = `${location.origin}${letterHref(g.id)}`;
+    const from = guestName.trim();
+    const shareText = `${from ? `${from}님이` : "누군가"} ${g.to}에게 새 편지를 보냈어요 🕊\n${b.name}가 실제 거리만큼 날아가는 중이에요. 도착하면 여기서 열어 봐요 👇`;
+    const canNative = typeof navigator !== "undefined" && !!navigator.share;
+    // 폰 기본 공유(카톡·문자·인스타 DM 다 됨, 앱 속 브라우저에서도 잘 열림)가 먼저, 안 되면 카카오, 그것도 안 되면 복사
+    const shareLetter = async () => {
+      track("link_share");
+      if (canNative) { try { await navigator.share({ title: "새 편지가 날아가고 있어요", text: shareText, url }); markShared(); return; } catch (e) { if ((e as Error).name === "AbortError") return; } }
+      if (KAKAO_SHARE_READY && (await shareToKakao(g.id, b.name, from || undefined))) { track("kakao_share"); markShared(); return; }
+      try { await navigator.clipboard.writeText(`${shareText}\n${url}`); markShared(); setMsg("링크를 복사했어요. 카카오톡이나 문자에 붙여 넣어 보내세요."); } catch { setMsg(url); }
+    };
+    const inviteFriends = async () => {
+      track("invite_share");
+      const t = "카톡 말고, 새가 실제 거리만큼 날아가서 전하는 편지 🕊\n가입 없이 바로 써서 보낼 수 있어요. 너도 누구한테 한 통 보내 봐!";
+      const u = `${location.origin}/welcome`;
+      if (canNative) { try { await navigator.share({ title: "새편지", text: t, url: u }); return; } catch (e) { if ((e as Error).name === "AbortError") return; } }
+      try { await navigator.clipboard.writeText(`${t}\n${u}`); setMsg("소개 글을 복사했어요. 친구에게 붙여 넣어 보내 주세요."); } catch { setMsg(u); }
+    };
     return (
       <main className="start">
         <div className="sentcard guest-sent">
-          <BirdIcon id={guestSent.birdId} size={96} letter />
+          <BirdIcon id={g.birdId} size={96} letter />
           <h1>{b.name}가 날아올랐어요!</h1>
-          <p className="sub"><b>{guestSent.to}</b>에게 링크만 보내 주세요.<br />앱이 없어도 날아오는 모습을 보고, 도착하면 바로 열어 봐요.</p>
-          {KAKAO_SHARE_READY && (
-            <button type="button" className="cta big kakaoshare" onClick={async () => { track("kakao_share"); if (!(await shareToKakao(guestSent.id, b.name, guestName.trim() || undefined))) setMsg("카카오톡을 열지 못했어요. 아래 ‘링크 복사하기’로 보내 주세요."); }}>💬 카카오톡으로 보내기</button>
+          {!g.shared ? (
+            <p className="guest-must">⚠️ <b>{g.to}</b>에게 링크를 보내야 편지를 받을 수 있어요<br /><span>앱이 없어도 날아오는 모습을 보고, 도착하면 바로 열어요</span></p>
+          ) : (
+            <p className="sub">✅ 링크를 보냈어요! <b>{g.to}</b>도 지금 날아가는 모습을 볼 수 있어요.</p>
           )}
-          <button type="button" className={KAKAO_SHARE_READY ? "cta ghost" : "cta big"} onClick={async () => { try { await navigator.clipboard.writeText(url); setMsg("링크를 복사했어요. 카카오톡이나 문자에 붙여 넣어 보내세요."); } catch { setMsg(url); } }}>📋 링크 복사하기</button>
-          <Link href={letterHref(guestSent.id)} className="cta ghost">🕊 날아가는 모습 보기</Link>
+          <button type="button" className="cta big kakaoshare" onClick={shareLetter}>📤 {g.to}에게 링크 보내기</button>
+          {canNative && KAKAO_SHARE_READY && (
+            <button type="button" className="cta ghost" onClick={async () => { track("kakao_share"); if (await shareToKakao(g.id, b.name, from || undefined)) markShared(); else setMsg("카카오톡을 열지 못했어요. 위 버튼으로 보내 주세요."); }}>💬 카카오톡으로 바로</button>
+          )}
+          <Link href={letterHref(g.id)} className="cta ghost">🕊 날아가는 모습 보기</Link>
           {msg && <p className="start-msg" role="status">{msg}</p>}
+          {g.shared && (
+            <div className="trial-ready guest-join">
+              <b>🎁 다른 친구도 한 통 보내 보게</b>
+              <span>가입 없이 바로 써 보는 링크를 보내 줘요</span>
+              <button type="button" className="sbtn trial-go" onClick={inviteFriends}>💌 친구에게 새편지 알려 주기</button>
+            </div>
+          )}
           <div className="trial-ready guest-join">
             <b>📬 답장이 오면 알려 드릴게요</b>
-            <span>카카오로 1초 연결하면 이 편지도 내 편지함에 그대로 남아요</span>
+            <span>카카오로 1초 연결하면 이 편지도 내 편지함에 그대로 남아요<br />친구로 연결되면 둘 다 새 옷 &lsquo;우체부 모자&rsquo; 🎁</span>
             <button type="button" className="sbtn kakao" onClick={() => go("kakao")} disabled={busy !== null}><span aria-hidden>💬</span> 카카오로 1초 연결</button>
             <button type="button" className="linkbtn" onClick={() => go("google")} disabled={busy !== null}>{busy === "google" ? "열고 있어요…" : "구글로 연결"}</button>
           </div>
+          <button type="button" className="linkbtn" onClick={() => { markShared(); setGuestSent(null); setStage("write"); }}>✉️ 한 통 더 쓰기</button>
         </div>
       </main>
     );
