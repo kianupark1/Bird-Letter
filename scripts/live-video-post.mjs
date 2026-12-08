@@ -16,6 +16,8 @@ const st = JSON.parse(readFileSync(STATE, "utf8"));
 const VSTATE = process.env.VSTATE_FILE ?? "live-video-posted.json";
 let vs = {}; try { vs = JSON.parse(readFileSync(VSTATE, "utf8")); } catch {}
 const flags = (n) => (vs[n] ??= {});
+// 예전 방식(12/8 오후까지)으로 이미 스레드에 올린 중계(history 의 video:true)는 다시 올리지 않아요
+for (const x of st.history ?? []) if (x.video) flags(x.n).video = true;
 const saveV = () => writeFileSync(VSTATE, JSON.stringify(vs, null, 2));
 const FIRST_AUTO = 3; // 1·2번은 손으로 만들어 올림. 중계 기록(STATE_FILE)은 읽기만
 if (process.env.MODE === "pending") {
