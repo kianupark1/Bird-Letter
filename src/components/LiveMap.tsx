@@ -1,4 +1,5 @@
 "use client";
+import Countdown from "@/components/Countdown";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import JourneyMap, { mapBase } from "@/components/JourneyMap";
 import { routePosition, type Route } from "@/lib/routes";
@@ -149,7 +150,7 @@ export default function LiveMap({ route, birdId, progress, title, onClose }: {
   return (
     <div className="mapfull live" role="dialog" aria-label={`${title} 지도`}>
       <div className="mf-head">
-        <div><b>{title}</b><small>{bird.name} · {pr.p >= 1 ? "도착했어요!" : `도착까지 ${formatMinutes(Math.max(1, pr.leftMin))}`}</small></div>
+        <div><b>{title}</b><small>{bird.name} · {pr.p >= 1 ? "도착했어요!" : <>도착까지 <Countdown to={pr.arriveAt} /></>}</small></div>
         <button type="button" className="mf-close" aria-label="닫기" onClick={onClose}>✕</button>
       </div>
       <div

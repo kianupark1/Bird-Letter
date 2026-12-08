@@ -10,6 +10,7 @@ import { elapsedAtFraction, mishapMessage } from "@/lib/flight";
 import { weatherFlying } from "../../core/weather";
 import { getRoute, routePosition } from "@/lib/routes";
 import { formatMinutes } from "@/lib/geo";
+import Countdown from "@/components/Countdown";
 import { announceReceived, letterProgress, markOpened, useLetters, useNow, type Letter } from "@/lib/letters";
 import { withEulReul, withIGa } from "@/lib/korean";
 import { ensureUser } from "@/lib/firebase/client";
@@ -173,7 +174,6 @@ export default function LetterView({ id }: { id: string }) {
   const bird = getBird(view.birdId);
   const route = getRoute(view.routeId);
   const pr = letterProgress(view, now);
-  const remainMin = Math.max(1, Math.ceil(pr.total - pr.elapsed));
   const pos = routePosition(route, pr.p);
   const nextIdx = pos.nextIdx;
   const arriveAt = view.arriveAt ?? view.sentAt + pr.total * 60000;
@@ -398,7 +398,7 @@ export default function LetterView({ id }: { id: string }) {
           <div className="eta">
             <div className="top">
               <span>도착까지</span>
-              <b>{formatMinutes(remainMin)}</b>
+              <b><Countdown to={arriveAt} /></b>
             </div>
             <div className="progress"><i style={{ width: `${pr.p * 100}%` }} /></div>
             <div className="meta">{clock(arriveAt)} 도착 예정 · {Math.round(pr.p * 100)}% 날아왔어요</div>
