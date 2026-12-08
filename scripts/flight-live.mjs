@@ -80,7 +80,7 @@ for (const u of ups) {
   } catch (e) { console.log(`✗ ${u.key} → ${e.message}`); break; }
 }
 if (a.done.includes("arrive")) {
-  st.history = [...(st.history ?? []), { n: a.n, id: a.id, routeId: a.routeId, rootId: a.rootId, sentAt: a.sentAt }].slice(-60);
+  st.history = [...(st.history ?? []), { n: a.n, id: a.id, routeId: a.routeId, birdId: a.birdId, rootId: a.rootId, sentAt: a.sentAt, arriveAt: a.arriveAt }].slice(-60);
   st.active = null;
   save();
   console.log(`끝: 중계 #${a.n} 도착까지 다 올림`);

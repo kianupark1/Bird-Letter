@@ -26,8 +26,10 @@ const RELAYS: Record<number, { id: string; routeId: string; birdId: string; sent
   1: { id: "LrMdFA95VXE5RSTj7JkK", routeId: "seoul-busan", birdId: "pigeon", sentAt: 1796606395520, from: "seoul", to: "busan" },
   2: { id: "X3DIs84hUevKnBPyomPb", routeId: "seoul-gangneung", birdId: "pigeon", sentAt: 1796632250150, from: "seoul", to: "gangneung" },
 };
-const N = Number(process.argv[2] ?? 1);
-const R = RELAYS[N];
+// 자동(flight-live.yml): LIVE='{"n":3,"id":"…","routeId":"seoul-gwangju","birdId":"pigeon","sentAt":…}' OUT_DIR=저장할 곳
+const LIVE = process.env.LIVE ? JSON.parse(process.env.LIVE) : null;
+const N = LIVE ? Number(LIVE.n) : Number(process.argv[2] ?? 1);
+const R = LIVE ? { ...LIVE, from: LIVE.routeId.split("-")[0], to: LIVE.routeId.split("-")[1] } : RELAYS[N];
 if (!R) throw new Error(`중계 #${N} 기록이 없어요`);
 const route = getRoute(R.routeId), bird = getBird(R.birdId);
 const arriveAt = R.sentAt + totalMinutes(R.id, R.birdId, route.km, R.sentAt, 1) * 60000;
@@ -174,15 +176,16 @@ for (let i = 0; i < T * FPS; i++) {
 await browser.close();
 if (ONLY) { console.log("미리보기 프레임:", tmp); process.exit(0); }
 
-mkdirSync(resolve(root, "promo/video/card"), { recursive: true });
-const tall = resolve(root, `promo/video/${NAME}.mp4`);
+const OUT = process.env.OUT_DIR ? resolve(process.env.OUT_DIR) : resolve(root, "promo/video");
+mkdirSync(resolve(OUT, "card"), { recursive: true });
+const tall = resolve(OUT, `${NAME}.mp4`);
 const music = resolve(root, "promo/video/saepyeonji-15s.mp4");
 execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-framerate", String(FPS), "-i", `${tmp}/f%04d.jpg`, "-stream_loop", "-1", "-i", music,
   "-filter_complex", `[1:a]atrim=0:${T},volume=0.7,afade=t=out:st=${T - 2.5}:d=2.5[a]`,
   "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-t", String(T), tall]);
 // 4:5 사본(가운데 1080×1350)
-execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", tall, "-vf", "crop=1080:1350:0:330", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", resolve(root, `promo/video/card/${NAME}.mp4`)]);
-execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-ss", "8", "-i", tall, "-frames:v", "1", resolve(root, `promo/video/${NAME}-cover.png`)]);
-execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-ss", "8", "-i", tall, "-frames:v", "1", resolve(root, `promo/video/card/${NAME}-cover.jpg`)]);
+execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", tall, "-vf", "crop=1080:1350:0:330", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", resolve(OUT, `card/${NAME}.mp4`)]);
+execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-ss", "8", "-i", tall, "-frames:v", "1", resolve(OUT, `${NAME}-cover.png`)]);
+execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-ss", "8", "-i", tall, "-frames:v", "1", resolve(OUT, `card/${NAME}-cover.jpg`)]);
 rmSync(tmp, { recursive: true, force: true });
 console.log("✓", tall);
