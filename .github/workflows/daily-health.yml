@@ -20,6 +20,8 @@ jobs:
       - run: npm ci
       - name: 핵심 계산 시험
         run: npm run test:core
+      - name: 처음 온 사람(폰) 가입 없이 첫 편지 보내기 시험
+        run: node scripts/e2e-guest.mjs
       - name: 공개 사이트 두 사용자 전체 흐름 시험
         run: npm run e2e
       - name: 실패하면 화면 캡처 남기기
