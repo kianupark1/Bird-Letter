@@ -13,11 +13,13 @@ import { playUrl } from "../../core/storeLinks";
  * 첫 화면의 "가입 없이 편지 먼저 써 보기"(2026-11-24). 서버에 아무것도 보내지 않고 이 폰에만 담아 둬요.
  * [새에게 맡기기]를 누르면 onReady → 가입 버튼이 나오고, 가입하면 편지 쓰기 화면에 그대로 채워져요.
  */
-export default function TrialLetter({ onReady, onBack, presetTo, replyId }: { onReady: () => void; onBack: () => void; /** 답장이면 받는 사람이 정해져 있어요 */ presetTo?: string; replyId?: string }) {
+export default function TrialLetter({ onReady, onBack, presetTo, replyId, invitedBy }: { onReady: () => void; onBack: () => void; /** 답장이면 받는 사람이 정해져 있어요 */ presetTo?: string; replyId?: string; /** 친구의 "같이 하자" 링크로 왔으면 그 친구 이름 */ invitedBy?: string }) {
   // 2026-12-07 대표님 "처음 온 사람이 무조건 머무르게": 쓰기 화면까지 와서 한 글자도 안 쓰고 나가는 사람이 대부분(하루 20명 중 0~3명만 씀)
   // → 받는 사람·첫 줄을 미리 채워 두어 버튼 한 번이면 새가 출발. 칩을 누르면 바꾸고, 직접 고쳐 써도 돼요
-  const [to, setTo] = useState(presetTo ?? "오랜 친구");
-  const [message, setMessage] = useState(presetTo ? "고마워. 편지 잘 받았어. 기다린 만큼 더 반가웠어." : "요즘 잘 지내? 문득 보고 싶어서 편지 써.");
+  const [to, setTo] = useState(presetTo ?? invitedBy ?? "오랜 친구");
+  const [message, setMessage] = useState(presetTo ? "고마워. 편지 잘 받았어. 기다린 만큼 더 반가웠어." : invitedBy ? "같이 하자길래 나도 보내 본다 🕊 잘 지내지?" : "요즘 잘 지내? 문득 보고 싶어서 편지 써.");
+  // 초대 링크 이름이 늦게 들어와도(화면을 먼저 그린 뒤) 받는 사람·첫 줄을 맞춰요
+  useEffect(() => { if (invitedBy && !presetTo) { setTo(invitedBy); setMessage("같이 하자길래 나도 보내 본다 🕊 잘 지내지?"); } }, [invitedBy, presetTo]);
   const [birdId, setBirdId] = useState("pigeon");
   // 2026-12-01 대표님: 새는 한 줄에 다 보이게, 매·밤 부엉이는 "가입 혜택"으로 보여 주기(가입은 보낼 때 어차피 1초)
   const night = isNight(Date.now());
@@ -47,13 +49,14 @@ export default function TrialLetter({ onReady, onBack, presetTo, replyId }: { on
         <img src="/agent-pigeon.webp" alt="선글라스 낀 비둘기 요원이 편지를 받는 장면" />
         <div className="trial-hero-cap"><b>🕶 비둘기 요원 대기 중</b><br />편지 한 통이면 실제 거리만큼 날아가 전해요</div>
       </div>
-      <h1 className="trial-h">{presetTo ? `${presetTo}님에게 답장 ✉️` : "누구에게 쓸까요? ✉️"}</h1>
-      <p className="trial-sub">{presetTo ? "가입 없이 먼저 써 보세요. 보낼 때만 1초 가입이에요." : "가입 없이 먼저 써 보세요. 보낼 때만 1초 가입이에요."}</p>
+      {invitedBy && !presetTo && <p className="trial-invited">💌 <b>{invitedBy}</b>님이 &ldquo;새편지 같이 하자&rdquo;고 보냈어요<br />아래 편지 그대로 버튼만 누르면 {invitedBy}님에게 날아가요</p>}
+      <h1 className="trial-h">{presetTo ? `${presetTo}님에게 답장 ✉️` : invitedBy ? `${invitedBy}님에게 답장 ✉️` : "누구에게 쓸까요? ✉️"}</h1>
+      <p className="trial-sub">{presetTo ? "가입 없이 먼저 써 보세요. 보낼 때만 1초 가입이에요." : "가입 없이 써서 바로 보낼 수 있어요."}</p>
 
       {!presetTo && <>
         <label className="trial-lbl" htmlFor="trial-to">받는 사람</label>
         <input id="trial-to" className="field trial-to" value={to} onChange={(e) => setTo(e.target.value.slice(0, 20))} placeholder="예: 엄마, 오랜 친구" autoComplete="off" />
-        <div className="trial-chips" aria-label="받는 사람 빨리 고르기">{WHO.map((w) => <button key={w} type="button" className={to === w ? "on" : ""} onClick={() => setTo(w)}>{w}</button>)}</div>
+        {!invitedBy && <div className="trial-chips" aria-label="받는 사람 빨리 고르기">{WHO.map((w) => <button key={w} type="button" className={to === w ? "on" : ""} onClick={() => setTo(w)}>{w}</button>)}</div>}
       </>}
 
       <label className="trial-lbl" htmlFor="trial-msg">편지 <span className="trial-note">(눌러서 첫 줄 채우기)</span></label>

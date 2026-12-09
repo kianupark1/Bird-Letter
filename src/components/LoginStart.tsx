@@ -15,6 +15,7 @@ import { addToHome, markJustJoined, useInstall } from "@/lib/install";
 import { STORE } from "@/lib/release";
 import { storeFor, type StoreBtn } from "../../core/storeLinks";
 import TrialLetter from "@/components/TrialLetter";
+import InviteImagine from "@/components/InviteImagine";
 import { clearTrialDraft, readTrialDraft } from "@/lib/trialDraft";
 import BirdIcon from "@/components/BirdIcon";
 import { getBird, usableBird } from "@/lib/birds";
@@ -31,7 +32,7 @@ import { START_LINES, startLine } from "../../core/fun";
 const SEEN_KEY = "saepyeonji.seenStart.v1";
 const isFirstVisit = () => { try { return !localStorage.getItem(SEEN_KEY); } catch { return false; } };
 // 가입 없이 보낸 편지 중 아직 링크를 안 보낸 것(2026-12-08 대표님 "어떻게든 다 사용하고 초대하게"): 다시 오면 보내기 화면부터
-type GuestLetter = { id: string; to: string; birdId: string; at: number; shared?: boolean };
+type GuestLetter = { id: string; to: string; birdId: string; at: number; shared?: boolean; from?: string };
 const GUEST_KEY = "saepyeonji.guestLetter.v1";
 const readGuest = (): GuestLetter | null => { try { const g = JSON.parse(localStorage.getItem(GUEST_KEY) || "null"); return g && Date.now() - g.at < 3 * 86_400_000 ? g : null; } catch { return null; } };
 const saveGuest = (g: GuestLetter) => { try { localStorage.setItem(GUEST_KEY, JSON.stringify(g)); } catch {} };
@@ -55,6 +56,14 @@ export default function LoginStart({ onDone, inviter, next }: { onDone: () => vo
   const [bubble, setBubble] = useState(START_LINES[0]);
   useEffect(() => { setBubble(startLine(Math.random() * 1000)); }, []);
   const [stage, setStage] = useState<"start" | "write" | "join">("start");
+  // 친구가 보낸 "같이 하자" 링크(/?try=1&via=invite&to=친구이름): 그 친구에게 쓰는 편지가 미리 채워진 화면부터
+  const [invitedBy, setInvitedBy] = useState<string | undefined>();
+  useEffect(() => {
+    const q = new URLSearchParams(location.search);
+    if (q.get("via") !== "invite") return;
+    setInvitedBy((q.get("to") ?? "").slice(0, 20) || "친구");
+    track("invite_open");
+  }, []);
   useEffect(() => {
     if (!trialOk) return;
     // 이미 로그인한 사람도 확인이 끝나기 전 잠깐 이 화면이 스쳐 가요 → 2.5초 넘게 머문 사람만 세요(2026-11-25: 첫 화면 49인데 써 보기 0이라 숫자가 부풀려짐)
@@ -105,7 +114,7 @@ export default function LoginStart({ onDone, inviter, next }: { onDone: () => vo
       const id = await sendLetter({ toName: to, fromName: guestName.trim() || "익명", routeId: "seoul-busan", birdId, message: d.message });
       clearTrialDraft();
       track("guest_sent"); track("letter_sent");
-      const g = { id, to, birdId, at: Date.now() };
+      const g = { id, to, birdId, at: Date.now(), from: guestName.trim() };
       saveGuest(g); setGuestSent(g);
     } catch {
       setMsg("편지를 보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.");
@@ -145,7 +154,7 @@ export default function LoginStart({ onDone, inviter, next }: { onDone: () => vo
     const g = guestSent;
     const b = getBird(g.birdId);
     const url = `${location.origin}${letterHref(g.id)}`;
-    const from = guestName.trim();
+    const from = guestName.trim() || g.from || "";
     const shareText = `${from ? `${from}님이` : "누군가"} ${g.to}에게 새 편지를 보냈어요 🕊\n${b.name}가 실제 거리만큼 날아가는 중이에요. 도착하면 여기서 열어 봐요 👇`;
     const canNative = typeof navigator !== "undefined" && !!navigator.share;
     // 폰 기본 공유(카톡·문자·인스타 DM 다 됨, 앱 속 브라우저에서도 잘 열림)가 먼저, 안 되면 카카오, 그것도 안 되면 복사
@@ -154,13 +163,6 @@ export default function LoginStart({ onDone, inviter, next }: { onDone: () => vo
       if (canNative) { try { await navigator.share({ title: "새 편지가 날아가고 있어요", text: shareText, url }); markShared(); return; } catch (e) { if ((e as Error).name === "AbortError") return; } }
       if (KAKAO_SHARE_READY && (await shareToKakao(g.id, b.name, from || undefined))) { track("kakao_share"); markShared(); return; }
       try { await navigator.clipboard.writeText(`${shareText}\n${url}`); markShared(); setMsg("링크를 복사했어요. 카카오톡이나 문자에 붙여 넣어 보내세요."); } catch { setMsg(url); }
-    };
-    const inviteFriends = async () => {
-      track("invite_share");
-      const t = "카톡 말고, 새가 실제 거리만큼 날아가서 전하는 편지 🕊\n가입 없이 바로 써서 보낼 수 있어요. 너도 누구한테 한 통 보내 봐!";
-      const u = `${location.origin}/welcome`;
-      if (canNative) { try { await navigator.share({ title: "새편지", text: t, url: u }); return; } catch (e) { if ((e as Error).name === "AbortError") return; } }
-      try { await navigator.clipboard.writeText(`${t}\n${u}`); setMsg("소개 글을 복사했어요. 친구에게 붙여 넣어 보내 주세요."); } catch { setMsg(u); }
     };
     return (
       <main className="start">
@@ -178,13 +180,8 @@ export default function LoginStart({ onDone, inviter, next }: { onDone: () => vo
           )}
           <Link href={letterHref(g.id)} className="cta ghost">🕊 날아가는 모습 보기</Link>
           {msg && <p className="start-msg" role="status">{msg}</p>}
-          {g.shared && (
-            <div className="trial-ready guest-join">
-              <b>🎁 다른 친구도 한 통 보내 보게</b>
-              <span>가입 없이 바로 써 보는 링크를 보내 줘요</span>
-              <button type="button" className="sbtn trial-go" onClick={inviteFriends}>💌 친구에게 새편지 알려 주기</button>
-            </div>
-          )}
+          {/* 2026-12-08 대표님 "친구를 초대하고 싶게, 같이 하는 모습을 상상하게, 쓰기 쉽게": 늘 보이고, 링크를 보낸 뒤엔 큰 버튼 */}
+          <InviteImagine from={from} primary={!!g.shared} onMsg={setMsg} />
           <div className="trial-ready guest-join">
             <b>📬 답장이 오면 알려 드릴게요</b>
             <span>카카오로 1초 연결하면 이 편지도 내 편지함에 그대로 남아요<br />친구로 연결되면 둘 다 새 옷 &lsquo;우체부 모자&rsquo; 🎁</span>
@@ -197,7 +194,7 @@ export default function LoginStart({ onDone, inviter, next }: { onDone: () => vo
     );
   }
 
-  if (trialOk && stage === "write") return <TrialLetter onReady={() => { track("trial_ready"); setStage("join"); }} onBack={() => { markVisited(); setStage("start"); }} />;
+  if (trialOk && stage === "write") return <TrialLetter invitedBy={invitedBy} onReady={() => { track("trial_ready"); setStage("join"); }} onBack={() => { markVisited(); setStage("start"); }} />;
 
   return (
     <main className="start">

@@ -1060,16 +1060,20 @@ import { welcomeMeta, welcomeRoute, welcomeText, isWelcome, WELCOME_FROM } from 
 }
 // ── 들어온 사람 흐름 세기(core/funnel.ts, 2026-11-24) ──
 {
+  const inv = await import("../core/inviteImagine.ts");
+  eq("초대: 이랑/랑", inv.withRang("단짝") + "," + inv.withRang("엄마"), "단짝이랑,엄마랑");
+  eq("초대 글: 이/가", inv.inviteShareText("민준", "단짝", inv.INVITE_IDEAS[0]).startsWith("민준이 너랑"), true);
+  eq("초대 링크에 이름", inv.inviteUrl("https://x", "민준"), "https://x/?try=1&via=invite&to=%EB%AF%BC%EC%A4%80");
   const { countdownText } = await import("../core/countdown.ts");
   eq("카운트다운: 2시간 13분 45초", countdownText((2 * 3600 + 13 * 60 + 45) * 1000 + 999), "02:13:45");
   eq("카운트다운: 하루 넘으면 일", countdownText((86400 + 3600) * 1000), "1일 01:00:00");
   eq("카운트다운: 지나면 0", countdownText(-5000), "00:00:00");
   const { FUNNEL_STEPS, isFunnelStep, kstDate, funnelLine } = await import("../core/funnel.ts");
-  eq("흐름 단계는 24개", FUNNEL_STEPS.length, 24);
+  eq("흐름 단계는 25개", FUNNEL_STEPS.length, 25);
   eq("모르는 단계는 안 받음", !isFunnelStep("hack") && !isFunnelStep(1) && isFunnelStep("trial_open"), true);
   eq("한국 날짜: UTC 15시는 다음 날", kstDate(Date.UTC(2026, 10, 24, 15, 0)) === "2026-11-25" && kstDate(Date.UTC(2026, 10, 24, 14, 59)) === "2026-11-24", true);
   const line = funnelLine({ start_view: 40, trial_open: 12, trial_ready: 6 });
-  eq("흐름 한 줄: 없는 단계는 0", line.startsWith("소개 0 → 바로 써 보기 0·카카오 시작 0·앱스토어로 0 | 첫 화면 40 → 바로 쓰기 화면 0 → 써 보기 12 → 맡기기 6 → 써 보고 가입 0·가입 없이 보냄 0 → 링크 보내기 0 → 친구에게 알리기 0 · 가입 누름 0 → 가입 실패 0") && line.includes("받은 링크 열기 0 → 받고 나도 보내기 0·받은 사람 앱 받기 0·답장 써 보기 0 → 답장 맡기기 0 → 답장 가입 0"), true);
+  eq("흐름 한 줄: 없는 단계는 0", line.startsWith("소개 0 → 바로 써 보기 0·카카오 시작 0·앱스토어로 0 | 첫 화면 40 → 바로 쓰기 화면 0 → 써 보기 12 → 맡기기 6 → 써 보고 가입 0·가입 없이 보냄 0 → 링크 보내기 0 → 친구에게 알리기 0 → 초대 링크로 옴 0 · 가입 누름 0 → 가입 실패 0") && line.includes("받은 링크 열기 0 → 받고 나도 보내기 0·받은 사람 앱 받기 0·답장 써 보기 0 → 답장 맡기기 0 → 답장 가입 0"), true);
   const { dailyText } = await import("../core/adminStats.ts");
   const t2 = dailyText({ users: { members: 1, anonymous: 0, byProvider: { kakao: 1, naver: 0, google: 0, apple: 0, other: 0 }, newToday: 0, new7d: 0, active1d: 1, active7d: 1 }, letters: { all: 1, today: 0 } }, line);
   eq("매일 알림에 흐름 줄", t2.body.includes("\n흐름: 소개 0 → 바로 써 보기 0"), true);
