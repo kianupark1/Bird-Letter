@@ -54,6 +54,9 @@ try {
   const href = await page.evaluate(() => [...document.querySelectorAll("a")].find((a) => a.innerText.includes("날아가는 모습"))?.getAttribute("href"));
   ok("편지 링크가 있음", !!href && href.includes("/letter"), href ?? "");
   if (href) {
+    // 링크 미리보기 그림(카톡에 붙였을 때 보이는 카드)
+    const og = await fetch(`${BASE}/api/og/letter/${href.split("/").pop()}`).catch(() => null);
+    ok("링크 미리보기 그림이 만들어짐", !!og && og.ok && (og.headers.get("content-type") ?? "").includes("image/png"), og ? `${og.status} ${og.headers.get("content-type")}` : "요청 실패");
     await page.goto(`${BASE}${href}`, { waitUntil: "networkidle2", timeout: 45000 });
     ok("편지 화면이 열림", await waitText(page, "자동 시험", 25000), (await text(page)).slice(0, 200));
   }

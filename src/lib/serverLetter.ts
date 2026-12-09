@@ -22,7 +22,7 @@ export async function readLetterMeta(id: string): Promise<PreviewMeta | null> {
   const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 2500);
   try {
     const token = await googleToken(sa, Math.floor(Date.now() / 1000), ctl.signal);
-    const r = await fetch(`https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents/letters/${id}?mask.fieldPaths=fromName&mask.fieldPaths=birdId&mask.fieldPaths=routeId&mask.fieldPaths=departAt&mask.fieldPaths=penpal`, {
+    const r = await fetch(`https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents/letters/${id}?mask.fieldPaths=fromName&mask.fieldPaths=birdId&mask.fieldPaths=routeId&mask.fieldPaths=departAt&mask.fieldPaths=penpal&mask.fieldPaths=sentAt&mask.fieldPaths=arriveAt`, {
       headers: { Authorization: `Bearer ${token}` }, signal: ctl.signal, cache: "no-store",
     });
     if (!r.ok) return null;
@@ -31,6 +31,8 @@ export async function readLetterMeta(id: string): Promise<PreviewMeta | null> {
       fromName: f.fromName?.stringValue, birdId: f.birdId?.stringValue, routeId: f.routeId?.stringValue,
       departAt: f.departAt?.timestampValue ? Date.parse(f.departAt.timestampValue) : undefined,
       penpal: f.penpal?.booleanValue === true,
+      sentAt: f.sentAt?.timestampValue ? Date.parse(f.sentAt.timestampValue) : undefined,
+      arriveAt: f.arriveAt?.timestampValue ? Date.parse(f.arriveAt.timestampValue) : undefined,
     };
   } catch { return null; } finally { clearTimeout(timer); }
 }
