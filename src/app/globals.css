@@ -1405,3 +1405,18 @@ main.app.room.chat .roomtop button.ch-map { height: 132px; max-height: 132px; }
 /* 2026-12-08 도착 카운트다운 */
 .countdown { font-variant-numeric: tabular-nums; letter-spacing: 0; }
 .recvcard .recv-send.sbtn { margin-top: 12px; }
+/* 2026-12-08 친구 초대: 같이 하는 모습 상상하기 */
+.imagine { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; background: var(--card); border: 2px dashed var(--hwangto, #E0A83C); border-radius: 18px; padding: 14px 12px; margin-top: 12px; }
+.imagine .im-h { font-size: 17px; }
+.imagine .im-scene { position: relative; width: 100%; max-width: 300px; height: 74px; }
+.imagine .im-arc { position: absolute; left: 34px; right: 34px; top: 4px; width: calc(100% - 68px); height: 56px; }
+.imagine .im-me, .imagine .im-you { position: absolute; bottom: 0; min-width: 56px; max-width: 96px; padding: 6px 10px; border-radius: 999px; font-size: 14px; font-weight: 800; background: #1E3A5C; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.imagine .im-me { left: 0; } .imagine .im-you { right: 0; background: #C1481F; }
+.imagine .im-bird { position: absolute; top: -4px; left: 50%; animation: im-fly 3.2s ease-in-out infinite; }
+@keyframes im-fly { 0% { transform: translate(-110px, 34px); } 50% { transform: translate(-17px, -6px); } 100% { transform: translate(76px, 34px); } }
+@media (prefers-reduced-motion: reduce) { .imagine .im-bird { animation: none; transform: translateX(-17px); } }
+.imagine .im-line { margin: 2px 0; font-size: 15px; font-weight: 700; line-height: 1.5; }
+.imagine .trial-chips { justify-content: center; }
+.imagine .sbtn, .imagine .cta { width: 100%; }
+.imagine .im-note { font-size: 12px; opacity: .65; }
+.trial-invited { background: #FFF1E8; border: 2px solid var(--dahong, #C1481F); border-radius: 14px; padding: 10px 12px; font-size: 15px; line-height: 1.5; text-align: center; margin: 8px 0; }
