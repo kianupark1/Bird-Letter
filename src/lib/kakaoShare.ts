@@ -54,7 +54,9 @@ export async function shareToKakao(letterId: string, birdName: string, fromName?
         // 도착한 뒤 한 번 더 알릴 때(2026-11-16 성장 ②: 받는 사람이 링크를 잊지 않게)
         title: arrived ? (fromName ? `💌 ${fromName}님이 보낸 편지가 도착했어요` : "💌 당신에게 편지가 도착했어요") : fromName ? `💌 ${fromName}님이 당신에게 편지를 보냈어요` : "💌 당신에게 편지가 날아오고 있어요",
         description: arrived ? `${birdName}가 먼 길을 날아와 편지를 내려놓았어요 🕊\n지금 열어 볼 수 있어요` : `지금 ${birdName}가 날아오는 중 🕊${leftText ? ` · ${leftText}` : ""}\n무슨 내용일까요? 도착하면 바로 열어 볼 수 있어요`,
-        imageUrl: `${location.origin}/og.png`,
+        // 2026-12-09: 편지마다 "OO님이 보낸 편지 · 도착까지 2시간 13분" 그림(보낼 때 시각으로 새로 그려요)
+        imageUrl: `${location.origin}/api/og/letter/${letterId}?t=${Math.floor(Date.now() / 60000)}`,
+        imageWidth: 1200, imageHeight: 630,
         link,
       },
       buttons: [{ title: arrived ? "💌 편지 열기" : "💌 편지 받기", link }],

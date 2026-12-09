@@ -1064,6 +1064,11 @@ import { welcomeMeta, welcomeRoute, welcomeText, isWelcome, WELCOME_FROM } from 
   eq("초대: 이랑/랑", inv.withRang("단짝") + "," + inv.withRang("엄마"), "단짝이랑,엄마랑");
   eq("초대 글: 이/가", inv.inviteShareText("민준", "단짝", inv.INVITE_IDEAS[0]).startsWith("민준이 너랑"), true);
   eq("초대 링크에 이름", inv.inviteUrl("https://x", "민준"), "https://x/?try=1&via=invite&to=%EB%AF%BC%EC%A4%80");
+  const lp = await import("../core/letterPreview.ts");
+  const card = lp.previewCard({ fromName: "민준", birdId: "pigeon", routeId: "seoul-busan", sentAt: 0, arriveAt: 3_600_000 * 3 }, 3_600_000 * 3 - (2 * 3600 + 13 * 60) * 1000);
+  eq("미리보기 그림: 남은 시간", card.big, "도착까지 2시간 13분");
+  eq("미리보기 그림: 도착 뒤", lp.previewCard({ fromName: "민준", arriveAt: 10 }, 20).big, "도착했어요! 지금 열어 봐요");
+  eq("미리보기 그림: 펜팔은 기본", lp.previewCard({ fromName: "민준", penpal: true }, 0).generic, true);
   const { countdownText } = await import("../core/countdown.ts");
   eq("카운트다운: 2시간 13분 45초", countdownText((2 * 3600 + 13 * 60 + 45) * 1000 + 999), "02:13:45");
   eq("카운트다운: 하루 넘으면 일", countdownText((86400 + 3600) * 1000), "1일 01:00:00");
