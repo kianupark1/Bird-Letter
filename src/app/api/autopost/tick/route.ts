@@ -21,6 +21,11 @@ const SCHEDULES: { id: string; cron: string; job?: "live" }[] = [
   { id: "saepyeonji-autopost-morning2", cron: "50 23 * * *" },
   { id: "saepyeonji-autopost-evening", cron: "30 8 * * *" },
   { id: "saepyeonji-autopost-evening2", cron: "50 8 * * *" },
+  // 2026-12-09 30일 편지 챌린지: 12:30 "보냈어요?"·20:30 "누가 떠올랐어요?" 스레드 글도 정각에(GitHub 예약이 낮에 자주 빠짐)
+  { id: "saepyeonji-autopost-talk1", cron: "30 3 * * *" },
+  { id: "saepyeonji-autopost-talk1b", cron: "50 3 * * *" },
+  { id: "saepyeonji-autopost-talk2", cron: "30 11 * * *" },
+  { id: "saepyeonji-autopost-talk2b", cron: "50 11 * * *" },
   { id: "saepyeonji-autopost-night", cron: "0 13 * * *" },
   { id: "saepyeonji-autopost-night2", cron: "20 13 * * *" },
 ];
