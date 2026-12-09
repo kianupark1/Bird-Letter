@@ -81,7 +81,7 @@ const shoot = async (file: string, markup: string, w: number, h: number) => {
 let n = 0;
 for (const p of sched.posts) {
   const d = dateOf(p);
-  if (!d || d < START || !(AUTO.has(p.slot) || p.colorCover)) continue;
+  if (!d || d < START || p.noCover || !(AUTO.has(p.slot) || p.colorCover)) continue; // noCover: 30일 챌린지 카드는 자기 카드가 첫 장
   const i = dayIdx(d), c = DAY_COLORS[((i % 5) + 5) % 5];
   const slot = p.slot ?? "noon";
   const name = `cv-${d}-${slot}`;

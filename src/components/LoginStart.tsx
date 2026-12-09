@@ -58,6 +58,12 @@ export default function LoginStart({ onDone, inviter, next }: { onDone: () => vo
   const [stage, setStage] = useState<"start" | "write" | "join">("start");
   // 친구가 보낸 "같이 하자" 링크(/?try=1&via=invite&to=친구이름): 그 친구에게 쓰는 편지가 미리 채워진 화면부터
   const [invitedBy, setInvitedBy] = useState<string | undefined>();
+  // 30일 편지 챌린지 미션 링크(/c/N → /?try=1&m=N): 그날 미션의 받는 사람·첫 줄이 채워진 화면부터
+  const [mission, setMission] = useState<number | undefined>();
+  useEffect(() => {
+    const m = Number(new URLSearchParams(location.search).get("m"));
+    if (m >= 1 && m <= 30) { setMission(m); track("challenge_open"); }
+  }, []);
   useEffect(() => {
     const q = new URLSearchParams(location.search);
     if (q.get("via") !== "invite") return;
@@ -194,7 +200,7 @@ export default function LoginStart({ onDone, inviter, next }: { onDone: () => vo
     );
   }
 
-  if (trialOk && stage === "write") return <TrialLetter invitedBy={invitedBy} onReady={() => { track("trial_ready"); setStage("join"); }} onBack={() => { markVisited(); setStage("start"); }} />;
+  if (trialOk && stage === "write") return <TrialLetter invitedBy={invitedBy} mission={mission} onReady={() => { track("trial_ready"); setStage("join"); }} onBack={() => { markVisited(); setStage("start"); }} />;
 
   return (
     <main className="start">
