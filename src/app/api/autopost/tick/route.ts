@@ -13,10 +13,10 @@ export const dynamic = "force-dynamic";
 
 const REPO = "kianupark1/Bird-Letter";
 /** 한국 08:30·17:30·22:00 + 각 20분 뒤 한 번 더(UTC로 적음, 같은 글은 두 번 안 올라감) */
+// QStash 예약은 최대 10개. 2026-12-09 30일 편지 챌린지 동안 실시간 중계 예약(live-morning·live-evening)은 빼고 지워요
+// (중계를 다시 켤 땐 { id: "saepyeonji-live-morning", cron: "30 23 * * *", job: "live" }·evening "30 8 * * *"를 다시 넣고 아래 REMOVED에서 빼기)
+const REMOVED = ["saepyeonji-live-morning", "saepyeonji-live-evening"];
 const SCHEDULES: { id: string; cron: string; job?: "live" }[] = [
-  // 2026-12-07 실시간 비행 중계(flight-live.yml)도 출근 8:30·퇴근 17:30 정각에
-  { id: "saepyeonji-live-morning", cron: "30 23 * * *", job: "live" },
-  { id: "saepyeonji-live-evening", cron: "30 8 * * *", job: "live" },
   { id: "saepyeonji-autopost-morning", cron: "30 23 * * *" },
   { id: "saepyeonji-autopost-morning2", cron: "50 23 * * *" },
   { id: "saepyeonji-autopost-evening", cron: "30 8 * * *" },
@@ -89,6 +89,7 @@ export async function POST(req: Request) {
       if (!qtoken || !base) out.schedule = "not-configured";
       else {
         const c = new Client({ token: qtoken });
+        for (const id of REMOVED) { try { await c.schedules.delete(id); out[id] = "deleted"; } catch { out[id] = "none"; } }
         for (const s of SCHEDULES) {
           try { await c.schedules.create({ destination: `${base}/api/autopost/tick`, cron: s.cron, scheduleId: s.id, method: "POST", body: s.job ? JSON.stringify({ job: s.job }) : "{}" }); out[s.id] = "ok"; }
           catch (e) { out[s.id] = `fail: ${e instanceof Error ? e.message : ""}`.slice(0, 160); }
