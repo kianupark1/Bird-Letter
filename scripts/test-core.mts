@@ -1069,19 +1069,23 @@ import { welcomeMeta, welcomeRoute, welcomeText, isWelcome, WELCOME_FROM } from 
   eq("미리보기 그림: 남은 시간", card.big, "도착까지 2시간 13분");
   eq("미리보기 그림: 도착 뒤", lp.previewCard({ fromName: "민준", arriveAt: 10 }, 20).big, "도착했어요! 지금 열어 봐요");
   eq("미리보기 그림: 펜팔은 기본", lp.previewCard({ fromName: "민준", penpal: true }, 0).generic, true);
+  const ch = await import("../core/challenge.ts");
+  eq("챌린지 30일", ch.MISSIONS.length, 30);
+  eq("챌린지 날짜: 1일차·24일차(새해)", ch.dayOf("2026-12-09") + "," + ch.dateOfDay(24) + "," + ch.dayOf("2027-01-08"), "1,2027-01-01,0");
+  eq("챌린지 새해 미션은 1/1", ch.missionOf(ch.dayOf("2027-01-01"))!.title.includes("새해"), true);
   const { countdownText } = await import("../core/countdown.ts");
   eq("카운트다운: 2시간 13분 45초", countdownText((2 * 3600 + 13 * 60 + 45) * 1000 + 999), "02:13:45");
   eq("카운트다운: 하루 넘으면 일", countdownText((86400 + 3600) * 1000), "1일 01:00:00");
   eq("카운트다운: 지나면 0", countdownText(-5000), "00:00:00");
   const { FUNNEL_STEPS, isFunnelStep, kstDate, funnelLine } = await import("../core/funnel.ts");
-  eq("흐름 단계는 25개", FUNNEL_STEPS.length, 25);
+  eq("흐름 단계는 26개", FUNNEL_STEPS.length, 26);
   eq("모르는 단계는 안 받음", !isFunnelStep("hack") && !isFunnelStep(1) && isFunnelStep("trial_open"), true);
   eq("한국 날짜: UTC 15시는 다음 날", kstDate(Date.UTC(2026, 10, 24, 15, 0)) === "2026-11-25" && kstDate(Date.UTC(2026, 10, 24, 14, 59)) === "2026-11-24", true);
   const line = funnelLine({ start_view: 40, trial_open: 12, trial_ready: 6 });
-  eq("흐름 한 줄: 없는 단계는 0", line.startsWith("소개 0 → 바로 써 보기 0·카카오 시작 0·앱스토어로 0 | 첫 화면 40 → 바로 쓰기 화면 0 → 써 보기 12 → 맡기기 6 → 써 보고 가입 0·가입 없이 보냄 0 → 링크 보내기 0 → 친구에게 알리기 0 → 초대 링크로 옴 0 · 가입 누름 0 → 가입 실패 0") && line.includes("받은 링크 열기 0 → 받고 나도 보내기 0·받은 사람 앱 받기 0·답장 써 보기 0 → 답장 맡기기 0 → 답장 가입 0"), true);
+  eq("흐름 한 줄: 없는 단계는 0", line.startsWith("챌린지 미션으로 옴 0 · 소개 0 → 바로 써 보기 0·카카오 시작 0·앱스토어로 0 | 첫 화면 40 → 바로 쓰기 화면 0 → 써 보기 12 → 맡기기 6 → 써 보고 가입 0·가입 없이 보냄 0 → 링크 보내기 0 → 친구에게 알리기 0 → 초대 링크로 옴 0 · 가입 누름 0 → 가입 실패 0") && line.includes("받은 링크 열기 0 → 받고 나도 보내기 0·받은 사람 앱 받기 0·답장 써 보기 0 → 답장 맡기기 0 → 답장 가입 0"), true);
   const { dailyText } = await import("../core/adminStats.ts");
   const t2 = dailyText({ users: { members: 1, anonymous: 0, byProvider: { kakao: 1, naver: 0, google: 0, apple: 0, other: 0 }, newToday: 0, new7d: 0, active1d: 1, active7d: 1 }, letters: { all: 1, today: 0 } }, line);
-  eq("매일 알림에 흐름 줄", t2.body.includes("\n흐름: 소개 0 → 바로 써 보기 0"), true);
+  eq("매일 알림에 흐름 줄", t2.body.includes("\n흐름: 챌린지 미션으로 옴 0 · 소개 0 → 바로 써 보기 0"), true);
 }
 
 {
