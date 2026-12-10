@@ -83,12 +83,13 @@ export default function TrialLetter({ onReady, onBack, presetTo, replyId, invite
       {PERK.has(bird.id) && <p className="trial-perk">🎁 <b>{bird.name}</b>는 가입하면 쓸 수 있는 새예요. 보낼 때 1초 가입이면 바로 출동해요!</p>}
       {ok && <p className="trial-mission">📁 미션: <b>{(presetTo || to.trim() || "그 사람")}</b>에게 편지를 전하라 · {bird.name} 요원 출동 준비 완료</p>}
 
+      {/* 2026-12-10 써 보기 9 → 맡기기 3: "엄마에게 어떻게 가지?"가 막힌다고 보고(가정), 버튼 아래에 전해지는 길을 한 줄로 */}
       <div className="trial-go-bar">
       <button type="button" className="sbtn trial-go" disabled={!ok}
         onClick={() => { saveTrialDraft({ to: to.trim(), message, birdId, ...(replyId ? { replyId } : {}) }); onReady(); }}>
         🕊 {presetTo ? "답장 맡기기" : `${to.trim() || "그 사람"}에게 ${bird.name} 보내기`}
       </button>
-      {!ok ? <p className="trial-fine">한 줄만 써도 괜찮아요</p> : <p className="trial-fine">미리 채워 둔 글 그대로 보내도 돼요 · 고쳐 써도 좋아요</p>}
+      {!ok ? <p className="trial-fine">한 줄만 써도 괜찮아요</p> : <p className="trial-fine">누르면 편지 링크가 생겨요 → 카톡으로 그 사람에게 전하면 끝 · 고쳐 써도 좋아요</p>}
       </div>
       {/* 2026-12-08: 소개 페이지를 건너뛰고 바로 여기로 오니, 앱으로 받고 싶은 사람 길은 맨 아래 작게 */}
       {!presetTo && (
