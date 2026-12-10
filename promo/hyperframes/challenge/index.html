@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "PB"; src: url("assets/Pretendard-Black.otf"); font-weight: 900; }
+      @font-face { font-family: "PB"; src: url("assets/Pretendard-Bold.otf"); font-weight: 700; }
+      :root { --navy: #1f3a5f; --yellow: #f7d54a; --paper: #fbf3e4; --ink: #1d1d1f; --red: #e2553f; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--navy); font-family: "PB", sans-serif; }
+      #root { position: relative; width: 100%; height: 100%; }
+      .clip { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      .center { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .big { color: #fff; font-weight: 900; font-size: 150px; line-height: 1.12; letter-spacing: -0.04em; }
+      .y { color: var(--yellow); }
+      .pill { display: inline-block; background: var(--yellow); color: var(--ink); font-weight: 900; font-size: 46px; padding: 18px 40px; border-radius: 999px; }
+      #s1 { background: var(--navy); }
+      #s2 { background: var(--navy); }
+      #day { position: absolute; top: 210px; left: 0; right: 0; text-align: center; color: #fff; font-weight: 900; font-size: 190px; letter-spacing: -0.04em; }
+      #day small { display: block; font-size: 52px; color: var(--yellow); letter-spacing: 0; margin-top: 10px; }
+      .card { position: absolute; left: 140px; top: 640px; width: 800px; height: 1000px; border-radius: 36px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+      .card img { width: 100%; height: 100%; object-fit: cover; }
+      #s3 { background: var(--yellow); }
+      #gugu { position: absolute; left: 140px; top: 800px; width: 800px; border: 8px solid #1d1d1f; border-radius: 48px; box-shadow: 14px 14px 0 #1d1d1f; }
+      #bubble { position: absolute; left: 90px; right: 90px; top: 300px; background: #fff; border: 8px solid var(--ink); border-radius: 60px; padding: 50px 40px; font-weight: 900; font-size: 84px; line-height: 1.2; color: var(--ink); text-align: center; letter-spacing: -0.03em; }
+      #bubble:after { content: ""; position: absolute; bottom: -62px; left: 52%; border: 30px solid transparent; border-top: 34px solid var(--ink); }
+      #cap3 { position: absolute; left: 60px; right: 60px; bottom: 210px; text-align: center; font-weight: 700; font-size: 54px; color: var(--ink); line-height: 1.35; }
+      #s4 { background: var(--navy); }
+      #s4 .t { margin-top: 40px; }
+      #url { margin-top: 70px; background: #fff; color: var(--navy); font-weight: 900; font-size: 56px; padding: 30px 50px; border-radius: 30px; }
+      #stores { margin-top: 36px; color: #cfd8e6; font-weight: 700; font-size: 42px; }
+      #slogan { position: absolute; bottom: 170px; left: 0; right: 0; text-align: center; color: var(--yellow); font-weight: 700; font-size: 50px; }
+      #tag { position: absolute; bottom: 90px; left: 0; right: 0; text-align: center; color: #8ea2bf; font-weight: 700; font-size: 32px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+      <audio id="music" src="assets/music.m4a" data-start="0" data-duration="15" data-volume="0.9"></audio>
+
+      <!-- 1. 훅 -->
+      <section id="s1" class="clip center" data-start="0" data-duration="2.8" data-track-index="0">
+        <div class="pill w1">📮 오늘부터 30일</div>
+        <div class="big" style="margin-top:60px"><span class="w2">하루에</span><br /><span class="w3 y">편지 한 통</span></div>
+      </section>
+
+      <!-- 2. 미션 카드 넘기기 -->
+      <section id="s2" class="clip" data-start="2.8" data-duration="4" data-track-index="0">
+        <div id="day">DAY <span id="dn">1</span><small>매일 다른 사람에게</small></div>
+        <div class="card" id="c8"><img src="assets/day-08.jpg" /></div>
+        <div class="card" id="c7"><img src="assets/day-07.jpg" /></div>
+        <div class="card" id="c6"><img src="assets/day-06.jpg" /></div>
+        <div class="card" id="c5"><img src="assets/day-05.jpg" /></div>
+        <div class="card" id="c4"><img src="assets/day-04.jpg" /></div>
+        <div class="card" id="c3"><img src="assets/day-03.jpg" /></div>
+        <div class="card" id="c2"><img src="assets/day-02.jpg" /></div>
+        <div class="card" id="c1"><img src="assets/day-01.jpg" /></div>
+      </section>
+
+      <!-- 3. 구구 등장 -->
+      <section id="s3" class="clip" data-start="6.8" data-duration="3.6" data-track-index="0">
+        <div id="bubble">쓰기만 해!<br />배달은 내가 할게</div>
+        <img id="gugu" src="assets/gugu.png" />
+        <div id="cap3">새가 실제 거리만큼 날아가서<br />도착해요</div>
+      </section>
+
+      <!-- 4. 끝 화면 -->
+      <section id="s4" class="clip center" data-start="10.4" data-duration="4.6" data-track-index="0">
+        <div class="pill e1">30일 편지 챌린지</div>
+        <div class="big t e2">오늘 미션<br /><span class="y">지금 써 보기</span></div>
+        <div id="url" class="e3">가입 없이 👉 bird-letter.vercel.app</div>
+        <div id="stores" class="e4">구글 플레이 · 앱스토어 「새편지」</div>
+        <div id="slogan" class="e5">기다림도 소통의 일부입니다.</div>
+        <div id="tag">캐릭터 연출 영상</div>
+      </section>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // 1
+      tl.from("#s1 .w1", { y: -80, opacity: 0, duration: 0.35, ease: "back.out(2)" }, 0.1);
+      tl.from("#s1 .w2", { scale: 0.4, opacity: 0, duration: 0.35, ease: "back.out(2.2)" }, 0.45);
+      tl.from("#s1 .w3", { scale: 0.4, opacity: 0, duration: 0.4, ease: "back.out(2.2)" }, 0.9);
+      tl.to("#s1 .w3", { rotation: -3, duration: 0.12, yoyo: true, repeat: 3 }, 1.5);
+      // 2
+      tl.from("#day", { y: -60, opacity: 0, duration: 0.3 }, 2.8);
+      tl.from(".card", { y: 900, rotation: 8, duration: 0.45, ease: "power3.out", stagger: -0.03 }, 2.85);
+      const order = ["#c1", "#c2", "#c3", "#c4", "#c5", "#c6", "#c7"];
+      order.forEach((id, i) => {
+        const t = 3.45 + i * 0.4;
+        tl.to(id, { x: i % 2 ? 1100 : -1100, rotation: i % 2 ? 18 : -18, duration: 0.32, ease: "power2.in" }, t);
+      });
+      const dn = (v) => tl.call(() => { document.getElementById("dn").textContent = v; }, null);
+      for (let i = 0; i < 7; i++) tl.call(() => { document.getElementById("dn").textContent = i + 2; }, null, 3.6 + i * 0.4);
+      tl.set({}, {}, 2.8); tl.call(() => { document.getElementById("dn").textContent = 1; }, null, 2.8);
+      const counter = { v: 8 };
+      tl.to(counter, { v: 30, duration: 0.5, ease: "none", onUpdate: () => { document.getElementById("dn").textContent = Math.round(counter.v); } }, 6.25);
+      // 3
+      tl.from("#gugu", { x: -1100, rotation: -15, duration: 0.5, ease: "back.out(1.4)" }, 6.85);
+      tl.to("#gugu", { y: -30, duration: 0.25, yoyo: true, repeat: 5, ease: "sine.inOut" }, 7.4);
+      tl.from("#bubble", { scale: 0, transformOrigin: "50% 100%", duration: 0.4, ease: "back.out(2.5)" }, 7.3);
+      tl.from("#cap3", { y: 60, opacity: 0, duration: 0.35 }, 8.1);
+      // 4
+      tl.from("#s4 .e1", { y: -60, opacity: 0, duration: 0.3 }, 10.5);
+      tl.from("#s4 .e2", { scale: 0.6, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 10.75);
+      tl.from("#s4 .e3", { y: 60, opacity: 0, duration: 0.35 }, 11.3);
+      tl.to("#s4 .e3", { scale: 1.06, duration: 0.3, yoyo: true, repeat: 5 }, 11.8);
+      tl.from("#s4 .e4", { opacity: 0, duration: 0.3 }, 11.7);
+      tl.from("#s4 .e5", { opacity: 0, y: 30, duration: 0.4 }, 12.1);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
