@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "PB"; src: url("assets/Pretendard-Black.otf"); font-weight: 900; }
+      @font-face { font-family: "PB"; src: url("assets/Pretendard-Bold.otf"); font-weight: 700; }
+      :root { --navy: #1f3a5f; --yellow: #f7d54a; --kakao: #b2c7d9; --ink: #1d1d1f; --paper: #fbf3e4; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; font-family: "PB", sans-serif; }
+      #root { position: relative; width: 100%; height: 100%; }
+      .clip { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      #s1 { background: var(--kakao); }
+      .msg { position: absolute; right: 70px; top: 760px; background: #fee500; color: var(--ink); font-weight: 700; font-size: 72px; padding: 36px 50px; border-radius: 40px; }
+      #read { position: absolute; right: 70px; top: 920px; color: #f2c200; font-weight: 900; font-size: 54px; }
+      #sec { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-weight: 900; font-size: 120px; color: var(--ink); }
+      #sec small { display: block; font-size: 52px; color: #4b5d70; margin-top: 16px; }
+      #light { position: absolute; left: 0; right: 0; bottom: 360px; text-align: center; font-weight: 900; font-size: 84px; color: var(--ink); line-height: 1.25; }
+      #s2 { background: var(--navy); }
+      #lab { position: absolute; left: 0; right: 0; top: 250px; text-align: center; color: var(--yellow); font-weight: 700; font-size: 56px; }
+      #clock { position: absolute; left: 0; right: 0; top: 340px; text-align: center; color: #fff; font-weight: 900; font-size: 210px; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+      #map { position: absolute; left: 90px; top: 760px; width: 900px; height: 700px; }
+      #bird { position: absolute; width: 300px; left: 0; top: 0; border-radius: 30px; border: 6px solid #fff; }
+      .city { position: absolute; color: #fff; font-weight: 900; font-size: 60px; }
+      #cap2 { position: absolute; left: 60px; right: 60px; bottom: 230px; text-align: center; color: #fff; font-weight: 700; font-size: 58px; line-height: 1.35; }
+      #s3 { background: var(--paper); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .big { font-weight: 900; font-size: 128px; line-height: 1.15; color: var(--ink); letter-spacing: -0.04em; }
+      .y { color: #d9772b; }
+      #url { margin-top: 80px; background: var(--navy); color: #fff; font-weight: 900; font-size: 54px; padding: 30px 46px; border-radius: 30px; }
+      #stores { margin-top: 34px; color: #6b5a44; font-weight: 700; font-size: 42px; }
+      #slogan { position: absolute; bottom: 170px; left: 0; right: 0; text-align: center; color: var(--navy); font-weight: 700; font-size: 50px; }
+      #tag { position: absolute; bottom: 95px; left: 0; right: 0; text-align: center; color: #9a8a70; font-weight: 700; font-size: 32px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+      <audio id="music" src="assets/music.m4a" data-start="0" data-duration="15" data-volume="0.9"></audio>
+
+      <section id="s1" class="clip" data-start="0" data-duration="4.2" data-track-index="0">
+        <div id="sec">1초<small>보내고 읽기까지</small></div>
+        <div class="msg">보고 싶어</div>
+        <div id="read">1</div>
+        <div id="light">빨라서 좋은데…<br />조금 가볍지 않아요?</div>
+      </section>
+
+      <section id="s2" class="clip" data-start="4.2" data-duration="6" data-track-index="0">
+        <div id="lab">새편지는 서울 → 부산</div>
+        <div id="clock">05:00:00</div>
+        <div id="map">
+          <svg width="900" height="700" style="position:absolute;inset:0">
+            <path id="route" d="M120 120 C 400 150, 520 420, 780 600" stroke="#f7d54a" stroke-width="12" stroke-dasharray="4 26" stroke-linecap="round" fill="none" />
+            <circle cx="120" cy="120" r="22" fill="#fff" /><circle cx="780" cy="600" r="22" fill="#f7d54a" />
+          </svg>
+          <div class="city" style="left:150px;top:20px">서울</div>
+          <div class="city" style="left:620px;top:620px">부산</div>
+          <img id="bird" src="assets/gugu.png" />
+        </div>
+        <div id="cap2">새가 실제 거리만큼 날아가요<br />도착까지 1초씩 줄어드는 시계</div>
+      </section>
+
+      <section id="s3" class="clip" data-start="10.2" data-duration="4.8" data-track-index="0">
+        <div class="big e1">기다린 만큼<br /><span class="y">더 반가워요</span></div>
+        <div id="url" class="e2">가입 없이 👉 bird-letter.vercel.app</div>
+        <div id="stores" class="e3">구글 플레이 · 앱스토어 「새편지」</div>
+        <div id="slogan" class="e4">기다림도 소통의 일부입니다.</div>
+        <div id="tag">캐릭터 연출 영상 · 시간은 예시</div>
+      </section>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.from("#sec", { y: -80, opacity: 0, duration: 0.35 }, 0.1);
+      tl.from(".msg", { x: 400, opacity: 0, duration: 0.3, ease: "back.out(2)" }, 0.5);
+      tl.from("#read", { opacity: 0, duration: 0.1 }, 0.8);
+      tl.to("#read", { opacity: 0, duration: 0.1 }, 1.3);
+      tl.from("#light", { y: 80, opacity: 0, duration: 0.4 }, 1.8);
+      tl.to(".msg", { y: -20, duration: 0.15, yoyo: true, repeat: 3 }, 2.6);
+      tl.from("#lab", { opacity: 0, y: -40, duration: 0.3 }, 4.25);
+      tl.from("#clock", { scale: 0.5, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 4.35);
+      const c = { s: 5 * 3600 };
+      const pad = (n) => String(n).padStart(2, "0");
+      tl.to(c, { s: 0, duration: 5.2, ease: "power1.in", onUpdate: () => {
+        const s = Math.max(0, Math.round(c.s));
+        document.getElementById("clock").textContent = pad(Math.floor(s / 3600)) + ":" + pad(Math.floor(s / 60) % 60) + ":" + pad(s % 60);
+      } }, 4.8);
+      const b = { t: 0 };
+      const path = () => document.getElementById("route");
+      tl.to(b, { t: 1, duration: 5.2, ease: "power1.in", onUpdate: () => {
+        const p = path(); const pt = p.getPointAtLength(p.getTotalLength() * b.t);
+        gsap.set("#bird", { x: pt.x - 150, y: pt.y - 130 });
+      } }, 4.8);
+      tl.from("#cap2", { opacity: 0, y: 40, duration: 0.35 }, 5.2);
+      tl.to("#clock", { color: "#f7d54a", scale: 1.1, duration: 0.2, yoyo: true, repeat: 1 }, 9.9);
+      tl.from("#s3 .e1", { scale: 0.6, opacity: 0, duration: 0.45, ease: "back.out(2)" }, 10.3);
+      tl.from("#s3 .e2", { y: 60, opacity: 0, duration: 0.35 }, 11);
+      tl.to("#s3 .e2", { scale: 1.06, duration: 0.3, yoyo: true, repeat: 5 }, 11.5);
+      tl.from("#s3 .e3", { opacity: 0, duration: 0.3 }, 11.4);
+      tl.from("#s3 .e4", { opacity: 0, y: 30, duration: 0.4 }, 11.9);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
