@@ -4437,6 +4437,20 @@
       "topicTag": "새편지챌린지",
       "challenge": 30,
       "text": "오늘 30일차 미션 '30일 동안 고생한 나에게' — 누가 떠올랐어요? 💭\n✉️ 아직이라면 지금 👉 https://bird-letter.vercel.app/c/30\n\n{{받기}}\n\n이름 말고 관계만 댓글로 (예: 초등학교 짝꿍) 👇\n\n#새편지챌린지"
+    },
+    {
+      "date": "2026-12-10",
+      "slot": "special55",
+      "to": [
+        "instagram",
+        "threads"
+      ],
+      "video": "video/toon-gugu-ep1.mp4",
+      "cover": "video/card/toon-gugu-ep1-cover.jpg",
+      "igCover": "video/card/toon-gugu-ep1-cover.jpg",
+      "noCover": true,
+      "text": "카톡 \"보고싶어\" 1초 컷… 너무 가볍잖아 😢\n\n{{받기}}\n\n새편지 만화 「우체부 구구의 첫 배달」 EP.1 🕶🕊\n선글라스 낀 비둘기 우체부 구구가 서울에서 부산까지, 실제 거리만큼 날아서 편지를 전해요.\n(비 오면 느려지고… 나무에도 걸려요 😵)\n\n(연출된 가상의 이야기)\n\n다음 화는 \"구구, 제주도 가다\" ✈️ 보고 싶으면 댓글로 🙋\n\n#새편지 #우체부구구 #만화 #편지 #감성",
+      "note": "12/10 대표님 \"지금 다 올려줘\" — 만화 EP.1"
     }
   ]
 }
