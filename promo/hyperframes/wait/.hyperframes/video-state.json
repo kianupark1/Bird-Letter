@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "historyId": "52fb876f-e18d-494e-8291-c98eddcb4d57",
+  "currentRevision": "a749cb4e-4690-47cd-92c6-878e8d86a0d0",
+  "pendingChanges": false,
+  "files": {
+    "assets/gugu.png": {
+      "hash": "0082267b2e3e234cb4d781358f9469d9eb15be5620e5dfd6e93a4098d4b6f8ae",
+      "content": "/root/.cache/hyperframes/history/52fb876f-e18d-494e-8291-c98eddcb4d57/blobs/00/0082267b2e3e234cb4d781358f9469d9eb15be5620e5dfd6e93a4098d4b6f8ae"
+    },
+    "assets/music.m4a": {
+      "hash": "5c047fbf7eb447df75925c2a3714e7a9c3e996a0b3d8240c5368c4c265a2aa42",
+      "content": "/root/.cache/hyperframes/history/52fb876f-e18d-494e-8291-c98eddcb4d57/blobs/5c/5c047fbf7eb447df75925c2a3714e7a9c3e996a0b3d8240c5368c4c265a2aa42"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "/root/.cache/hyperframes/history/52fb876f-e18d-494e-8291-c98eddcb4d57/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "ed18ea07777433e184a7119efe80adc7fd4324f4b73d3204d3d5ecd77f5bb357",
+      "content": "/root/.cache/hyperframes/history/52fb876f-e18d-494e-8291-c98eddcb4d57/blobs/ed/ed18ea07777433e184a7119efe80adc7fd4324f4b73d3204d3d5ecd77f5bb357"
+    },
+    "meta.json": {
+      "hash": "391944fa30e108d214eeadcb2e2c00efa39a8c9f751a1a31b3e9f99d3281fd83",
+      "content": "/root/.cache/hyperframes/history/52fb876f-e18d-494e-8291-c98eddcb4d57/blobs/39/391944fa30e108d214eeadcb2e2c00efa39a8c9f751a1a31b3e9f99d3281fd83"
+    },
+    "package.json": {
+      "hash": "07ad6a0cdc558294fca313b34ae2047ced5071c2c904024283e7ea08b5c2d3fc",
+      "content": "/root/.cache/hyperframes/history/52fb876f-e18d-494e-8291-c98eddcb4d57/blobs/07/07ad6a0cdc558294fca313b34ae2047ced5071c2c904024283e7ea08b5c2d3fc"
+    },
+    "assets/Pretendard-Black.otf": {
+      "hash": "94628b0bcea8936b6e5c30d98d685eb9bbaffb0fe2ed255542ecc656c248e021",
+      "content": "/root/.cache/hyperframes/history/52fb876f-e18d-494e-8291-c98eddcb4d57/blobs/94/94628b0bcea8936b6e5c30d98d685eb9bbaffb0fe2ed255542ecc656c248e021"
+    },
+    "assets/Pretendard-Bold.otf": {
+      "hash": "2e91915fab54df71cc9598ebf608b2bdb54c6fe3c066ac61dff0bc44fca71cc7",
+      "content": "/root/.cache/hyperframes/history/52fb876f-e18d-494e-8291-c98eddcb4d57/blobs/2e/2e91915fab54df71cc9598ebf608b2bdb54c6fe3c066ac61dff0bc44fca71cc7"
+    }
+  },
+  "revisions": {
+    "a749cb4e-4690-47cd-92c6-878e8d86a0d0": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796885001814,
+      "endedAt": 1796885001815,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/52fb876f-e18d-494e-8291-c98eddcb4d57/blobs/1f/1f13f7ec47e336f75c1f771faa8ba8bcc90b4ff64c4b5cc44ef78c5bc349d128",
+          "after": "/root/.cache/hyperframes/history/52fb876f-e18d-494e-8291-c98eddcb4d57/blobs/ed/ed18ea07777433e184a7119efe80adc7fd4324f4b73d3204d3d5ecd77f5bb357"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "1aa8acd8-b7ca-456e-a33a-f8afe3d860a0",
+      "completedAt": 1796885074889,
+      "output": "/home/user/Bird-Letter/promo/video/hf-wait.mp4",
+      "status": "completed",
+      "revision": "a749cb4e-4690-47cd-92c6-878e8d86a0d0"
+    },
+    "retainedRevisions": [
+      "a749cb4e-4690-47cd-92c6-878e8d86a0d0"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

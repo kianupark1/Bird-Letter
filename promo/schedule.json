@@ -4465,6 +4465,32 @@
       "noCover": true,
       "text": "하루에 편지 한 통, 30일 동안 📮\n오늘 미션 바로 쓰기 👉 https://bird-letter.vercel.app/c/2\n\n{{받기}}\n\n매일 다른 사람에게 한 통씩.\n엄마, 10년 전 친구, 1년 뒤의 나…\n쓰기만 하면 우체부 구구가 실제 거리만큼 날아가서 전해 줘요.\n\n오늘은 누구에게 쓸 거예요? 댓글로 관계만 🙋\n\n(캐릭터 연출 영상)\n\n#새편지 #30일편지챌린지",
       "note": "12/10 HyperFrames로 만든 챌린지 15초 영상 — 대표님 \"올려\" 때만"
+    },
+    {
+      "date": "2026-12-10",
+      "slot": "special57",
+      "to": [
+        "threads"
+      ],
+      "video": "video/hf-wait.mp4",
+      "cover": "video/hf-wait-cover.jpg",
+      "igCover": "video/hf-wait-cover.jpg",
+      "noCover": true,
+      "text": "카톡 \"보고 싶어\"는 1초면 읽혀요 💬\n새편지는 서울→부산 약 5시간 🕊\n\n{{받기}}\n\n편지를 보내면 도착까지 1초씩 줄어드는 시계가 떠요.\n비둘기가 실제 거리만큼 날아가는 동안 같이 기다리는 거예요.\n\n기다려 본 적 있는 연락, 있어요? 댓글로 🙋\n\n(캐릭터 연출 영상 · 시간은 예시)\n\n#새편지",
+      "note": "12/10 대표님 \"그냥 올려줘 다양하게\" — HyperFrames 기다림 시계 영상"
+    },
+    {
+      "date": "2026-12-11",
+      "slot": "evening",
+      "to": [
+        "instagram"
+      ],
+      "video": "video/hf-wait.mp4",
+      "cover": "video/hf-wait-cover.jpg",
+      "igCover": "video/hf-wait-cover.jpg",
+      "noCover": true,
+      "text": "카톡 \"보고 싶어\"는 1초면 읽혀요 💬\n새편지는 서울→부산 약 5시간 🕊\n\n{{받기}}\n\n편지를 보내면 도착까지 1초씩 줄어드는 시계가 떠요.\n비둘기가 실제 거리만큼 날아가는 동안 같이 기다리는 거예요.\n\n기다려 본 적 있는 연락, 있어요? 댓글로 🙋\n\n(캐릭터 연출 영상 · 시간은 예시)\n\n#새편지",
+      "note": "HyperFrames 기다림 시계 영상 인스타(12/10은 인스타 3개 다 참)"
     }
   ]
 }
