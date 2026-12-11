@@ -40,7 +40,7 @@ export default function TrialLetter({ onReady, onBack, presetTo, replyId, invite
     ["💛 고마워", "늘 고마워. 말로는 잘 못 해서 편지로 전해."],
     ["👋 잘 지내?", "잘 지내? 오랜만이야. 갑자기 네 생각이 나서."],
   ];
-  const WHO = ["엄마", "아빠", "오랜 친구", "헤어진 그 사람", "미래의 나"];
+  const WHO = ["엄마", "아빠", "오랜 친구", "헤어진 그 사람", "멀리 사는 친구"];
   const bird = birds.find((b) => b.id === birdId) ?? birds[0];
 
   return (
