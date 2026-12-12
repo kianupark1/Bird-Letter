@@ -1,0 +1,58 @@
+{
+  "n": 6,
+  "active": null,
+  "history": [
+    {
+      "n": 1,
+      "id": "LrMdFA95VXE5RSTj7JkK",
+      "routeId": "seoul-busan",
+      "rootId": "18103231589388322",
+      "sentAt": 1796606395520
+    },
+    {
+      "n": 2,
+      "id": "X3DIs84hUevKnBPyomPb",
+      "routeId": "seoul-gangneung",
+      "rootId": "18123362623971951",
+      "sentAt": 1796632250150
+    },
+    {
+      "n": 3,
+      "id": "gsSyPaSAYBASxIEFRS6F",
+      "routeId": "seoul-gwangju",
+      "birdId": "pigeon",
+      "rootId": "18139351939832248",
+      "sentAt": 1796686251261,
+      "arriveAt": 1796714293540.9626,
+      "video": true,
+      "videoPostId": "18175656886460885"
+    },
+    {
+      "n": 4,
+      "id": "fQrD9otIAqYewcxDcRkT",
+      "routeId": "seoul-daejeon",
+      "birdId": "pigeon",
+      "rootId": "18359489716265404",
+      "sentAt": 1796718652946,
+      "arriveAt": 1796726752036.7434
+    },
+    {
+      "n": 5,
+      "id": "5nYDvF403v0vvQVsgQXW",
+      "routeId": "seoul-jeonju",
+      "birdId": "pigeon",
+      "rootId": "17997791163058527",
+      "sentAt": 1796772668105,
+      "arriveAt": 1796782473976.7021
+    },
+    {
+      "n": 6,
+      "id": "LdObFUJdBuyRHCd2l8XH",
+      "routeId": "seoul-busan",
+      "birdId": "pigeon",
+      "rootId": "18157698820530337",
+      "sentAt": 1796805074191,
+      "arriveAt": 1796825081012.3357
+    }
+  ]
+}
