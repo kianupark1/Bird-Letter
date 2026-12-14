@@ -6,7 +6,7 @@ import { formatMinutes } from "@/lib/geo";
 import { MAX_LETTER_CHARS } from "@/lib/limits";
 import { readTrialDraft, saveTrialDraft } from "@/lib/trialDraft";
 import { birdFun } from "../../core/fun";
-import { CHALLENGE_DAYS, missionOf } from "../../core/challenge";
+import { missionOf } from "../../core/challenge";
 import { STORE } from "@/lib/release";
 import { playUrl } from "../../core/storeLinks";
 
@@ -52,7 +52,7 @@ export default function TrialLetter({ onReady, onBack, presetTo, replyId, invite
         <img src="/agent-pigeon.webp" alt="선글라스 낀 비둘기 요원이 편지를 받는 장면" />
         <div className="trial-hero-cap"><b>🕶 비둘기 요원 대기 중</b><br />편지 한 통이면 실제 거리만큼 날아가 전해요</div>
       </div>
-      {ms && !presetTo && !invitedBy && <p className="trial-invited">📮 <b>30일 편지 챌린지 · {mission}일차</b><br />오늘의 미션: <b>{ms.title}</b> · 받는 사람·첫 줄은 채워 뒀어요, 고쳐 써도 좋아요{mission! < CHALLENGE_DAYS ? " · 내일 미션은 내일 공개!" : " · 마지막 날!"}</p>}
+      {ms && !presetTo && !invitedBy && <p className="trial-invited">📮 <b>오늘의 새편지 미션</b><br /><b>{ms.title}</b> · 받는 사람·첫 줄은 채워 뒀어요, 고쳐 써도 좋아요</p>}
       {invitedBy && !presetTo && <p className="trial-invited">💌 <b>{invitedBy}</b>님이 &ldquo;새편지 같이 하자&rdquo;고 보냈어요<br />아래 편지 그대로 버튼만 누르면 {invitedBy}님에게 날아가요</p>}
       <h1 className="trial-h">{presetTo ? `${presetTo}님에게 답장 ✉️` : invitedBy ? `${invitedBy}님에게 답장 ✉️` : "누구에게 쓸까요? ✉️"}</h1>
       <p className="trial-sub">{presetTo ? "가입 없이 먼저 써 보세요. 보낼 때만 1초 가입이에요." : "가입 없이 써서 바로 보낼 수 있어요."}</p>
