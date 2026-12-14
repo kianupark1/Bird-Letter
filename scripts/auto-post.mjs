@@ -75,7 +75,7 @@ export function soonify(p, android, exists = (rel) => existsSync(promoFile(rel))
 export const STORY_TAIL = ["story/how.png", "story/easy.png", "story/cta.png"];
 export const isVid = (f) => /\.mp4$/i.test(f);
 export function storyfy(p, exists = (rel) => existsSync(promoFile(rel))) {
-  if (!p.video || p.carousel?.length) return p;
+  if (!p.video || p.carousel?.length || p.noStory) return p; // noStory: 영상 한 개로만(12/14 영상 넘겨 보기가 인스타·스레드 500으로 실패)
   const card = `video/card/${p.video.split("/").pop()}`;
   return exists(card) ? { ...p, carousel: [card, ...STORY_TAIL] } : p;
 }
