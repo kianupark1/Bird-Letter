@@ -84,6 +84,8 @@
 
 ## 8. 홍보 운영 (`scripts/auto-post.mjs`, `promo/schedule.json`, `.github/workflows/auto-post.yml`)
 
+- **⛔ 2026-12-17 대표님 "지금부로 홍보 중단"**: GitHub 홍보 워크플로 6개 꺼 둠(auto-post·autopost-setup·flight-live·live-video·promo-report·threads-letters, Actions 화면 "Enable workflow"로 다시 켬). 예약 작업 "틱톡 저녁"·"홍보 글 빠짐 지킴이" 꺼 둠. QStash 정시 예약은 꺼진 워크플로를 부르므로 아무것도 안 올라감. 다시 시작은 대표님 말씀이 있을 때만. 저녁 7시 숫자 보고는 유지.
+
 - **🔄 2026-12-09 대표님 "광고 확 뒤집어, 다 바꿔" → 30일 편지 챌린지(12/9~2027-01-07)**: 옛 예약 글 91개는 `promo/schedule-archive-2026-12-09.json`으로 내림. 날마다 미션 하나(`core/challenge.ts` MISSIONS, 12/24 크리스마스·12/31 마지막·1/1 새해 맞춤): 아침 8:30 인스타+스레드 미션 카드(`promo/build-challenge.mts` → `promo/cards/challenge/day-NN`, 첫날만 12/9 17:30), 12:30 스레드 "보냈어요?" 투표, 20:30 스레드 "누가 떠올랐어요? 관계만 댓글로". 미션 링크 `/c/N` → 받는 사람·첫 줄 채운 편지 쓰기(가입 없이). 실시간 중계는 쉼(`promo/live-paused` 지우면 다시). 아래 옛 방식 설명은 기록용.
 
 - 채널: **인스타·스레드·X 자동**, 틱톡은 **하루 한 번 저녁(6시쯤) 영상 1편**을 Claude가 파일로 보내 대표님 폰으로 직접(2026-11-24~, 예약 작업 "틱톡 저녁 영상 보내기"). 개발자 커뮤니티 5곳 글 `docs/개발자-커뮤니티-영상글.md`. 유튜브·카카오 채널·네이버 블로그는 보류(블로그는 대표님이 만들면 예약 발행으로).
